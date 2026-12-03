@@ -291,6 +291,12 @@ dialog::backdrop{background:rgba(10,10,10,.42)}
 .vanwrap{padding:clamp(16px,2.6vw,22px);display:flex;flex-direction:column;gap:12px}
 .vanhd{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end}
 .vanst{min-width:min(260px,100%);display:flex;flex-direction:column;gap:4px}
+#wohncv{width:100%;max-width:1000px;height:auto;image-rendering:pixelated;align-self:center;aspect-ratio:384/180;cursor:pointer;touch-action:manipulation}
+.wroom{display:grid;grid-template-columns:12px auto;gap:6px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.wroom .chips{grid-column:1/-1}.wsw{width:12px;height:12px;border:1px solid var(--ink)}
+.wput{max-height:260px;overflow:auto;padding:2px}
+.wput .chip{text-transform:none;letter-spacing:0;font-size:.74rem}
+.wput .chip.sug{border-color:#C9A24A;box-shadow:inset 0 0 0 1px #C9A24A}
 #vancv{width:100%;max-width:960px;height:auto;image-rendering:pixelated;align-self:center;aspect-ratio:240/108}
 .bbar.full{border-color:var(--heart)}.bbar.full i{background:var(--heart)}
 .istats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
@@ -450,6 +456,7 @@ dialog::backdrop{background:rgba(10,10,10,.42)}
       <a href="#ernaehrung" data-g="koe"><i lang="ja" aria-hidden="true">食</i>Ernährung</a>
       <a href="#zyklus" data-g="koe"><i lang="ja" aria-hidden="true">月</i>Zyklus</a>
       <a href="#inventar" data-g="inv"><i lang="ja" aria-hidden="true">物</i>Dinge</a>
+      <a href="#wohnung" data-g="inv"><i lang="ja" aria-hidden="true">住</i>Wohnung</a>
       <a href="#schrank" data-g="inv"><i lang="ja" aria-hidden="true">衣</i>Kleiderschrank</a>
       <a href="#outfits" data-g="inv"><i lang="ja" aria-hidden="true">組</i>Kombinieren</a>
       <a href="#kaufcheck" data-g="inv"><i lang="ja" aria-hidden="true">買</i>Kauf-Check</a>
@@ -1670,7 +1677,7 @@ function vInv(){var I=invAct(),A=inv().items,f=st.iff||'alle',done=inv().done;
 
 /* Pixel-Van */
 var ICV={};function icCanvas(n){if(ICV[n])return ICV[n];var im=new Image();im.src=icon(n);var c=document.createElement('canvas');c.width=14;c.height=14;ICV[n]=c;
-  if(im.complete&&im.naturalWidth)c.getContext('2d').drawImage(im,0,0);else im.onload=function(){c.getContext('2d').drawImage(im,0,0);drawVan()};return c}
+  if(im.complete&&im.naturalWidth)c.getContext('2d').drawImage(im,0,0);else im.onload=function(){c.getContext('2d').drawImage(im,0,0);drawVan();drawWohn()};return c}
 function drawVan(){var cv=$('#vancv');if(!cv)return;var c=cv.getContext('2d'),W=240,H=108;c.imageSmoothingEnabled=false;c.clearRect(0,0,W,H);
   function R(x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
   var V=vanItems(),L=vanLevel(V.length),Z={};V.forEach(function(i){var z=VZ[i.ic]||'boden';(Z[z]=Z[z]||[]).push(i)});
@@ -1713,6 +1720,98 @@ function drawVan(){var cv=$('#vancv');if(!cv)return;var c=cv.getContext('2d'),W=
   // Figur
   if(typeof pxSprite==='function'&&V.length){try{var sp=pxSprite({arms:V.length>=8?'up':'down'});c.drawImage(sp,84-Math.round(PXW/2),70-(POY+32))}catch(e){}}
   if(!V.length){c.fillStyle='#8A7A66';c.font='7px monospace';c.fillText('leer …',80,50)}}
+/* ---------- Wohnung: Dachgeschoss zum Einräumen ---------- */
+var WROOM=[['schlaf','Schlafzimmer',16,120,'#3A2A3E'],['wohn','Wohnzimmer',120,262,'#2E4034'],['kueche','Küche',262,312,'#E2D6BE'],['bad','Bad',312,368,'#4F7472']];
+var WSP=[['kleiderschrank','schlaf','Kleiderschrank',87,90,31,76],['kniestock','schlaf','Kniestock-Schubladen',18,135,31,31],['bett','schlaf','Unterm Bett',53,150,31,16],
+  ['regal','wohn','Bücherregal',124,90,31,76],['wandregal','wohn','Wandregal',160,96,46,16],['sideboard','wohn','Sideboard',202,135,31,31],['spitzboden','wohn','Spitzboden',169,28,46,16],
+  ['kueche-oben','kueche','Hängeschrank',264,100,46,16],['kueche-unten','kueche','Unterschrank',264,135,46,31],['badschrank','bad','Badschrank',315,105,16,61]];
+function wsp(id){return WSP.filter(function(s){return s[0]===id})[0]}
+function wroom(id){return WROOM.filter(function(r){return r[0]===id})[0]}
+function wcap(s){return Math.floor((s[5]-1)/15)*Math.floor((s[6]-1)/15)}
+function wIn(id){return invAct().filter(function(i){return i.wo===id&&LET.indexOf(i.dec)<0})}
+function wSuggest(i){var lb=i.lb||'',ic=i.ic;
+  if(i.cat==='kleidung')return {bh:1,socken:1,leggings:1}[ic]?'kniestock':{laufen:1,tasche:1}[ic]?'bett':'kleiderschrank';
+  if(i.cat==='buecher')return 'regal';if(i.cat==='papiere')return 'sideboard';if(i.cat==='erinnerung')return ic==='album'?'regal':'spitzboden';
+  if(lb==='Küche'||ic==='tasse')return ic==='kochen'?'kueche-unten':'kueche-oben';if(ic==='kochen')return 'kueche-unten';
+  if(lb==='Bad'||ic==='kosmetik')return 'badschrank';if(lb==='Technik'||lb==='Büro'||{laptop:1,telefon:1,konsole:1}[ic])return 'sideboard';
+  if(lb==='Deko'||{kerze:1,vase:1,pflanze:1,rahmen:1,lampe:1}[ic])return 'wandregal';if(lb==='Haushalt'||{decke:1,kissen:1}[ic])return 'bett';
+  if(ic==='gitarre'||ic==='foto')return 'regal';return 'spitzboden'}
+function wPlace(i,id){var s=wsp(id);i.wo=id;i.w=wroom(s[1])[1]+': '+s[2]}
+function vWohn(){var I=invAct().filter(function(i){return LET.indexOf(i.dec)<0}),placed=I.filter(function(i){return i.wo&&wsp(i.wo)}),open=I.filter(function(i){return !(i.wo&&wsp(i.wo))});
+  var sel=wsp(st.wsp)?st.wsp:'kleiderschrank',S=wsp(sel),inS=wIn(sel),cap=wcap(S),pct=I.length?Math.round(placed.length/I.length*100):0,cf=st.wcat||'';
+  var openF=open.filter(function(i){return !cf||i.cat===cf});
+  return head('住','Inventar','Wohnung','<button class="btn" type="button" data-wauto="1"'+(open.length?'':' disabled')+'>Vorschläge einräumen</button>')+
+  '<div class="vanwrap pxf"><div class="vanhd"><div><span class="label">Dachgeschoss · '+WROOM.length+' Räume, '+WSP.length+' Stauräume</span><h3>Jedes Ding bekommt seinen Platz</h3></div><div class="vanst"><span class="label">Eingeräumt</span><div class="bbar" aria-label="'+placed.length+' von '+I.length+' Teilen eingeräumt"><i style="width:'+pct+'%"></i></div><span class="note">'+placed.length+' / '+I.length+' Teile · '+pct+' %</span></div></div>'+
+   '<canvas id="wohncv" width="384" height="180" role="img" aria-label="Pixel-Dachgeschoss mit '+placed.length+' eingeräumten Teilen. Ausgewählt: '+esc(S[2])+'"></canvas>'+
+   '<p class="note">Tipp auf einen Schrank oder ein Regal, dann siehst du rechts, was drin ist, und kannst Teile einräumen. Die KonMari-Regel dazu: Erst ausmisten, dann allem, was bleibt, einen festen Platz geben.</p></div>'+
+  '<div class="grid2" style="margin:20px 0">'+
+   '<div class="panel"><div class="ph"><span class="label">'+esc(wroom(S[1])[1])+'</span><span class="note">'+inS.length+' von '+cap+' Plätzen'+(inS.length>cap?' · voll, der Rest liegt dahinter':'')+'</span></div><h3 style="margin:2px 0 12px">'+esc(S[2])+'</h3>'+
+    (inS.length?'<div class="wlist">'+inS.map(function(i){return '<div class="lrow"><img src="'+iicon(i.ic)+'" alt=""><span>'+esc(i.n)+((+i.q||1)>1?' × '+i.q:'')+'<small>'+(i.lb?esc(i.lb):KM.filter(function(k){return k[0]===i.cat})[0][1])+'</small></span><button class="btn link" type="button" data-wout="'+i.id+'" style="font-size:.78rem">Ausräumen</button></div>'}).join('')+'</div>':'<p class="note">Noch leer.</p>')+
+    '<div class="ph" style="margin-top:18px"><span class="label">Hier einräumen</span><select data-wcat="1" aria-label="Kategorie filtern" style="max-width:170px"><option value="">Alle Kategorien</option>'+KM.map(function(k){return '<option value="'+k[0]+'"'+(cf===k[0]?' selected':'')+'>'+k[1]+'</option>'}).join('')+'</select></div>'+
+    (openF.length?'<div class="chips wput">'+openF.map(function(i){var sg=wSuggest(i)===sel;return '<button type="button" class="chip'+(sg?' sug':'')+'" data-wput="'+i.id+'"'+(sg?' title="Passt gut hierher"':'')+'><img src="'+iicon(i.ic)+'" alt="">'+esc(i.n)+'</button>'}).join('')+'</div><p class="note" style="margin-top:8px">Goldener Rand: passt gut in diesen Schrank.</p>':'<p class="note">'+(open.length?'In dieser Kategorie hat schon alles einen Platz.':I.length?'Alles hat einen Platz. Wunderbar ✨':'Leg zuerst unter „Dinge“ deine Sachen an.')+'</p>')+'</div>'+
+   '<div class="panel"><div class="ph"><span class="label">Räume</span></div>'+WROOM.map(function(r){return '<div class="wroom"><span class="wsw" style="background:'+r[4]+'"></span><b>'+r[1]+'</b><div class="chips">'+WSP.filter(function(s){return s[1]===r[0]}).map(function(s){var n=wIn(s[0]).length;return '<button type="button" class="chip" data-wsp="'+s[0]+'" aria-pressed="'+(s[0]===sel)+'">'+s[2]+' · '+n+'</button>'}).join('')+'</div></div>'}).join('')+
+    '<p class="note" style="margin-top:14px">Was du loslässt (spenden, verkaufen …), verschwindet automatisch aus der Wohnung.</p></div></div>'}
+function drawWohn(){var cv=$('#wohncv');if(!cv)return;var c=cv.getContext('2d'),W=384,H=180;c.imageSmoothingEnabled=false;
+  function R(x,y,w,h,col){c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+  function ry(x){return x<192?128-(x-16)*.659:128-(368-x)*.659}
+  var FL=166,sel=wsp(st.wsp)?st.wsp:'kleiderschrank';
+  // Himmel
+  R(0,0,W,H,'#1C2340');var sd=11;function rnd(){sd=(sd*9301+49297)%233280;return sd/233280}
+  for(var i=0;i<46;i++){var sx=rnd()*W|0,sy=rnd()*120|0;R(sx,sy,1,1,i%5?'#C8C8E0':'#E8C25A')}
+  R(338,14,7,7,'#F4EBC8');R(340,13,4,1,'#F4EBC8');R(341,15,4,4,'#1C2340');
+  // Boden draußen
+  R(0,170,W,10,'#2A3020');for(var gx=2;gx<W;gx+=7)R(gx,169,1,2,'#3E4A2E');
+  // Dach (Ziegel)
+  for(var x=2;x<382;x++){var t=x<192?136-(x-4)*.712:136-(380-x)*.712,b=ry(Math.min(368,Math.max(16,x)));if(x<16||x>367)b=136;
+    for(var y=Math.max(0,Math.round(t));y<Math.round(b);y++)R(x,y,1,1,((y+(x>>2))%4===0)?'#4A2530':'#6E2A34')}
+  R(4,128,12,42,'#C9B89A');R(368,128,12,42,'#C9B89A');for(var wy=132;wy<170;wy+=6){R(4,wy,12,1,'#B5A280');R(368,wy,12,1,'#B5A280')}
+  // Räume
+  WROOM.forEach(function(r){for(var x=r[2];x<r[3];x++){var top=Math.ceil(ry(x));R(x,top,1,FL-top,r[4])}});
+  // Sparren & Kniestock
+  for(var x2=16;x2<368;x2++){var top2=Math.ceil(ry(x2));R(x2,top2,1,2,'#5A3B26')}
+  // Fenster in der Schräge
+  function sky(x0,x1){for(var x=x0;x<x1;x++){var top=Math.ceil(ry(x))+2;R(x,top,1,7,'#24305A');if(x===x0||x===x1-1)R(x,top,1,7,'#5A3B26')}R(x0+3,Math.ceil(ry(x0+3))+4,1,1,'#E8E4D0')}
+  sky(26,44);sky(200,222);sky(274,292);
+  // Kehlbalken / Spitzboden
+  R(144,44,97,3,'#8A5A30');R(144,47,97,1,'#5A3B26');
+  var LC=['#E8C25A','#C0392B','#7DB46C','#E8E4D0'];for(var lx=146;lx<240;lx+=5)R(lx,49+((lx/5|0)%2),2,2,LC[(lx/5|0)%4]);
+  // Leiter
+  R(238,48,1,118,'#8A5A30');R(245,48,1,118,'#8A5A30');for(var ly=54;ly<FL;ly+=9)R(238,ly,8,1,'#8A5A30');
+  // Wände zwischen Räumen + Türen
+  [120,262,312].forEach(function(x){var top=Math.ceil(ry(x));R(x-1,top,2,FL-top,'#1E1A22')});
+  R(256,128,6,38,'#5A3B26');R(312,130,0,0,'#000');
+  // Boden
+  R(16,FL,352,4,'#6B4A30');for(var fx=16;fx<368;fx+=12)R(fx,FL,1,4,'#4A3220');R(4,170,376,1,'#3A2A20');
+  // Bett
+  R(51,138,36,12,'#5A3B26');R(52,140,34,6,'#EFE4D0');R(66,140,20,6,'#6E1F24');R(53,137,9,4,'#FBF7EC');R(51,134,3,16,'#5A3B26');
+  // Sofa, Teppich, Lampe
+  R(160,146,38,12,'#6E1F24');R(158,142,5,18,'#5A1A1E');R(195,142,5,18,'#5A1A1E');R(161,148,36,4,'#8E3A3A');R(160,160,2,6,'#2A1C12');R(196,160,2,6,'#2A1C12');
+  R(150,163,56,3,'#B5653D');for(var rx=152;rx<204;rx+=4)R(rx,164,2,1,'#E8C25A');
+  R(234,100,1,66,'#C9A24A');R(230,96,9,4,'#E8C27A');c.globalAlpha=.18;c.fillStyle='#FFD870';c.beginPath();c.arc(234,100,12,0,7);c.fill();c.globalAlpha=1;
+  // Küche: Arbeitsplatte
+  R(263,132,48,3,'#A8743F');R(282,129,8,3,'#2A2226');
+  // Bad: Wanne
+  R(334,152,32,14,'#F4F1E8');R(334,152,32,2,'#D8D4CC');R(360,146,2,6,'#9AA0A8');R(336,150,28,2,'#9CC8E0');
+  // Pflanzen
+  function plant(x,y){R(x,y-5,6,5,'#B5653D');R(x-2,y-11,4,4,'#3F6A3A');R(x+3,y-13,4,5,'#4E8A4A');R(x+1,y-8,3,3,'#3F6A3A')}
+  plant(108,166);plant(300,132);
+  // Stauräume mit Teilen
+  WSP.forEach(function(s){var x=s[3],y=s[4],w=s[5],h=s[6],it=wIn(s[0]),cols=Math.floor((w-1)/15),rows=Math.floor((h-1)/15),cap=cols*rows;
+    R(x-2,y-2,w+4,h+4,'#8A5A30');R(x-2,y-2,w+4,1,'#B5834F');R(x,y,w,h,'#2A1C14');for(var r=1;r<rows;r++)R(x,y+r*15,w,1,'#5A3B26');
+    it.slice(0,it.length>cap?cap-1:cap).forEach(function(i,k){c.drawImage(icCanvas(i.ic),x+1+(k%cols)*15,y+1+Math.floor(k/cols)*15)});
+    if(it.length>cap){var k=cap-1,px=x+1+(k%cols)*15,py=y+1+Math.floor(k/cols)*15;R(px,py,14,14,'#C0392B');c.fillStyle='#fff';c.font='bold 7px monospace';c.textAlign='center';c.fillText('+'+(it.length-cap+1),px+7,py+10);c.textAlign='start'}
+    if(s[0]===sel){c.strokeStyle='#E8C25A';c.lineWidth=1;c.strokeRect(x-3.5,y-3.5,w+7,h+7)}});
+  // Figur
+  if(typeof pxSprite==='function'){try{var sp=pxSprite({arms:wIn(sel).length?'up':'down'});var SS=wsp(sel),fx2=SS[0]==='spitzboden'?SS[3]+SS[5]-8:Math.min(356,SS[3]+SS[5]+10),fy2=SS[0]==='spitzboden'?44:FL;c.drawImage(sp,fx2-Math.round(PXW/2),fy2-(POY+32))}catch(e){}}}
+document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;
+  if(t.id==='wohncv'){var r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*384,y=(e.clientY-r.top)/r.height*180;
+    var hit=WSP.filter(function(s){return x>=s[3]-4&&x<=s[3]+s[5]+4&&y>=s[4]-4&&y<=s[4]+s[6]+4})[0];if(hit){st.wsp=hit[0];render()}return}
+  var b=t.closest('[data-wsp],[data-wput],[data-wout],[data-wauto]');if(!b)return;var d=b.dataset,I=inv().items;
+  if(d.wsp){st.wsp=d.wsp;render();return}
+  if(d.wput){var i=I.filter(function(x){return x.id===d.wput})[0];if(i){wPlace(i,wsp(st.wsp)?st.wsp:'kleiderschrank');save();render()}return}
+  if(d.wout){var j=I.filter(function(x){return x.id===d.wout})[0];if(j){delete j.wo;save();render()}return}
+  if(d.wauto){var n=0;invAct().forEach(function(i){if(LET.indexOf(i.dec)<0&&!(i.wo&&wsp(i.wo))){wPlace(i,wSuggest(i));n++}});save();toast(n+' Teile eingeräumt. Verschieb sie gern, wie es für dich passt.');render()}});
+document.addEventListener('change',function(e){if(e.target&&e.target.dataset&&e.target.dataset.wcat){st.wcat=e.target.value;render()}});
 function openInv(id){var i=id?inv().items.filter(function(x){return x.id===id})[0]:null;ie=i?JSON.parse(JSON.stringify(i)):{n:'',cat:(KM.filter(function(k){return !inv().done[k[0]]})[0]||KM[0])[0],ic:'shirt',q:1,sz:1,w:''};ieId=id||null;
   $('#i-ttl-t').textContent=id?'Teil bearbeiten':'Neues Teil';$('#i-name').value=ie.n;$('#i-cat').innerHTML=KM.map(function(k){return '<option value="'+k[0]+'"'+(k[0]===ie.cat?' selected':'')+'>'+k[2]+' '+k[1]+'</option>'}).join('');
   $('#i-q').value=ie.q||1;$('#i-w').value=ie.w||'';$('#i-note').value=ie.note||'';if(!id&&KM.some(function(k){return k[0]===st.iff})){ie.cat=st.iff;$('#i-cat').value=st.iff}$('#i-lb').value=ie.lb||(!id&&st.ilb&&st.ilb!=='-'&&st.iff===ie.cat?st.ilb:'');iLbUI();iUI();
@@ -1841,13 +1940,13 @@ function ACH(){var E=db.entries,S=streak(),P=places(),C={},maxL=0,trees=0;P.forE
     ['Wunsch erfüllt','5 Dinge von der Wunschliste geschafft.',qd>=5,'#7DB46C'],['Baum gepflanzt','Einen Skill-Baum komplett.',trees>=1,'#6BAA4F']]}
 /* ---------- Ansichten ---------- */
 var st={hobby:null,filter:'alle'};
-var VIEWS=['schrank','outfits','kaufcheck','wliste','hof','hobbys','tagebuch','orte','wunsch','buecher','inventar','zyklus','einstellungen','training','ernaehrung'];
+var VIEWS=['schrank','outfits','kaufcheck','wliste','hof','hobbys','tagebuch','orte','wunsch','buecher','inventar','wohnung','zyklus','einstellungen','training','ernaehrung'];
 function view(){var h=location.hash.slice(1);if(h.indexOf('h-')===0){st.hobby=h.slice(2);return 'hobby'}return VIEWS.indexOf(h)>-1?h:'hof'}
-function render(){var v=view();var G={schrank:1,outfits:1,kaufcheck:1,wliste:1,inventar:1}[v]?'inv':{training:1,ernaehrung:1,zyklus:1}[v]?'koe':v==='einstellungen'?(document.body.dataset.g||'akt'):'akt';document.body.dataset.g=G;if(G==='inv'){try{invSync();save()}catch(e){}}$$('.groups a').forEach(function(a){a.setAttribute('aria-current',String(a.dataset.g===G))});$$('.tabs a').forEach(function(a){a.setAttribute('aria-current',a.getAttribute('href')==='#'+(v==='hobby'?'hobbys':v)?'page':'false')});
+function render(){var v=view();var G={schrank:1,outfits:1,kaufcheck:1,wliste:1,inventar:1,wohnung:1}[v]?'inv':{training:1,ernaehrung:1,zyklus:1}[v]?'koe':v==='einstellungen'?(document.body.dataset.g||'akt'):'akt';document.body.dataset.g=G;if(G==='inv'){try{invSync();save()}catch(e){}}$$('.groups a').forEach(function(a){a.setAttribute('aria-current',String(a.dataset.g===G))});$$('.tabs a').forEach(function(a){a.setAttribute('aria-current',a.getAttribute('href')==='#'+(v==='hobby'?'hobbys':v)?'page':'false')});
   var s=season();$('#season').innerHTML='<i lang="ja" aria-hidden="true">'+s.k+'</i>'+s.n+' · Tag '+s.day;
   $('#banners').innerHTML=db.demo?'<div class="banner"><div class="wrap"><span><b>Beispieldaten.</b> So sieht IANES Hobbys gefüllt aus. Lösch sie, wenn du mit deinen eigenen Einträgen starten willst. Deine Hobbys bleiben dabei, nur Einträge und Fortschritt werden geleert.</span><button class="btn small" type="button" data-act="cleardemo">Beispieldaten löschen</button></div></div>':'';
-  if(v==='schrank'||v==='outfits'||v==='kaufcheck'||v==='wliste')wDemo();var M=$('#main');M.innerHTML=({wliste:vListe,schrank:vSchrank,outfits:vOutfits,kaufcheck:vKauf,hof:vHof,hobbys:vSkills,hobby:vHobby,tagebuch:vLog,orte:vPlaces,wunsch:vWish,erfolge:vAch,buecher:vBooks,einstellungen:vSet,training:vTraining,ernaehrung:vFood,inventar:vInv,zyklus:function(){var N=cycNow();return vCycle()+'<div style="height:20px"></div>'+guideHTML(N?({mens:'mens',follikel:'follikel',fenster:'ov',ov:'ov',luteal:'luteal',luteal2:'luteal'}[N.ph]):'')}}[v])();
-  if(v==='hof')startStage();else stopStage();if(v==='erfolge')drawMedals();if(v==='inventar')drawVan()}
+  if(v==='schrank'||v==='outfits'||v==='kaufcheck'||v==='wliste')wDemo();var M=$('#main');M.innerHTML=({wliste:vListe,schrank:vSchrank,outfits:vOutfits,kaufcheck:vKauf,hof:vHof,hobbys:vSkills,hobby:vHobby,tagebuch:vLog,orte:vPlaces,wunsch:vWish,erfolge:vAch,buecher:vBooks,einstellungen:vSet,training:vTraining,ernaehrung:vFood,inventar:vInv,wohnung:vWohn,zyklus:function(){var N=cycNow();return vCycle()+'<div style="height:20px"></div>'+guideHTML(N?({mens:'mens',follikel:'follikel',fenster:'ov',ov:'ov',luteal:'luteal',luteal2:'luteal'}[N.ph]):'')}}[v])();
+  if(v==='hof')startStage();else stopStage();if(v==='erfolge')drawMedals();if(v==='inventar')drawVan();if(v==='wohnung')drawWohn()}
 function head(k,lab,t,right){return '<div class="vhead"><div class="ttl"><span class="kanji" lang="ja" aria-hidden="true">'+k+'</span><div><span class="label">'+lab+'</span><h2>'+t+'</h2></div></div>'+(right||'')+'</div>'}
 function segs(xp){var L=level(xp),lo=lvlNeed(L),hi=lvlNeed(Math.min(10,L+1)),p=L>=10?1:(xp-lo)/(hi-lo),h='';for(var i=0;i<10;i++)h+=i<L?'<i class="on"></i>':i===L&&L<10?'<i class="part" style="--p:'+Math.round(p*100)+'%"></i>':'<i></i>';return '<div class="seg" aria-label="Stufe '+L+' von 10">'+h+'</div>'}
 function entryLI(e){var h=hobby(e.hobby)||{name:'?',icon:'stern'};return '<li><div class="entry">'+img(h.icon)+'<span><b>'+esc(e.what||h.name)+'</b></span><span class="when">'+deDate(e.date)+'</span>'+

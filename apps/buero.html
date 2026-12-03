@@ -309,6 +309,41 @@ main{padding-block:clamp(28px,5vw,56px) 80px}
 .big-answer{font-family:var(--f-display);font-size:clamp(1.6rem,3.4vw,2.2rem);line-height:1.15;font-variant-numeric:tabular-nums}
 .f-inline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media (max-width:560px){.f-inline{grid-template-columns:1fr}}
+.wchart .toolbar .field{flex:0 1 150px}
+.wplot{position:relative}
+.wplot svg{overflow:visible}
+.wplot text{font-family:var(--f-mono);font-size:11px;fill:var(--ink-soft)}
+.wplot .band{fill:var(--lw);opacity:.13}
+.wplot .tot{fill:url(#wg)}
+.wplot .totl{fill:none;stroke:var(--lw);stroke-width:2.5;stroke-linejoin:round}
+.wplot .paid{fill:var(--moss);opacity:.28}
+.wplot .paidl{fill:none;stroke:var(--moss);stroke-width:1.5}
+.wplot .now{stroke:var(--ink-soft);stroke-dasharray:2 3}
+.wplot .goal{stroke:var(--shu);stroke-dasharray:6 4;stroke-width:1.5}
+.wplot .goal-t{fill:var(--shu);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.wplot .hd{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.wplot .hl{fill:none;stroke:var(--ink);stroke-width:1.5}
+.wplot .cur{stroke:var(--ink);stroke-width:1}
+.wplot .curd{fill:var(--lw);stroke:var(--paper);stroke-width:2}
+.wtip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--paper);padding:8px 10px;font-size:.78rem;line-height:1.45;white-space:nowrap;transform:translateX(-50%);z-index:2}
+.wtip b{font-family:var(--f-display);font-size:1rem;font-weight:500}
+.legend i.band{background:var(--lw);opacity:.25}.legend i.dot{border-radius:50%;border:2px solid var(--ink);background:var(--paper);width:8px;height:8px}.legend i.goal{height:2px;width:16px;border:0;background:repeating-linear-gradient(90deg,var(--shu) 0 5px,transparent 5px 8px)}
+.wacc{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.wacc li{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) 72px 30px;gap:8px;align-items:end;padding:10px 0;border-bottom:1px solid var(--line)}
+.wacc .field span{font-size:.62rem}
+.wacc input,.wacc select{min-width:0;width:100%}
+.wacc .x{all:unset;cursor:pointer;width:30px;height:38px;display:grid;place-items:center;color:var(--ink-soft);font-size:1.1rem}
+.wacc .x:hover{color:var(--shu)}
+.wacc .sw{width:10px;height:10px;display:inline-block;margin-right:6px;vertical-align:middle}
+.wsum{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;padding:12px 0 0;font-family:var(--f-display);font-size:1.1rem}
+.wsum span:last-child{font-variant-numeric:tabular-nums}
+@media (max-width:720px){.wacc li{grid-template-columns:1fr 1fr;}.wacc li .x{justify-self:end}}
+.whist{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink);max-height:280px;overflow:auto}
+.whist li{display:grid;grid-template-columns:1fr auto auto 26px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.whist .num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.whist .d{font-family:var(--f-mono);font-size:.78rem}
+.whist .up{color:var(--moss)}.whist .dn{color:var(--shu)}
+.whist .x{all:unset;cursor:pointer;color:var(--ink-soft);text-align:center}
 .fixlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
 .fixlist li{border-bottom:1px solid var(--line)}
 .fixlist .ab{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:baseline;padding:11px 2px}
@@ -812,6 +847,35 @@ footer.foot .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:
       <div class="stack">
         <div class="panel"><span class="label">Feste Posten pro Monat</span><div id="p-fixed"></div></div>
         <div class="panel"><div class="row" style="justify-content:space-between;margin-bottom:12px"><span class="label" id="p-txttl">Einmalige Ausgaben im Monat</span><button class="btn small" type="button" data-new="ptx-out">+ Einmalige Ausgabe</button></div><div class="catbars" id="p-cats"></div><ul class="evlist" id="p-tx" style="margin-top:16px"></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-view="vermoegen" hidden>
+    <div class="view-head">
+      <div class="ttl"><span class="kanji" lang="ja" aria-hidden="true">財</span><div><span class="label">Privates Vermögen</span><h2>Sparplan</h2></div></div>
+      <div class="row"><button class="btn" type="button" id="w-add">+ Konto oder Depot</button></div>
+    </div>
+    <p class="note" style="margin-bottom:20px;max-width:75ch">Trag ein, was du wo angespart hast und wie viel du jeden Monat dazulegst. Die Kurve zeigt, wie dein Vermögen wachsen kann. Jeden Monat, in dem du die Stände aktualisierst, merkt sich IANES den echten Wert, so siehst du, ob du im Plan liegst.</p>
+    <div class="kpis four" id="w-kpis"></div>
+    <div class="panel chart wchart"><div class="row" style="justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:10px"><span class="label">Vermögenskurve</span>
+      <div class="toolbar" style="margin:0">
+        <label class="field"><span>Zeitraum</span><select id="w-years"><option value="5">5 Jahre</option><option value="10">10 Jahre</option><option value="15">15 Jahre</option><option value="20">20 Jahre</option><option value="30">30 Jahre</option><option value="40">40 Jahre</option></select></label>
+        <label class="field"><span>Sparrate steigt jährlich um</span><select id="w-dyn"><option value="0">0 %</option><option value="1">1 %</option><option value="2">2 %</option><option value="3">3 %</option><option value="5">5 %</option></select></label>
+        <label class="check" style="padding-bottom:10px"><input type="checkbox" id="w-infl">in heutiger Kaufkraft (2 % Inflation)</label>
+      </div></div>
+      <div id="w-chart" class="wplot"></div>
+      <div class="legend"><span><i style="background:var(--lw)"></i>Prognose</span><span><i style="background:var(--moss)"></i>davon selbst eingezahlt</span><span><i class="band"></i>Spanne bei ±2 % Rendite</span><span><i class="dot"></i>dein echter Stand</span><span><svg width="16" height="10" aria-hidden="true"><line x1="0" x2="16" y1="5" y2="5" stroke="var(--shu)" stroke-width="2" stroke-dasharray="5 3"/></svg>Sparziel</span></div>
+    </div>
+    <div class="grid2" style="margin-top:20px">
+      <div class="panel"><span class="label">Konten und Depots</span><div id="w-acc"></div></div>
+      <div class="stack">
+        <div class="panel"><span class="label">Sparziel</span>
+          <div class="f-inline" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)">
+            <label class="field"><span>Wofür?</span><input type="text" id="w-goaln" placeholder="z. B. Umzug, Notgroschen"></label>
+            <label class="field"><span>Betrag</span><input type="text" inputmode="decimal" id="w-goal" placeholder="0,00"></label>
+          </div><div id="w-goalinfo" style="margin-top:14px"></div></div>
+        <div class="panel"><span class="label">Echter Verlauf</span><div id="w-hist"></div></div>
       </div>
     </div>
   </section>
@@ -1591,16 +1655,16 @@ function multi(e){return evEnd(e)!==e.date}
 
 /* ---------- Speicher ---------- */
 var storageOK=true, db=null;
-function blank(){return {version:1,settings:{name:'',ku:true,prev:0,va:'monat'},bookings:[],events:[],plan:[],priv:{fixed:[],tx:[],set:{save:0,tax:25,price:0,biz:true}},jobs:{emps:[],slips:[],wk:[],days:{},ho:{},rate:0.38},lastBackup:null,demo:false}}
+function blank(){return {version:1,settings:{name:'',ku:true,prev:0,va:'monat'},bookings:[],events:[],plan:[],priv:{fixed:[],tx:[],set:{save:0,tax:25,price:0,biz:true},wealth:wDef()},jobs:{emps:[],slips:[],wk:[],days:{},ho:{},rate:0.38},lastBackup:null,demo:false}}
 function load(){try{var r=localStorage.getItem(KEY);if(r){var d=JSON.parse(r);if(d&&d.bookings){d.plan=d.plan||[];fixPriv(d);fixJobs(d);return d}}}catch(e){storageOK=false}return null}
-function fixPriv(d){d.priv=d.priv||{};d.priv.fixed=d.priv.fixed||[];d.priv.tx=d.priv.tx||[];d.priv.set=Object.assign({save:0,tax:25,price:0,biz:true},d.priv.set||{})}
+function fixPriv(d){d.priv=d.priv||{};d.priv.fixed=d.priv.fixed||[];d.priv.tx=d.priv.tx||[];d.priv.set=Object.assign({save:0,tax:25,price:0,biz:true},d.priv.set||{});d.priv.wealth=Object.assign(wDef(),d.priv.wealth||{})}
 function fixJobs(d){d.jobs=d.jobs||{};d.jobs.emps=d.jobs.emps||[];d.jobs.slips=d.jobs.slips||[];d.jobs.wk=d.jobs.wk||[];d.jobs.days=d.jobs.days||{};d.jobs.ho=d.jobs.ho||{};d.jobs.rate=d.jobs.rate||0.38}
 /* Änderungsstempel: merkt sich pro Eintrag, wann er zuletzt geändert wurde, und was gelöscht wurde */
 var snap={},snapInit=false;
 function colls(d){return [['bookings',d.bookings],['events',d.events],['plan',d.plan],['pfixed',d.priv.fixed],['ptx',d.priv.tx],['jemps',d.jobs.emps],['jslips',d.jobs.slips],['jwk',d.jobs.wk],['todos',d.goals.todos],['goals',d.goals.list],['xp',d.goals.xp],['mods',d.uni.mods],['progs',d.uni.programs],['reqs',d.reqs]]}
 function setColl(d,k,a){if(k==='bookings')d.bookings=a;else if(k==='events')d.events=a;else if(k==='plan')d.plan=a;else if(k==='pfixed')d.priv.fixed=a;else if(k==='ptx')d.priv.tx=a;else if(k==='jemps')d.jobs.emps=a;else if(k==='jslips')d.jobs.slips=a;else if(k==='jwk')d.jobs.wk=a;else if(k==='todos')d.goals.todos=a;else if(k==='goals')d.goals.list=a;else if(k==='xp')d.goals.xp=a;else if(k==='mods')d.uni.mods=a;else if(k==='reqs')d.reqs=a;else d.uni.programs=a}
 function sig(x){var c=Object.assign({},x);delete c.u;return JSON.stringify(c)}
-function setSig(){return JSON.stringify([db.settings,db.priv.set,db.jobs.days,db.jobs.ho,db.jobs.rate,db.sec||null,db.reqSet||null])}
+function setSig(){return JSON.stringify([db.settings,db.priv.set,db.priv.wealth||null,db.jobs.days,db.jobs.ho,db.jobs.rate,db.sec||null,db.reqSet||null])}
 function initSnap(){snap={};colls(db).forEach(function(c){(c[1]||[]).forEach(function(x){snap[x.id]=sig(x)})});snap.__s=setSig();snapInit=true}
 function stamp(){
   if(!snapInit){initSnap();return}
@@ -1689,6 +1753,8 @@ function demo(){
   [[3,'Wocheneinkauf','essen',61.2],[9,'Wocheneinkauf','essen',48.3],[14,'Konzert','freizeit',42],[16,'Wocheneinkauf','essen',55],[20,'Apotheke','gesundheit',12.9],[23,'Wocheneinkauf','essen',44.7],[27,'Geburtstagsgeschenk','sonst_out',30]].forEach(function(r){tx(pm+'-'+pad(r[0]),'out',r[1],r[2],r[3])});
   tx(pm+'-18','in','Flohmarkt-Verkauf','sonst_in',45);
   d.priv={fixed:F,tx:X,set:{save:150,tax:25,price:0,biz:true}};
+  var WH=[],wv=4200,cym=t.slice(0,7);for(var wi=14;wi>=0;wi--){wv+=150+Math.round(Math.sin(wi*1.7)*90);WH.push({ym:addMonths(cym,-wi),v:Math.round(wv)})}
+  d.priv.wealth={acc:[{id:uid(),n:'Notgroschen',kind:'tagesgeld',bal:2800,rate:50,ret:2.5},{id:uid(),n:'ETF-Sparplan Welt',kind:'etf',bal:WH[WH.length-1].v-2800-640,rate:100,ret:6},{id:uid(),n:'Girokonto Puffer',kind:'bar',bal:640,rate:0,ret:0}],hist:WH,years:20,dyn:1,infl:false,goal:15000,goaln:'Umzug ins Dachgeschoss'};
   var yy=t.slice(0,4),SL=[];
   for(var mm=1;mm<=10;mm++){SL.push({id:uid(),emp:e1,month:yy+'-'+pad(mm),gross:1650,lst:68.5,soli:0,kist:0,sv:342.6,net:1238.9,demo:true});SL.push({id:uid(),emp:e2,month:yy+'-'+pad(mm),gross:420,lst:0,soli:0,kist:0,sv:0,net:420,demo:true})}
   var days={},ho={};days[yy+'|'+e1]=150;ho[yy]=0;
@@ -1762,9 +1828,9 @@ function renderBanners(){
 }
 
 /* ---------- Routing ---------- */
-var VIEWS=['uebersicht','buchungen','kalender','woche','anfragen','ziele','uni','jobs','privat','auswertung','steuer','einstellungen'];
-var GROUPS={termine:{views:['kalender','woche','anfragen'],tab:'g-termine'},finanzen:{views:['buchungen','auswertung','steuer','jobs','privat'],tab:'g-finanzen'}};
-var SUBLBL={kalender:['暦','Kalender'],woche:['週','Woche'],anfragen:['受','Anfragen'],buchungen:['帳','Buchungen'],auswertung:['計','Auswertung'],jobs:['職','Jobs'],privat:['家','Privat'],steuer:['税','Steuer']};
+var VIEWS=['uebersicht','buchungen','kalender','woche','anfragen','ziele','uni','jobs','privat','vermoegen','auswertung','steuer','einstellungen'];
+var GROUPS={termine:{views:['kalender','woche','anfragen'],tab:'g-termine'},finanzen:{views:['buchungen','auswertung','steuer','jobs','privat','vermoegen'],tab:'g-finanzen'}};
+var SUBLBL={kalender:['暦','Kalender'],woche:['週','Woche'],anfragen:['受','Anfragen'],buchungen:['帳','Buchungen'],auswertung:['計','Auswertung'],jobs:['職','Jobs'],privat:['家','Privat'],vermoegen:['財','Vermögen'],steuer:['税','Steuer']};
 var lastIn={termine:'kalender',finanzen:'buchungen'};
 function groupOf(v){for(var g in GROUPS)if(GROUPS[g].views.indexOf(v)>-1)return g;return null}
 function renderNav(h){var g=groupOf(h),sn=$('#subnav');if(g)lastIn[g]=h;
@@ -2025,7 +2091,7 @@ document.addEventListener('change',function(ev){var t=ev.target;if(t.dataset&&t.
 function render(){
   renderBanners();
   var v=location.hash.slice(1)||'uebersicht';
-  if(v==='buchungen')renderBookings();else if(v==='kalender')renderCalendar();else if(v==='woche')renderWeek();else if(v==='privat')renderPrivate();else if(v==='jobs')renderJobs();else if(v==='anfragen')renderReqs();else if(v==='ziele')renderGoals();else if(v==='uni')renderUni();else if(v==='auswertung')renderReport();else if(v==='steuer')renderTax();else if(v==='einstellungen')renderSettings();else renderOverview();
+  if(v==='buchungen')renderBookings();else if(v==='kalender')renderCalendar();else if(v==='woche')renderWeek();else if(v==='privat')renderPrivate();else if(v==='vermoegen')renderWealth();else if(v==='jobs')renderJobs();else if(v==='anfragen')renderReqs();else if(v==='ziele')renderGoals();else if(v==='uni')renderUni();else if(v==='auswertung')renderReport();else if(v==='steuer')renderTax();else if(v==='einstellungen')renderSettings();else renderOverview();
 }
 
 /* ---------- Dialog: Buchung ---------- */
@@ -2365,6 +2431,105 @@ $('#p-biz').addEventListener('change',function(){db.priv.set.biz=this.checked;sa
 $('#p-save').addEventListener('change',function(){var v=parseAmt(this.value);db.priv.set.save=isNaN(v)?0:v;save();renderPrivate()});
 $('#p-tax').addEventListener('change',function(){db.priv.set.tax=+this.value;save();renderPrivate()});
 $('#p-price').addEventListener('change',function(){var v=parseAmt(this.value);db.priv.set.price=isNaN(v)?0:v;save();renderPrivate()});
+
+/* ---------- Vermögen / Sparplan ---------- */
+var WK={tagesgeld:['Tagesgeld',2.5,'#5F8A9A'],festgeld:['Festgeld',2.5,'#7A8FB0'],etf:['ETF / Fonds',6,'#6A55B0'],aktien:['Aktien',6,'#9A4A7A'],rente:['Altersvorsorge',4,'#8A5A12'],gold:['Gold',3,'#C9A24A'],bar:['Girokonto / bar',0,'#5F6B58'],sonst:['Sonstiges',2,'#8A7A6A']};
+var WRISK={etf:1,aktien:1,rente:1,gold:1};
+function wDef(){return {acc:[],hist:[],years:20,dyn:0,infl:false,goal:0,goaln:''}}
+function wNow(){return sumBy(db.priv.wealth.acc,function(a){return +a.bal||0})}
+function wRate(){return sumBy(db.priv.wealth.acc,function(a){return +a.rate||0})}
+function wHistTouch(){var W=db.priv.wealth,ym=today().slice(0,7),v=Math.round(wNow()*100)/100,h=W.hist.filter(function(x){return x.ym===ym})[0];if(h)h.v=v;else W.hist.push({ym:ym,v:v});W.hist.sort(function(a,b){return a.ym.localeCompare(b.ym)})}
+function wProject(dRet){var W=db.priv.wealth,n=W.years*12,acc=W.acc.map(function(a){var r=+a.ret||0;if(dRet&&WRISK[a.kind])r=Math.max(0,r+dRet);return {b:+a.bal||0,rate:+a.rate||0,m:Math.pow(1+r/100,1/12)}}),paid=wNow(),out=[{t:0,v:wNow(),p:paid}];
+  for(var i=1;i<=n;i++){var gr=Math.pow(1+W.dyn/100,Math.floor((i-1)/12)),tot=0;acc.forEach(function(a){a.b=a.b*a.m+a.rate*gr;tot+=a.b;paid+=a.rate*gr});
+    var def=W.infl?Math.pow(1.02,i/12):1;out.push({t:i,v:tot/def,p:paid/def})}
+  return out}
+function wNice(v){if(v<=0)return 1000;var e=Math.pow(10,Math.floor(Math.log10(v))),f=v/e;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e}
+function wShort(v){return Math.abs(v)>=1e6?(v/1e6).toLocaleString('de-DE',{maximumFractionDigits:1})+' Mio.':Math.abs(v)>=1e3?Math.round(v/1e3).toLocaleString('de-DE')+' Tsd.':Math.round(v)+''}
+function wYm(k){return addMonths(today().slice(0,7),k)}
+function wPath(pts){return pts.map(function(p,i){return (i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}).join('')}
+function renderWealth(){
+  var W=db.priv.wealth,nowV=wNow(),rate=wRate(),P=wProject(0),lo=wProject(-2),hi=wProject(2),end=P[P.length-1];
+  $('#w-years').value=String(W.years);$('#w-dyn').value=String(W.dyn);$('#w-infl').checked=!!W.infl;
+  $('#w-goal').value=W.goal?amtStr(W.goal):'';$('#w-goaln').value=W.goaln||'';
+  var gain=end.v-end.p,free=privMonth(today().slice(0,7)).free;
+  $('#w-kpis').innerHTML=
+    '<div class="kpi"><span class="label">Vermögen heute</span><span class="v">'+eur(nowV)+'</span><small>'+W.acc.length+(W.acc.length===1?' Konto oder Depot':' Konten und Depots')+'</small></div>'+
+    '<div class="kpi"><span class="label">Sparrate</span><span class="v">'+eur(rate)+'</span><small>pro Monat'+(free>0?' · laut Monatsrechnung bleiben '+eur(free)+' übrig':'')+'</small></div>'+
+    '<div class="kpi profit"><span class="label">In '+W.years+' Jahren</span><span class="v">'+eur(end.v)+'</span><small>'+(W.infl?'in heutiger Kaufkraft':'Prognose, Spanne '+wShort(lo[lo.length-1].v)+' bis '+wShort(hi[hi.length-1].v)+' €')+'</small></div>'+
+    '<div class="kpi"><span class="label">Davon Zinsen &amp; Rendite</span><span class="v">'+eur(gain)+'</span><small>'+(end.v>0?Math.round(gain/end.v*100)+' % deines Vermögens ist dann Wachstum':'')+'</small></div>';
+  // Kurve
+  var cwd=$('#w-chart').clientWidth||760,Wd=Math.max(320,Math.min(760,cwd)),H=Wd<520?250:320,L=Wd<520?52:64,R=Wd<520?8:16,T=18,B=30,hist=W.hist.filter(function(h){return h.ym<today().slice(0,7)}),h0=hist.length?hist[0].ym:null,back=0;
+  if(h0){var a=h0.split('-'),b=today().slice(0,7).split('-');back=(+b[0]-+a[0])*12+(+b[1]-+a[1])}
+  var tMin=-back,tMax=W.years*12,mx0=Math.max(hi[hi.length-1].v,W.goal||0,Math.max.apply(null,W.hist.map(function(h){return h.v}).concat([1])))*1.04,stp=wNice(mx0/4),mx=Math.ceil(mx0/stp)*stp,nT=Math.round(mx/stp);
+  function X(t){return L+(t-tMin)/(tMax-tMin)*(Wd-L-R)}function Y(v){return T+(H-T-B)*(1-v/mx)}
+  var s='<svg viewBox="0 0 '+Wd+' '+H+'" role="img" aria-label="Vermögenskurve über '+W.years+' Jahre"><defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--lw)" stop-opacity=".42"/><stop offset="1" stop-color="var(--lw)" stop-opacity=".04"/></linearGradient></defs>';
+  for(var i=0;i<=nT;i++){var v=stp*i,y=Y(v);s+='<line class="grid" x1="'+L+'" x2="'+(Wd-R)+'" y1="'+y+'" y2="'+y+'"/><text x="'+(L-8)+'" y="'+(y+4)+'" text-anchor="end">'+wShort(v)+' €</text>'}
+  var step=W.years<=5?1:W.years<=10?(Wd<520?2:1):W.years<=20?5:10,y0=+today().slice(0,4);
+  for(var k=0;k<=W.years;k+=step){s+='<text x="'+X(k*12)+'" y="'+(H-8)+'" text-anchor="middle">'+(k?'+'+k+' J.':'heute')+'</text>'}
+  if(X(0)-X(tMin)>70)s+='<text x="'+X(tMin)+'" y="'+(H-8)+'" text-anchor="start">'+MONTHS[+h0.slice(5,7)-1].slice(0,3)+' '+h0.slice(2,4)+'</text>';
+  var band=hi.map(function(p){return [X(p.t),Y(p.v)]}).concat(lo.slice().reverse().map(function(p){return [X(p.t),Y(p.v)]}));
+  s+='<path class="band" d="'+wPath(band)+'Z"/>';
+  var tp=P.map(function(p){return [X(p.t),Y(p.v)]}),pp=P.map(function(p){return [X(p.t),Y(p.p)]});
+  s+='<path class="tot" d="'+wPath(tp)+'L'+X(tMax)+' '+Y(0)+'L'+X(0)+' '+Y(0)+'Z"/>';
+  s+='<path class="paid" d="'+wPath(pp)+'L'+X(tMax)+' '+Y(0)+'L'+X(0)+' '+Y(0)+'Z"/><path class="paidl" d="'+wPath(pp)+'"/><path class="totl" d="'+wPath(tp)+'"/>';
+  if(back)s+='<line class="now" x1="'+X(0)+'" x2="'+X(0)+'" y1="'+T+'" y2="'+(H-B)+'"/>';
+  // Ziel
+  var hit=null;if(W.goal>0){P.some(function(p){if(p.v>=W.goal){hit=p;return true}});var gy=Y(W.goal);
+    s+='<line class="goal" x1="'+L+'" x2="'+(Wd-R)+'" y1="'+gy+'" y2="'+gy+'"/><text class="goal-t" x="'+(Wd-R)+'" y="'+(gy-6)+'" text-anchor="end">'+esc(W.goaln||'Sparziel')+' · '+wShort(W.goal)+' €</text>';
+    if(hit&&hit.t>0)s+='<circle cx="'+X(hit.t)+'" cy="'+gy+'" r="5" fill="var(--shu)"/>'}
+  // echter Verlauf
+  var hp=W.hist.map(function(h){var a=h.ym.split('-'),b=today().slice(0,7).split('-');return [X((+a[0]-+b[0])*12+(+a[1]-+b[1])),Y(h.v),h]}).filter(function(p){return p[0]>=L-1});
+  if(hp.length>1)s+='<path class="hl" d="'+wPath(hp)+'"/>';
+  hp.forEach(function(p){s+='<circle class="hd" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.5"><title>'+ymLabel(p[2].ym)+': '+eur(p[2].v)+'</title></circle>'});
+  s+='<line class="cur" id="w-cur" x1="0" x2="0" y1="'+T+'" y2="'+(H-B)+'" visibility="hidden"/><circle class="curd" id="w-curd" r="5" visibility="hidden"/><rect id="w-hit" x="'+L+'" y="'+T+'" width="'+(Wd-L-R)+'" height="'+(H-T-B)+'" fill="transparent"/></svg><div class="wtip" id="w-tip" hidden></div>';
+  var box=$('#w-chart');box.innerHTML=s;
+  var svg=box.querySelector('svg'),tip=$('#w-tip'),cur=$('#w-cur'),cd=$('#w-curd');
+  function move(e){var r=svg.getBoundingClientRect(),sx=(e.clientX-r.left)/r.width*Wd,t=Math.round((sx-L)/(Wd-L-R)*(tMax-tMin)+tMin);
+    if(t<0){var hh=null,best=1e9;W.hist.forEach(function(h){var a=h.ym.split('-'),b=today().slice(0,7).split('-'),ht=(+a[0]-+b[0])*12+(+a[1]-+b[1]);if(Math.abs(ht-t)<best){best=Math.abs(ht-t);hh=[ht,h]}});if(!hh)return;
+      cur.setAttribute('x1',X(hh[0]));cur.setAttribute('x2',X(hh[0]));cd.setAttribute('cx',X(hh[0]));cd.setAttribute('cy',Y(hh[1].v));tip.innerHTML='<span>'+ymLabel(hh[1].ym)+' · echter Stand</span><br><b>'+eur(hh[1].v)+'</b>';tip.style.left=(X(hh[0])/Wd*100)+'%'}
+    else{t=Math.min(tMax,t);var p=P[t],l2=lo[t],h2=hi[t];cur.setAttribute('x1',X(t));cur.setAttribute('x2',X(t));cd.setAttribute('cx',X(t));cd.setAttribute('cy',Y(p.v));
+      tip.innerHTML='<span>'+ymLabel(wYm(t))+(t?' · in '+(t>=12?Math.floor(t/12)+' J. ':'')+(t%12?t%12+' Mon.':''):' · heute')+'</span><br><b>'+eur(p.v)+'</b><br>eingezahlt '+eur(p.p)+' · Rendite '+eur(p.v-p.p)+'<br><span style="opacity:.7">Spanne '+eur(l2.v)+' bis '+eur(h2.v)+'</span>';
+      tip.style.left=Math.min(82,Math.max(18,X(t)/Wd*100))+'%'}
+    cur.setAttribute('visibility','visible');cd.setAttribute('visibility','visible');tip.hidden=false}
+  function leave(){cur.setAttribute('visibility','hidden');cd.setAttribute('visibility','hidden');tip.hidden=true}
+  var hitR=$('#w-hit');hitR.addEventListener('pointermove',move);hitR.addEventListener('pointerdown',move);hitR.addEventListener('pointerleave',leave);
+  // Konten
+  var al=$('#w-acc');
+  al.innerHTML=W.acc.length?'<ul class="wacc">'+W.acc.map(function(a){return '<li data-wa="'+a.id+'">'+
+    '<label class="field"><span><i class="sw" style="background:'+(WK[a.kind]||WK.sonst)[2]+'"></i>Name</span><input type="text" data-k="n" value="'+esc(a.n)+'"></label>'+
+    '<label class="field"><span>Art</span><select data-k="kind">'+Object.keys(WK).map(function(k){return '<option value="'+k+'"'+(k===a.kind?' selected':'')+'>'+WK[k][0]+'</option>'}).join('')+'</select></label>'+
+    '<label class="field"><span>Stand heute</span><input type="text" inputmode="decimal" data-k="bal" value="'+(a.bal?amtStr(a.bal):'')+'" placeholder="0,00"></label>'+
+    '<label class="field"><span>Pro Monat</span><input type="text" inputmode="decimal" data-k="rate" value="'+(a.rate?amtStr(a.rate):'')+'" placeholder="0,00"></label>'+
+    '<label class="field"><span>Rendite %</span><input type="text" inputmode="decimal" data-k="ret" value="'+String(a.ret).replace('.',',')+'"></label>'+
+    '<button class="x" type="button" data-wdel="'+a.id+'" aria-label="'+esc(a.n)+' entfernen">×</button></li>'}).join('')+'</ul><div class="wsum"><span>Zusammen</span><span>'+eur(nowV)+' · '+eur(rate)+' / Monat</span></div><p class="note" style="margin-top:10px">Rendite ist ein Erfahrungswert pro Jahr, kein Versprechen: Breite ETFs lagen langfristig bei etwa 6 bis 7 %, Tagesgeld schwankt mit dem Leitzins. Die Spanne in der Kurve rechnet ETF, Aktien, Gold und Altersvorsorge mit 2 % weniger und 2 % mehr.</p>':
+    '<p class="muted" style="padding:10px 0;font-size:.92rem">Noch nichts eingetragen. Leg z. B. dein Tagesgeld, deinen Notgroschen oder deinen ETF-Sparplan an.</p>';
+  // Ziel
+  var gi=$('#w-goalinfo');
+  if(!(W.goal>0))gi.innerHTML='<p class="note">Setz dir ein Ziel, dann siehst du, wann du es erreichst.</p>';
+  else if(nowV>=W.goal)gi.innerHTML='<p class="big-answer">Schon geschafft.</p><p class="note" style="margin-top:6px">Du hast '+eur(nowV-W.goal)+' mehr als dein Ziel.</p>';
+  else if(hit){var y=Math.floor(hit.t/12),m=hit.t%12;gi.innerHTML='<p class="big-answer">'+ymLabel(wYm(hit.t))+'</p><p class="note" style="margin-top:6px">In '+(y?y+' Jahr'+(y>1?'en':''):'')+(y&&m?' und ':'')+(m?m+' Monat'+(m>1?'en':''):'')+' hast du '+eur(W.goal)+(W.goaln?' für '+esc(W.goaln):'')+' zusammen. Noch '+eur(W.goal-nowV)+' bis dahin.</p><div class="meter" style="margin-top:10px"><i style="width:'+Math.min(100,nowV/W.goal*100)+'%"></i></div>'}
+  else{var needR=0;for(var r2=10;r2<1e6;r2+=10){var bb=nowV;for(var j=0;j<W.years*12;j++)bb=bb*Math.pow(1.04,1/12)+r2;if(bb>=W.goal){needR=r2;break}}
+    gi.innerHTML='<p class="big-answer">Nicht in '+W.years+' Jahren</p><p class="note" style="margin-top:6px">Mit deiner jetzigen Sparrate reicht es im Zeitraum nicht. Mit etwa '+eur(needR)+' im Monat (bei 4 % Rendite) klappt es.</p>'}
+  // Verlauf
+  var hl=W.hist.slice().reverse(),hb=$('#w-hist');
+  hb.innerHTML=hl.length?'<ul class="whist">'+hl.map(function(h,i){var pv=hl[i+1],d=pv?h.v-pv.v:null;return '<li><span>'+ymLabel(h.ym)+'</span><span class="d '+(d==null?'':d>=0?'up':'dn')+'">'+(d==null?'':(d>=0?'+ ':'− ')+eur(Math.abs(d)))+'</span><span class="num">'+eur(h.v)+'</span><button class="x" type="button" data-whdel="'+h.ym+'" aria-label="Eintrag '+ymLabel(h.ym)+' löschen">×</button></li>'}).join('')+'</ul><p class="note" style="margin-top:10px">Den Stand für diesen Monat trägt IANES selbst ein, sobald du oben einen Kontostand änderst.</p>':'<p class="muted" style="font-size:.9rem">Sobald du Kontostände einträgst, entsteht hier dein echter Verlauf, Monat für Monat.</p>';
+}
+var wRT;window.addEventListener('resize',function(){clearTimeout(wRT);wRT=setTimeout(function(){if(location.hash==='#vermoegen')renderWealth()},150)});
+$('#w-years').addEventListener('change',function(){db.priv.wealth.years=+this.value;save();renderWealth()});
+$('#w-dyn').addEventListener('change',function(){db.priv.wealth.dyn=+this.value;save();renderWealth()});
+$('#w-infl').addEventListener('change',function(){db.priv.wealth.infl=this.checked;save();renderWealth()});
+$('#w-goal').addEventListener('change',function(){var v=parseAmt(this.value);db.priv.wealth.goal=isNaN(v)?0:v;save();renderWealth()});
+$('#w-goaln').addEventListener('change',function(){db.priv.wealth.goaln=this.value.trim();save();renderWealth()});
+$('#w-add').addEventListener('click',function(){var W=db.priv.wealth,first=!W.acc.length;W.acc.push({id:uid(),n:first?'Tagesgeld':'Neues Konto',kind:first?'tagesgeld':'etf',bal:0,rate:0,ret:first?2.5:6});save();renderWealth();var ins=$$('#w-acc li:last-child input');if(ins[0]){ins[0].focus();ins[0].select()}});
+$('#w-acc').addEventListener('change',function(e){var li=e.target.closest('[data-wa]'),k=e.target.dataset.k;if(!li||!k)return;var a=db.priv.wealth.acc.filter(function(x){return x.id===li.dataset.wa})[0];if(!a)return;
+  if(k==='n')a.n=e.target.value.trim()||'Konto';
+  else if(k==='kind'){var old=WK[a.kind];if(!old||+a.ret===old[1])a.ret=WK[e.target.value][1];a.kind=e.target.value}
+  else{var v=parseAmt(e.target.value);a[k]=isNaN(v)?0:v;if(k==='bal')wHistTouch()}
+  save();renderWealth()});
+$('#w-acc').addEventListener('click',function(e){var b=e.target.closest('[data-wdel]');if(!b)return;var W=db.priv.wealth,a=W.acc.filter(function(x){return x.id===b.dataset.wdel})[0];if(!a)return;
+  if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='?';b.setAttribute('aria-label','Nochmal tippen zum Löschen');setTimeout(function(){if(b.isConnected){b.dataset.sure='';b.textContent='×'}},2500);return}
+  W.acc=W.acc.filter(function(x){return x!==a});wHistTouch();save();toast(a.n+' entfernt');renderWealth()});
+$('#w-hist').addEventListener('click',function(e){var b=e.target.closest('[data-whdel]');if(!b)return;db.priv.wealth.hist=db.priv.wealth.hist.filter(function(h){return h.ym!==b.dataset.whdel});save();renderWealth()});
 
 /* ---------- Dialog: Privat ---------- */
 var dlgPF=$('#dlg-pf'),curPF=null,pfMode='fix';
@@ -2796,7 +2961,7 @@ function mergeImport(){
   });
   L.deleted=del;
   var bNewer=(B.settingsU||'')>(L.settingsU||'');
-  if(bNewer){if(B.sec)L.sec=B.sec;L.settings=B.settings;L.priv.set=B.priv.set;L.jobs.rate=B.jobs.rate;L.settingsU=B.settingsU}
+  if(bNewer){if(B.sec)L.sec=B.sec;L.settings=B.settings;L.priv.set=B.priv.set;if(B.priv.wealth)L.priv.wealth=B.priv.wealth;L.jobs.rate=B.jobs.rate;L.settingsU=B.settingsU}
   L.jobs.days=bNewer?Object.assign({},L.jobs.days,B.jobs.days):Object.assign({},B.jobs.days,L.jobs.days);
   L.jobs.ho=bNewer?Object.assign({},L.jobs.ho,B.jobs.ho):Object.assign({},B.jobs.ho,L.jobs.ho);
   if((B.lastBackup||'')>(L.lastBackup||''))L.lastBackup=B.lastBackup;
