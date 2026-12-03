@@ -292,6 +292,7 @@ dialog::backdrop{background:rgba(10,10,10,.42)}
 .vanhd{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end}
 .vanst{min-width:min(260px,100%);display:flex;flex-direction:column;gap:4px}
 .iplace{color:inherit}.iplace.none{color:var(--shu)}.vgroup{padding:10px 0;border-bottom:1px solid var(--line)}.vgroup .label{display:block;margin-bottom:6px}
+#i-icon .hob{box-shadow:inset 0 0 0 1px #C9A24A}
 #wohncv{width:100%;max-width:1000px;height:auto;image-rendering:pixelated;align-self:center;aspect-ratio:384/180;cursor:pointer;touch-action:manipulation}
 .wroom{display:grid;grid-template-columns:12px auto;gap:6px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .wroom .chips{grid-column:1/-1}.wsw{width:12px;height:12px;border:1px solid var(--ink)}
@@ -1617,7 +1618,15 @@ var KM=[['kleidung','Kleidung','衣','Fang hier an: Kleidung hängt am wenigsten
 /* Labels innerhalb einer Kategorie, damit z. B. Kleinkram nicht alles auf einmal zeigt */
 var LBP={kleidung:['Oberteile','Hosen & Röcke','Kleider','Unterwäsche','Sport','Schuhe','Taschen','Schmuck'],buecher:['Romane','Sachbücher','Lehrbücher','Comics & Manga'],papiere:['Verträge','Steuer','Uni','Garantien','Persönliches'],
   komono:['Küche','Bad','Technik','Deko','Hobby','Werkzeug','Büro','Haushalt'],erinnerung:['Fotos','Briefe','Andenken']};
-function invLabels(cat){var L=(LBP[cat]||[]).slice();invAct().forEach(function(i){if(i.cat===cat&&i.lb&&L.indexOf(i.lb)<0)L.push(i.lb)});return L}
+/* Hobbys als Labels: Sport-Hobbys bei Kleidung, Wissens-Hobbys bei Büchern, alle beim Kleinkram */
+var HLB={kleidung:{sport:1},buecher:{sprache:1,spirit:1,kultur:1,gesell:1,kreativ:1},komono:null,erinnerung:{kultur:1}};
+function myHobbies(){return (db.hobbies||[]).filter(function(h){return h&&h.name&&!h.archived})}
+/* nur die Hobbys, die du wirklich machst: nach Einträgen im letzten Jahr, höchstens 8 */
+function topHobbies(){var t=new Date(),y=new Date(t.getFullYear()-1,t.getMonth(),t.getDate()).toISOString().slice(0,10),C={};(db.entries||[]).forEach(function(e){if(e.hobby&&(e.date||'')>=y)C[e.hobby]=(C[e.hobby]||0)+1});
+  var H=myHobbies(),A=H.filter(function(h){return C[h.id]}).sort(function(a,b){return C[b.id]-C[a.id]});return (A.length?A:H).slice(0,8)}
+function hobbyLabels(cat){if(!(cat in HLB))return [];var f=HLB[cat];return topHobbies().filter(function(h){return !f||f[h.cat||catOf(h.id)]}).map(function(h){return h.name})}
+function hobbyByLabel(l){return myHobbies().filter(function(h){return h.name===l})[0]}
+function invLabels(cat){var H=hobbyLabels(cat),L=(LBP[cat]||[]).filter(function(l){return !(l==='Hobby'&&H.length)});L=cat==='komono'?H.concat(L):L.concat(H);invAct().forEach(function(i){if(i.cat===cat&&i.lb&&L.indexOf(i.lb)<0)L.push(i.lb)});return L.filter(function(l,k){return L.indexOf(l)===k})}
 var DEC=[['','offen'],['behalten','Behalten'],['spenden','Spenden'],['verkaufen','Verkaufen'],['verschenken','Verschenken'],['weg','Entsorgen']];
 var JOY=[['ja','✨','Macht Freude'],['vllt','?','Unsicher'],['nein','–','Keine Freude']];
 var SIZE=[[1,'S','passt in eine Hand'],[2,'M','passt in einen Rucksack'],[4,'L','groß und sperrig']];
@@ -1632,7 +1641,7 @@ function invDemo(){var L=[['Lieblings-Hoodie','kleidung','jacke',1,2,'Schrank','
   ['Lichterkette','komono','lampe',1,1,'Schlafzimmer','ja','behalten',1],['Bettwäsche','komono','decke',3,2,'Schrank','vllt','behalten',1],['Monstera','komono','pflanze',1,4,'Wohnzimmer','ja','behalten',0],['Gitarre','komono','gitarre',1,4,'Wohnzimmer','ja','behalten',1],
   ['Yogamatte','komono','matte',1,2,'Flur','ja','behalten',1],['Werkzeugkiste','komono','werkzeug',1,4,'Keller','ja','behalten',1],['Duftkerzen','komono','kerze',6,1,'Bad','vllt','',0],['Kosmetik','komono','kosmetik',14,1,'Bad','vllt','',0],
   ['Briefe von früher','erinnerung','brief',1,2,'Kiste','ja','',0],['Fotoalben','erinnerung','album',4,2,'Regal','ja','',0],['Kuscheltier','erinnerung','teddy',1,1,'Bett','ja','behalten',1]];
-  var DL={'Matcha-Schale':'Küche','Pfannen & Töpfe':'Küche','Laptop':'Technik','Analogkamera':'Hobby','Lichterkette':'Deko','Bettwäsche':'Haushalt','Monstera':'Deko','Gitarre':'Hobby','Yogamatte':'Hobby','Werkzeugkiste':'Werkzeug','Duftkerzen':'Deko','Kosmetik':'Bad','Romane':'Romane','Japanisch-Lehrbücher':'Lehrbücher','Steuerordner':'Steuer','Alte Uni-Skripte':'Uni','T-Shirts':'Oberteile','Jeans':'Hosen & Röcke','Unterwäsche':'Unterwäsche','Socken':'Unterwäsche','Ringe':'Schmuck','Wanderschuhe':'Schuhe','Alte Handtasche':'Taschen','Briefe von früher':'Briefe','Fotoalben':'Fotos','Kuscheltier':'Andenken'};
+  var DL={'Matcha-Schale':'Küche','Pfannen & Töpfe':'Küche','Laptop':'Technik','Analogkamera':'Fotografie','Lichterkette':'Deko','Bettwäsche':'Haushalt','Monstera':'Deko','Gitarre':'Gitarre','Yogamatte':'Yoga','Pole-Shorts':'Pole Dance','Sport-Shirts':'Yoga','Leggings':'Yoga','Werkzeugkiste':'Werkzeug','Duftkerzen':'Deko','Kosmetik':'Bad','Romane':'Romane','Japanisch-Lehrbücher':'Lehrbücher','Steuerordner':'Steuer','Alte Uni-Skripte':'Uni','T-Shirts':'Oberteile','Jeans':'Hosen & Röcke','Unterwäsche':'Unterwäsche','Socken':'Unterwäsche','Ringe':'Schmuck','Wanderschuhe':'Schuhe','Alte Handtasche':'Taschen','Briefe von früher':'Briefe','Fotoalben':'Fotos','Kuscheltier':'Andenken'};
   return {items:L.map(function(r){return {id:uid(),n:r[0],cat:r[1],ic:r[2],q:r[3],sz:r[4],w:r[5],joy:r[6],dec:r[7],van:!!r[8],lb:DL[r[0]],demo:true}}),done:{}}}
 function iicon(n){return IIC[n]?icon(n):icon(n)}
 function invAct(){return inv().items.filter(function(i){return !i.gone})}
@@ -1727,7 +1736,8 @@ function wsp(id){return WSP.filter(function(s){return s[0]===id})[0]}
 function wroom(id){return WROOM.filter(function(r){return r[0]===id})[0]}
 function wcap(s){return Math.floor((s[5]-1)/15)*Math.floor((s[6]-1)/15)}
 function wIn(id){return invAct().filter(function(i){return i.wo===id&&LET.indexOf(i.dec)<0})}
-function wSuggest(i){var lb=i.lb||'',ic=i.ic;
+function wSuggest(i){var lb=i.lb||'',ic=i.ic,hb=lb&&hobbyByLabel(lb);
+  if(hb){var hc=hb.cat||catOf(hb.id);if(i.cat==='buecher')return 'regal';if(i.cat==='kleidung')return 'kniestock';if(hb.id==='matcha'||hb.id==='vegan')return 'kueche-oben';if(hc==='sport')return 'bett';if(hc==='technik')return 'spitzboden';if(hc==='alltag'||hc==='spirit')return 'wandregal';return 'regal'}
   if(i.cat==='kleidung')return {bh:1,socken:1,leggings:1}[ic]?'kniestock':{laufen:1,tasche:1}[ic]?'bett':'kleiderschrank';
   if(i.cat==='buecher')return 'regal';if(i.cat==='papiere')return 'sideboard';if(i.cat==='erinnerung')return ic==='album'?'regal':'spitzboden';
   if(lb==='Küche'||ic==='tasse')return ic==='kochen'?'kueche-unten':'kueche-oben';if(ic==='kochen')return 'kueche-unten';
@@ -1825,8 +1835,8 @@ function iLbUI(){var cat=$('#i-cat').value,L=invLabels(cat),cur=$('#i-lb').value
   $('#i-lbs').innerHTML=L.map(function(l){return '<button type="button" class="chip" data-ilbp="'+esc(l)+'" aria-pressed="'+(cur===l)+'">'+esc(l)+'</button>'}).join('')}
 document.addEventListener('change',function(e){if(e.target&&e.target.id==='i-cat')iLbUI()});
 document.addEventListener('input',function(e){if(e.target&&e.target.id==='i-lb')iLbUI()});
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-ilbp]');if(!b)return;var v=b.dataset.ilbp,inp=$('#i-lb');inp.value=inp.value.trim()===v?'':v;iLbUI()});
-function iUI(){$('#i-icon').innerHTML=Object.keys(IIN).map(function(k){return '<button type="button" data-ii="'+k+'" aria-pressed="'+(k===ie.ic)+'"><img src="'+iicon(k)+'" alt="">'+IIN[k]+'</button>'}).join('');
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-ilbp]');if(!b)return;var v=b.dataset.ilbp,inp=$('#i-lb');inp.value=inp.value.trim()===v?'':v;var hb=inp.value&&hobbyByLabel(v);if(hb&&hb.icon&&ie&&(!ieId||ie.ic==='shirt')){ie.ic=hb.icon;iUI()}iLbUI()});
+function iUI(){var HI=topHobbies().filter(function(h,k,a){return h.icon&&!IIN[h.icon]&&a.findIndex(function(x){return x.icon===h.icon})===k});$('#i-icon').innerHTML=HI.map(function(h){return '<button type="button" class="hob" data-ii="'+h.icon+'" aria-pressed="'+(h.icon===ie.ic)+'"><img src="'+iicon(h.icon)+'" alt="">'+esc(h.name)+'</button>'}).join('')+Object.keys(IIN).map(function(k){return '<button type="button" data-ii="'+k+'" aria-pressed="'+(k===ie.ic)+'"><img src="'+iicon(k)+'" alt="">'+IIN[k]+'</button>'}).join('');
   $('#i-size').innerHTML=SIZE.map(function(s){return '<button type="button" class="chip" data-isz="'+s[0]+'" aria-pressed="'+((ie.sz||1)===s[0])+'">'+s[1]+' · '+s[2]+'</button>'}).join('')}
 
 /* ---------- Bücherregal ---------- */
