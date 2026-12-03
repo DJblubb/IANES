@@ -1,0 +1,37 @@
+/* IANES fürs iPhone: Seitenleiste wird zur Leiste unten */
+html.ianes-web,html.ianes-web body{height:100%;overscroll-behavior:none}
+html.ianes-web body{display:flex;flex-direction:column;height:100dvh;-webkit-tap-highlight-color:transparent}
+html.ianes-web main{order:1;flex:1;height:auto;min-height:0}
+html.ianes-web .rail{order:2;width:auto!important;height:auto;flex-direction:row;align-items:stretch;box-shadow:0 -1px 0 var(--rail-line);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));background:var(--rail)}
+html.ianes-web .rail::after,html.ianes-web .drag,html.ianes-web .brand,html.ianes-web .rail>.nav:has(#b-quick),html.ianes-web #b-quick,html.ianes-web .sec,html.ianes-web #sites,html.ianes-web .rstreak,html.ianes-web #b-slim,html.ianes-web .rail kbd,html.ianes-web .rail .badge+kbd{display:none!important}
+html.ianes-web .rscroll{flex:1;overflow:visible;padding:0;margin:0;min-width:0}
+html.ianes-web #nav{display:flex;flex-direction:row;gap:0;padding:0;margin:0}
+html.ianes-web #nav [data-go=news],html.ianes-web #nav [data-go=erfolge],html.ianes-web #nav [data-go=schrein]{display:none!important}
+html.ianes-web .rail .foot{border:0;padding:0;margin:0;display:flex;flex-direction:row;flex:0 0 auto}
+html.ianes-web .rail .nav button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 2px;border-radius:10px;font-size:.62rem;letter-spacing:.02em;grid-template-columns:none}
+html.ianes-web .rail .nav button img{width:26px;height:26px}
+html.ianes-web .rail .nav button .ext{width:26px;height:26px;font-size:.9rem}
+html.ianes-web .rail .nav button>span:not(.badge):not(.ext){overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html.ianes-web .rail .nav button[aria-current="true"]::before{left:22%;right:22%;top:-4px;bottom:auto;width:auto;height:3px;border-radius:0 0 3px 3px}
+html.ianes-web .rail .nav button[aria-current="true"]{background:var(--rail-on)}
+html.ianes-web .rail .badge{position:absolute;top:2px;right:calc(50% - 22px);min-width:16px;height:16px;font-size:.56rem;padding:0 4px}
+html.ianes-web #b-set{width:52px}
+html.ianes-web #teaser,html.ianes-web .hvoice .hv-mic{display:none!important}
+html.ianes-web #home .wrap{padding:calc(18px + env(safe-area-inset-top,0px)) 16px 40px}
+html.ianes-web .hhead h1{font-size:2.3rem}
+html.ianes-web #dlg-set .box:first-child,html.ianes-web #upd-box{display:none!important}
+html.ianes-web dialog{max-width:calc(100vw - 20px);max-height:calc(100dvh - 30px)}
+/* Abfragen und Ladebalken */
+.wq-back{position:fixed;inset:0;z-index:9999;background:rgba(20,18,16,.45);display:grid;place-items:center;padding:20px}
+.wq{background:var(--card,#F6F5F1);color:var(--ink,#141414);border:1px solid var(--ink,#141414);box-shadow:4px 4px 0 var(--ink,#141414);max-width:360px;padding:20px 20px 16px;font-size:.95rem;line-height:1.5}
+.wq b{font-family:var(--f-display,serif);font-size:1.25rem;font-weight:500;display:block;margin-bottom:6px}
+.wq p{margin:0 0 16px}
+.wq-row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.wq-prog{position:fixed;left:16px;right:16px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:9998;background:var(--ink,#141414);color:var(--paper,#ECECE8);padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:6px 10px;font-size:.85rem;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+.wq-prog i{grid-column:1/-1;height:6px;background:rgba(255,255,255,.18);display:block}
+.wq-prog em{display:block;height:100%;width:0;background:#D9482F;transition:width .2s}
+.wq-prog small{font-family:var(--f-mono,monospace);order:0}
+.a2hs{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:50;background:var(--card);border:1px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:12px 40px 12px 14px;display:flex;flex-direction:column;gap:2px;font-size:.86rem;line-height:1.45}
+.a2hs b{font-family:var(--f-display);font-weight:500;font-size:1.05rem}.a2hs i{font-style:normal;color:var(--shu)}
+.a2hs button{all:unset;cursor:pointer;position:absolute;top:6px;right:10px;font-size:1.3rem;line-height:1;padding:4px}
+html.ianes-web .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;left:16px!important;right:16px!important;transform:none!important;max-width:none!important}

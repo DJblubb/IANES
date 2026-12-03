@@ -1,0 +1,20 @@
+Offline-KI im IANES-Kleiderschrank
+==================================
+
+Alle Modelle laufen nur auf diesem Rechner. Es werden keine Bilder verschickt.
+
+1. Freistellen: ormbg (Open Remove Background Model)
+   Quelle: huggingface.co/onnx-community/ormbg-ONNX (Original: schirrmacher/ormbg)
+   Lizenz: Apache License 2.0
+
+2. Erkennen: Marqo-FashionCLIP (Bildteil)
+   Quelle: huggingface.co/Marqo/marqo-fashionCLIP
+   Lizenz: Apache License 2.0
+
+3. Laufzeit: ONNX Runtime (onnxruntime-node)
+   Quelle: github.com/microsoft/onnxruntime
+   Lizenz: MIT
+
+Die Begriffe, nach denen sortiert wird, stehen in ai-labels.js und wurden einmalig
+mit dem Textteil von Marqo-FashionCLIP in labels.json übersetzt (tools/make_labels.js).
+Den vollständigen Text der Apache License 2.0 findest du unter apache.org/licenses/LICENSE-2.0.
