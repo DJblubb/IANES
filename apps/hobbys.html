@@ -291,6 +291,7 @@ dialog::backdrop{background:rgba(10,10,10,.42)}
 .vanwrap{padding:clamp(16px,2.6vw,22px);display:flex;flex-direction:column;gap:12px}
 .vanhd{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end}
 .vanst{min-width:min(260px,100%);display:flex;flex-direction:column;gap:4px}
+.iplace{color:inherit}.iplace.none{color:var(--shu)}.vgroup{padding:10px 0;border-bottom:1px solid var(--line)}.vgroup .label{display:block;margin-bottom:6px}
 #wohncv{width:100%;max-width:1000px;height:auto;image-rendering:pixelated;align-self:center;aspect-ratio:384/180;cursor:pointer;touch-action:manipulation}
 .wroom{display:grid;grid-template-columns:12px auto;gap:6px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .wroom .chips{grid-column:1/-1}.wsw{width:12px;height:12px;border:1px solid var(--ink)}
@@ -415,7 +416,7 @@ dialog::backdrop{background:rgba(10,10,10,.42)}
 .wai-ok{font-size:.86rem;margin:10px 0;line-height:1.5}.wai-ok span{font-family:var(--f-display);margin-right:4px}.wai-ok small{display:block;color:var(--ink-soft);font-size:.76rem}
 .werase{font-size:.8rem;color:var(--ink-soft);line-height:1.5;margin:0}.werase span{font-family:var(--f-display);color:var(--ink);margin-right:4px}.werase .cklink{font-size:.8rem}
 #wpimg{cursor:crosshair;touch-action:none}
-.wboard{position:relative;width:200px;aspect-ratio:6/7;flex:none;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 42%,color-mix(in srgb,var(--tc) 7%,#FBF8F1) 0%,color-mix(in srgb,var(--tc) 16%,#EFE9DC) 100%);overflow:hidden;align-self:start}
+.wboard{position:relative;isolation:isolate;width:200px;aspect-ratio:6/7;flex:none;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 42%,color-mix(in srgb,var(--tc) 7%,#FBF8F1) 0%,color-mix(in srgb,var(--tc) 16%,#EFE9DC) 100%);overflow:hidden;align-self:start}
 .wboard::after{content:"";position:absolute;inset:6px;border:1px solid color-mix(in srgb,var(--tc) 22%,transparent);pointer-events:none}
 .wboard .wbp{position:absolute;image-rendering:pixelated;filter:drop-shadow(2px 3px 0 rgba(40,30,20,.14))}
 .wboard .wmot{position:absolute;image-rendering:pixelated;opacity:.92;z-index:0}
@@ -457,6 +458,7 @@ dialog::backdrop{background:rgba(10,10,10,.42)}
       <a href="#zyklus" data-g="koe"><i lang="ja" aria-hidden="true">月</i>Zyklus</a>
       <a href="#inventar" data-g="inv"><i lang="ja" aria-hidden="true">物</i>Dinge</a>
       <a href="#wohnung" data-g="inv"><i lang="ja" aria-hidden="true">住</i>Wohnung</a>
+      <a href="#van" data-g="inv"><i lang="ja" aria-hidden="true">車</i>Van</a>
       <a href="#schrank" data-g="inv"><i lang="ja" aria-hidden="true">衣</i>Kleiderschrank</a>
       <a href="#outfits" data-g="inv"><i lang="ja" aria-hidden="true">組</i>Kombinieren</a>
       <a href="#kaufcheck" data-g="inv"><i lang="ja" aria-hidden="true">買</i>Kauf-Check</a>
@@ -510,7 +512,7 @@ dialog::backdrop{background:rgba(10,10,10,.42)}
       <div class="chips" id="i-lbs" style="margin-top:-6px"></div>
       <div class="field"><span>Pixel-Symbol</span><div class="hpick" id="i-icon" role="group" aria-label="Symbol wählen"></div></div>
       <div class="zsec"><span class="label">Größe (für den Platz im Van)</span><div class="chips" id="i-size"></div></div>
-      <label class="field"><span>Wo ist es gerade?</span><input type="text" id="i-w" autocomplete="off" placeholder="z. B. Kleiderschrank, Keller"></label>
+      <label class="field" hidden><span>Wo ist es gerade?</span><input type="text" id="i-w" autocomplete="off" placeholder="z. B. Kleiderschrank, Keller"></label>
       <label class="field"><span>Notiz (optional)</span><textarea id="i-note" rows="2"></textarea></label>
     </div>
     <div class="df"><div id="i-del"></div><div style="display:flex;gap:8px"><button class="btn ghost" type="button" data-close>Abbrechen</button><button class="btn" type="submit">Speichern</button></div></div>
@@ -1641,10 +1643,9 @@ var LET=['spenden','verkaufen','verschenken','weg'];
 function kmStat(c){var I=invAct().filter(function(i){return i.cat===c}),d=I.filter(function(i){return i.dec}).length;return {n:I.length,d:d}}
 function invCard(i){var off=LET.indexOf(i.dec)>-1;
   return '<article class="icard pxf'+(off?' off':'')+'"><img class="iic'+(i.wid?' wlinked':'')+'" src="'+((i.wid&&wpxOf(i.wid))||iicon(i.ic))+'" alt=""><div class="ibody"><div class="itop"><b>'+esc(i.n)+'</b>'+((+i.q||1)>1?'<span class="iq">× '+i.q+'</span>':'')+'<button class="btn link" type="button" data-iedit="'+i.id+'" aria-label="'+esc(i.n)+' bearbeiten" style="margin-left:auto;font-size:.78rem">Bearbeiten</button></div>'+
-   (i.wid?'<a class="wlinktag" href="#schrank">衣 im Kleiderschrank</a>':'')+'<span class="note">'+(i.lb?'<span class="ilb">'+esc(i.lb)+'</span>':'')+esc(i.w||'ohne Ort')+' · '+SIZE.filter(function(s){return s[0]===(i.sz||1)})[0][1]+'</span>'+
+   (i.wid?'<a class="wlinktag" href="#schrank">衣 im Kleiderschrank</a>':'')+'<span class="note">'+(i.lb?'<span class="ilb">'+esc(i.lb)+'</span>':'')+(i.wo&&wsp(i.wo)?'<a class="iplace" href="#wohnung">'+esc(i.w)+'</a>':'<a class="iplace none" href="#wohnung">noch einräumen</a>')+(i.van?' · im Van':'')+' · '+SIZE.filter(function(s){return s[0]===(i.sz||1)})[0][1]+'</span>'+
    '<div class="irow"><span class="label">Freude?</span><div class="chips">'+JOY.map(function(j){return '<button type="button" class="chip joy" data-ijoy="'+i.id+'" data-v="'+j[0]+'" aria-pressed="'+(i.joy===j[0])+'" title="'+j[2]+'" aria-label="'+j[2]+'">'+j[1]+'</button>'}).join('')+'</div></div>'+
-   '<div class="irow"><select data-idec="'+i.id+'" aria-label="Entscheidung für '+esc(i.n)+'">'+DEC.map(function(d){return '<option value="'+d[0]+'"'+((i.dec||'')===d[0]?' selected':'')+'>'+d[1]+'</option>'}).join('')+'</select>'+
-   '<button type="button" class="chip vanbtn" data-ivan="'+i.id+'" aria-pressed="'+!!i.van+'"'+(off?' disabled':'')+'><img src="'+icon('van')+'" alt="">'+(i.van?'Im Van':'In den Van')+'</button></div></div></article>'}
+   '<div class="irow"><select data-idec="'+i.id+'" aria-label="Entscheidung für '+esc(i.n)+'">'+DEC.map(function(d){return '<option value="'+d[0]+'"'+((i.dec||'')===d[0]?' selected':'')+'>'+d[1]+'</option>'}).join('')+'</select>'+'</div></div></article>'}
 function vInv(){var I=invAct(),A=inv().items,f=st.iff||'alle',done=inv().done;
   var tot=I.reduce(function(a,i){return a+(+i.q||1)},0),kept=I.filter(function(i){return i.dec==='behalten'}),gone=A.filter(function(i){return i.gone}),goneN=gone.reduce(function(a,i){return a+(+i.q||1)},0),
       joyQ=kept.length?Math.round(kept.filter(function(i){return i.joy==='ja'}).length/kept.length*100):0;
@@ -1659,16 +1660,13 @@ function vInv(){var I=invAct(),A=inv().items,f=st.iff||'alle',done=inv().done;
   var demoB=A.some(function(i){return i.demo})?'<div class="panel" style="margin-bottom:18px;display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap"><span><b>Beispielinventar.</b> So sieht der Reiter gefüllt aus. Lösch es, bevor du deine eigenen Sachen einträgst.</span><button class="btn small" type="button" data-act="iclear">Beispiele löschen</button></div>':'';
   var LB=I.filter(function(i){return LET.indexOf(i.dec)>-1});
   return head('物','Inventar','Dein Besitz','<button class="btn" type="button" data-act="inew">+ Teil</button>')+demoB+
-  '<div class="vanwrap pxf"><div class="vanhd"><div><span class="label">Dein Van · Stufe '+L+' von 6</span><h3>'+VLV[L][1]+'</h3></div><div class="vanst"><span class="label">Platz</span><div class="bbar'+(sp>VCAP?' full':'')+'" aria-label="'+sp+' von '+VCAP+' Platz belegt"><i style="width:'+Math.min(100,sp/VCAP*100)+'%"></i></div><span class="note">'+sp+' / '+VCAP+(sp>VCAP?' · Zu voll! Der Van ächzt. Lass etwas los.':'')+'</span></div></div>'+
-   '<canvas id="vancv" width="240" height="108" role="img" aria-label="Pixel-Van mit '+V.length+' Teilen eingerichtet"></canvas>'+
-   '<p class="note">'+(V.length?V.length+' Teile im Van. ':'Noch leer. ')+(next?'Noch '+(next[0]-V.length)+' Teile bis „'+next[1]+'“. ':'Voll ausgebaut! ')+'Pack mit „In den Van“ ein, was du auf jeden Fall mitnehmen würdest. So siehst du, was du wirklich brauchst.</p></div>'+
   '<div class="grid2" style="margin:20px 0">'+
    '<div class="panel"><div class="ph"><span class="label">Überblick</span></div><div class="istats"><div><b class="px">'+tot+'</b><span class="label">Teile</span></div><div><b class="px">'+kept.length+'</b><span class="label">behalten</span></div><div><b class="px">'+goneN+'</b><span class="label">losgelassen</span></div><div><b class="px">'+joyQ+' %</b><span class="label">Freude-Quote</span></div></div>'+
    KM.map(function(k){var n=I.filter(function(i){return i.cat===k[0]}).reduce(function(a,i){return a+(+i.q||1)},0);return '<div class="ibar"><span>'+k[1]+'</span><div class="bbar"><i style="width:'+(tot?n/tot*100:0)+'%;background:var(--ink)"></i></div><span class="note">'+n+'</span></div>'}).join('')+'</div>'+
    '<div class="panel"><div class="ph"><span class="label">KonMari-Weg</span>'+(nextCat?'<span class="note">Als Nächstes: '+nextCat[1]+'</span>':'<span class="note">Alles geschafft ✨</span>')+'</div><ol class="kmpath">'+KM.map(function(k,ix){var s=kmStat(k[0]),dn=done[k[0]],cur=nextCat&&nextCat[0]===k[0];
      return '<li class="'+(dn?'done':cur?'cur':'')+(k[4].length>1?' subc':'')+'"><span class="seal" lang="ja" aria-hidden="true">'+k[2]+'</span><div><b>'+k[4]+'. '+k[1]+'</b><span class="note">'+(dn?'Abgeschlossen am '+deDate(dn):s.n?s.d+' von '+s.n+' entschieden':'Noch nichts erfasst')+'</span>'+(cur?'<p class="note">'+k[3]+'</p>':'')+
      (!dn&&s.n&&s.d===s.n?'<button class="btn small" type="button" data-kmdone="'+k[0]+'" style="margin-top:6px">Kategorie abschließen · +40 XP</button>':'')+'</div></li>'}).join('')+'</ol></div></div>'+
-  '<div class="chips" style="margin-bottom:16px">'+[['alle','Alle'],['offen','Offen'],['freude','Macht Freude'],['los','Loslassen'],['van','Im Van']].concat(KM.map(function(k){return [k[0],k[1]]})).map(function(c){var n=c[0]==='alle'?I.length:I.filter(function(i){return c[0]==='offen'?!i.dec:c[0]==='los'?LET.indexOf(i.dec)>-1:c[0]==='van'?i.van:c[0]==='freude'?i.joy==='ja':i.cat===c[0]}).length;return '<button type="button" class="chip" data-iff="'+c[0]+'" aria-pressed="'+(f===c[0])+'">'+c[1]+' · '+n+'</button>'}).join('')+'</div>'+
+  '<div class="chips" style="margin-bottom:16px">'+[['alle','Alle'],['offen','Offen'],['freude','Macht Freude'],['los','Loslassen']].concat(KM.map(function(k){return [k[0],k[1]]})).map(function(c){var n=c[0]==='alle'?I.length:I.filter(function(i){return c[0]==='offen'?!i.dec:c[0]==='los'?LET.indexOf(i.dec)>-1:c[0]==='van'?i.van:c[0]==='freude'?i.joy==='ja':i.cat===c[0]}).length;return '<button type="button" class="chip" data-iff="'+c[0]+'" aria-pressed="'+(f===c[0])+'">'+c[1]+' · '+n+'</button>'}).join('')+'</div>'+
   lbRow+(list.length?(grouped||'<div class="igrid">'+list.map(invCard).join('')+'</div>'):'<div class="empty"><img class="ic big" src="'+icon('kiste')+'" alt=""><b>'+(I.length?'Hier ist nichts':'Noch nichts erfasst')+'</b><span>'+(I.length?'Wähl einen anderen Filter.':'Starte mit deiner Kleidung: alles auf einen Haufen und Teil für Teil eintragen.')+'</span><button class="btn" type="button" data-act="inew">+ Erstes Teil</button></div>')+
   '<div class="grid2" style="margin-top:20px"><div class="panel"><div class="ph"><span class="label">Loslass-Kiste</span><span class="note">'+LB.length+' Teile</span></div>'+
    (LB.length?LET.map(function(d){var X=LB.filter(function(i){return i.dec===d});return X.length?'<div class="lgroup"><span class="label">'+DEC.filter(function(z){return z[0]===d})[0][1]+'</span>'+X.map(function(i){return '<div class="lrow"><img src="'+iicon(i.ic)+'" alt=""><span>'+esc(i.n)+((+i.q||1)>1?' × '+i.q:'')+'</span><button class="btn small" type="button" data-igo="'+i.id+'">Danke & tschüss</button></div>'}).join('')+'</div>':''}).join(''):'<p class="note">Wenn du bei einem Teil Spenden, Verkaufen, Verschenken oder Entsorgen wählst, landet es hier. Sag ihm Danke, bevor es geht. So macht es Marie Kondo.</p>')+'</div>'+
@@ -1737,6 +1735,12 @@ function wSuggest(i){var lb=i.lb||'',ic=i.ic;
   if(lb==='Deko'||{kerze:1,vase:1,pflanze:1,rahmen:1,lampe:1}[ic])return 'wandregal';if(lb==='Haushalt'||{decke:1,kissen:1}[ic])return 'bett';
   if(ic==='gitarre'||ic==='foto')return 'regal';return 'spitzboden'}
 function wPlace(i,id){var s=wsp(id);i.wo=id;i.w=wroom(s[1])[1]+': '+s[2]}
+function vVan(){var I=invAct().filter(function(i){return LET.indexOf(i.dec)<0}),V=vanItems(),sp=vanSpace(),L=vanLevel(V.length),next=VLV[L+1];
+  return head('車','Inventar','Van','')+  '<div class="vanwrap pxf"><div class="vanhd"><div><span class="label">Dein Van · Stufe '+L+' von 6</span><h3>'+VLV[L][1]+'</h3></div><div class="vanst"><span class="label">Platz</span><div class="bbar'+(sp>VCAP?' full':'')+'" aria-label="'+sp+' von '+VCAP+' Platz belegt"><i style="width:'+Math.min(100,sp/VCAP*100)+'%"></i></div><span class="note">'+sp+' / '+VCAP+(sp>VCAP?' · Zu voll! Der Van ächzt. Lass etwas los.':'')+'</span></div></div>'+
+   '<canvas id="vancv" width="240" height="108" role="img" aria-label="Pixel-Van mit '+V.length+' Teilen eingerichtet"></canvas>'+
+   '<p class="note">'+(V.length?V.length+' Teile im Van. ':'Noch leer. ')+(next?'Noch '+(next[0]-V.length)+' Teile bis „'+next[1]+'“. ':'Voll ausgebaut! ')+'Tipp unten an, was du auf jeden Fall mitnehmen würdest. So siehst du, was du wirklich brauchst.</p></div>'+
+  '<div class="panel" style="margin-top:20px"><div class="ph"><span class="label">Was kommt mit?</span><span class="note">'+V.length+' von '+I.length+' Teilen</span></div>'+
+  (I.length?KM.map(function(k){var X=I.filter(function(i){return i.cat===k[0]});return X.length?'<div class="vgroup"><span class="label">'+k[1]+'</span><div class="chips wput">'+X.map(function(i){return '<button type="button" class="chip" data-ivan="'+i.id+'" aria-pressed="'+!!i.van+'"><img src="'+iicon(i.ic)+'" alt="">'+esc(i.n)+(i.van?' ✓':'')+'</button>'}).join('')+'</div></div>':''}).join(''):'<p class="note">Leg zuerst unter „Dinge“ deine Sachen an.</p>')+'</div>'}
 function vWohn(){var I=invAct().filter(function(i){return LET.indexOf(i.dec)<0}),placed=I.filter(function(i){return i.wo&&wsp(i.wo)}),open=I.filter(function(i){return !(i.wo&&wsp(i.wo))});
   var sel=wsp(st.wsp)?st.wsp:'kleiderschrank',S=wsp(sel),inS=wIn(sel),cap=wcap(S),pct=I.length?Math.round(placed.length/I.length*100):0,cf=st.wcat||'';
   var openF=open.filter(function(i){return !cf||i.cat===cf});
@@ -1940,13 +1944,13 @@ function ACH(){var E=db.entries,S=streak(),P=places(),C={},maxL=0,trees=0;P.forE
     ['Wunsch erfüllt','5 Dinge von der Wunschliste geschafft.',qd>=5,'#7DB46C'],['Baum gepflanzt','Einen Skill-Baum komplett.',trees>=1,'#6BAA4F']]}
 /* ---------- Ansichten ---------- */
 var st={hobby:null,filter:'alle'};
-var VIEWS=['schrank','outfits','kaufcheck','wliste','hof','hobbys','tagebuch','orte','wunsch','buecher','inventar','wohnung','zyklus','einstellungen','training','ernaehrung'];
+var VIEWS=['schrank','outfits','kaufcheck','wliste','hof','hobbys','tagebuch','orte','wunsch','buecher','inventar','wohnung','van','zyklus','einstellungen','training','ernaehrung'];
 function view(){var h=location.hash.slice(1);if(h.indexOf('h-')===0){st.hobby=h.slice(2);return 'hobby'}return VIEWS.indexOf(h)>-1?h:'hof'}
-function render(){var v=view();var G={schrank:1,outfits:1,kaufcheck:1,wliste:1,inventar:1,wohnung:1}[v]?'inv':{training:1,ernaehrung:1,zyklus:1}[v]?'koe':v==='einstellungen'?(document.body.dataset.g||'akt'):'akt';document.body.dataset.g=G;if(G==='inv'){try{invSync();save()}catch(e){}}$$('.groups a').forEach(function(a){a.setAttribute('aria-current',String(a.dataset.g===G))});$$('.tabs a').forEach(function(a){a.setAttribute('aria-current',a.getAttribute('href')==='#'+(v==='hobby'?'hobbys':v)?'page':'false')});
+function render(){var v=view();var G={schrank:1,outfits:1,kaufcheck:1,wliste:1,inventar:1,wohnung:1,van:1}[v]?'inv':{training:1,ernaehrung:1,zyklus:1}[v]?'koe':v==='einstellungen'?(document.body.dataset.g||'akt'):'akt';document.body.dataset.g=G;if(G==='inv'){try{invSync();save()}catch(e){}}$$('.groups a').forEach(function(a){a.setAttribute('aria-current',String(a.dataset.g===G))});$$('.tabs a').forEach(function(a){a.setAttribute('aria-current',a.getAttribute('href')==='#'+(v==='hobby'?'hobbys':v)?'page':'false')});
   var s=season();$('#season').innerHTML='<i lang="ja" aria-hidden="true">'+s.k+'</i>'+s.n+' · Tag '+s.day;
   $('#banners').innerHTML=db.demo?'<div class="banner"><div class="wrap"><span><b>Beispieldaten.</b> So sieht IANES Hobbys gefüllt aus. Lösch sie, wenn du mit deinen eigenen Einträgen starten willst. Deine Hobbys bleiben dabei, nur Einträge und Fortschritt werden geleert.</span><button class="btn small" type="button" data-act="cleardemo">Beispieldaten löschen</button></div></div>':'';
-  if(v==='schrank'||v==='outfits'||v==='kaufcheck'||v==='wliste')wDemo();var M=$('#main');M.innerHTML=({wliste:vListe,schrank:vSchrank,outfits:vOutfits,kaufcheck:vKauf,hof:vHof,hobbys:vSkills,hobby:vHobby,tagebuch:vLog,orte:vPlaces,wunsch:vWish,erfolge:vAch,buecher:vBooks,einstellungen:vSet,training:vTraining,ernaehrung:vFood,inventar:vInv,wohnung:vWohn,zyklus:function(){var N=cycNow();return vCycle()+'<div style="height:20px"></div>'+guideHTML(N?({mens:'mens',follikel:'follikel',fenster:'ov',ov:'ov',luteal:'luteal',luteal2:'luteal'}[N.ph]):'')}}[v])();
-  if(v==='hof')startStage();else stopStage();if(v==='erfolge')drawMedals();if(v==='inventar')drawVan();if(v==='wohnung')drawWohn()}
+  if(v==='schrank'||v==='outfits'||v==='kaufcheck'||v==='wliste')wDemo();var M=$('#main');M.innerHTML=({wliste:vListe,schrank:vSchrank,outfits:vOutfits,kaufcheck:vKauf,hof:vHof,hobbys:vSkills,hobby:vHobby,tagebuch:vLog,orte:vPlaces,wunsch:vWish,erfolge:vAch,buecher:vBooks,einstellungen:vSet,training:vTraining,ernaehrung:vFood,inventar:vInv,wohnung:vWohn,van:vVan,zyklus:function(){var N=cycNow();return vCycle()+'<div style="height:20px"></div>'+guideHTML(N?({mens:'mens',follikel:'follikel',fenster:'ov',ov:'ov',luteal:'luteal',luteal2:'luteal'}[N.ph]):'')}}[v])();
+  if(v==='hof')startStage();else stopStage();if(v==='erfolge')drawMedals();if(v==='van')drawVan();if(v==='wohnung')drawWohn()}
 function head(k,lab,t,right){return '<div class="vhead"><div class="ttl"><span class="kanji" lang="ja" aria-hidden="true">'+k+'</span><div><span class="label">'+lab+'</span><h2>'+t+'</h2></div></div>'+(right||'')+'</div>'}
 function segs(xp){var L=level(xp),lo=lvlNeed(L),hi=lvlNeed(Math.min(10,L+1)),p=L>=10?1:(xp-lo)/(hi-lo),h='';for(var i=0;i<10;i++)h+=i<L?'<i class="on"></i>':i===L&&L<10?'<i class="part" style="--p:'+Math.round(p*100)+'%"></i>':'<i></i>';return '<div class="seg" aria-label="Stufe '+L+' von 10">'+h+'</div>'}
 function entryLI(e){var h=hobby(e.hobby)||{name:'?',icon:'stern'};return '<li><div class="entry">'+img(h.icon)+'<span><b>'+esc(e.what||h.name)+'</b></span><span class="when">'+deDate(e.date)+'</span>'+
