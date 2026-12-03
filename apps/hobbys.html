@@ -427,6 +427,8 @@ dialog::backdrop{background:rgba(10,10,10,.42)}
 .wobi:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .wnew{position:absolute;top:6px;left:6px;z-index:2;font-family:var(--f-display);font-size:.8rem;line-height:1;padding:3px 4px;background:var(--shu,#C2412D);color:#fff}
 /*WCSS-END*/
+.ilb{display:inline-block;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--ink);padding:0 5px;margin-right:6px;line-height:1.5;vertical-align:1px}
+.ilbgroup .ilb{display:none}.ilbgroup{margin-bottom:22px}.ilbgroup h4{margin:0 0 10px;display:flex;align-items:baseline;gap:6px;border-bottom:1px solid var(--line);padding-bottom:6px}
 </style>
 
 <link rel="stylesheet" href="../web-app.css">
@@ -497,6 +499,8 @@ dialog::backdrop{background:rgba(10,10,10,.42)}
     <div class="db">
       <label class="field"><span>Was ist es?</span><input type="text" id="i-name" autocomplete="off" placeholder="z. B. Lieblingspulli"></label>
       <div class="f2"><label class="field"><span>KonMari-Kategorie</span><select id="i-cat"></select></label><label class="field"><span>Anzahl</span><input type="number" id="i-q" min="1" max="999" inputmode="numeric"></label></div>
+      <label class="field"><span>Label (optional, z. B. Küche, Bad, Technik)</span><input type="text" id="i-lb" list="i-lb-dl" autocomplete="off" maxlength="30" placeholder="Eigenes Label oder unten wählen"><datalist id="i-lb-dl"></datalist></label>
+      <div class="chips" id="i-lbs" style="margin-top:-6px"></div>
       <div class="field"><span>Pixel-Symbol</span><div class="hpick" id="i-icon" role="group" aria-label="Symbol wählen"></div></div>
       <div class="zsec"><span class="label">Größe (für den Platz im Van)</span><div class="chips" id="i-size"></div></div>
       <label class="field"><span>Wo ist es gerade?</span><input type="text" id="i-w" autocomplete="off" placeholder="z. B. Kleiderschrank, Keller"></label>
@@ -1601,6 +1605,10 @@ var KM=[['kleidung','Kleidung','衣','Fang hier an: Kleidung hängt am wenigsten
  ['papiere','Papiere','紙','Grundregel: Alles weg, außer was du wirklich brauchst. Wichtiges in drei Gruppen: aktuell, länger aufheben, für immer.','3'],
  ['komono','Kleinkram','物','Küche, Bad, Technik, Deko, Hobbys, Werkzeug. Am besten Raum für Raum.','4'],
  ['erinnerung','Erinnerungen','想','Ganz zum Schluss, wenn dein Gefühl für Freude geschult ist. Fotos, Briefe, Andenken.','5']];
+/* Labels innerhalb einer Kategorie, damit z. B. Kleinkram nicht alles auf einmal zeigt */
+var LBP={kleidung:['Oberteile','Hosen & Röcke','Kleider','Unterwäsche','Sport','Schuhe','Taschen','Schmuck'],buecher:['Romane','Sachbücher','Lehrbücher','Comics & Manga'],papiere:['Verträge','Steuer','Uni','Garantien','Persönliches'],
+  komono:['Küche','Bad','Technik','Deko','Hobby','Werkzeug','Büro','Haushalt'],erinnerung:['Fotos','Briefe','Andenken']};
+function invLabels(cat){var L=(LBP[cat]||[]).slice();invAct().forEach(function(i){if(i.cat===cat&&i.lb&&L.indexOf(i.lb)<0)L.push(i.lb)});return L}
 var DEC=[['','offen'],['behalten','Behalten'],['spenden','Spenden'],['verkaufen','Verkaufen'],['verschenken','Verschenken'],['weg','Entsorgen']];
 var JOY=[['ja','✨','Macht Freude'],['vllt','?','Unsicher'],['nein','–','Keine Freude']];
 var SIZE=[[1,'S','passt in eine Hand'],[2,'M','passt in einen Rucksack'],[4,'L','groß und sperrig']];
@@ -1615,7 +1623,8 @@ function invDemo(){var L=[['Lieblings-Hoodie','kleidung','jacke',1,2,'Schrank','
   ['Lichterkette','komono','lampe',1,1,'Schlafzimmer','ja','behalten',1],['Bettwäsche','komono','decke',3,2,'Schrank','vllt','behalten',1],['Monstera','komono','pflanze',1,4,'Wohnzimmer','ja','behalten',0],['Gitarre','komono','gitarre',1,4,'Wohnzimmer','ja','behalten',1],
   ['Yogamatte','komono','matte',1,2,'Flur','ja','behalten',1],['Werkzeugkiste','komono','werkzeug',1,4,'Keller','ja','behalten',1],['Duftkerzen','komono','kerze',6,1,'Bad','vllt','',0],['Kosmetik','komono','kosmetik',14,1,'Bad','vllt','',0],
   ['Briefe von früher','erinnerung','brief',1,2,'Kiste','ja','',0],['Fotoalben','erinnerung','album',4,2,'Regal','ja','',0],['Kuscheltier','erinnerung','teddy',1,1,'Bett','ja','behalten',1]];
-  return {items:L.map(function(r){return {id:uid(),n:r[0],cat:r[1],ic:r[2],q:r[3],sz:r[4],w:r[5],joy:r[6],dec:r[7],van:!!r[8],demo:true}}),done:{}}}
+  var DL={'Matcha-Schale':'Küche','Pfannen & Töpfe':'Küche','Laptop':'Technik','Analogkamera':'Hobby','Lichterkette':'Deko','Bettwäsche':'Haushalt','Monstera':'Deko','Gitarre':'Hobby','Yogamatte':'Hobby','Werkzeugkiste':'Werkzeug','Duftkerzen':'Deko','Kosmetik':'Bad','Romane':'Romane','Japanisch-Lehrbücher':'Lehrbücher','Steuerordner':'Steuer','Alte Uni-Skripte':'Uni','T-Shirts':'Oberteile','Jeans':'Hosen & Röcke','Unterwäsche':'Unterwäsche','Socken':'Unterwäsche','Ringe':'Schmuck','Wanderschuhe':'Schuhe','Alte Handtasche':'Taschen','Briefe von früher':'Briefe','Fotoalben':'Fotos','Kuscheltier':'Andenken'};
+  return {items:L.map(function(r){return {id:uid(),n:r[0],cat:r[1],ic:r[2],q:r[3],sz:r[4],w:r[5],joy:r[6],dec:r[7],van:!!r[8],lb:DL[r[0]],demo:true}}),done:{}}}
 function iicon(n){return IIC[n]?icon(n):icon(n)}
 function invAct(){return inv().items.filter(function(i){return !i.gone})}
 function vanItems(){return invAct().filter(function(i){return i.van})}
@@ -1625,7 +1634,7 @@ var LET=['spenden','verkaufen','verschenken','weg'];
 function kmStat(c){var I=invAct().filter(function(i){return i.cat===c}),d=I.filter(function(i){return i.dec}).length;return {n:I.length,d:d}}
 function invCard(i){var off=LET.indexOf(i.dec)>-1;
   return '<article class="icard pxf'+(off?' off':'')+'"><img class="iic'+(i.wid?' wlinked':'')+'" src="'+((i.wid&&wpxOf(i.wid))||iicon(i.ic))+'" alt=""><div class="ibody"><div class="itop"><b>'+esc(i.n)+'</b>'+((+i.q||1)>1?'<span class="iq">× '+i.q+'</span>':'')+'<button class="btn link" type="button" data-iedit="'+i.id+'" aria-label="'+esc(i.n)+' bearbeiten" style="margin-left:auto;font-size:.78rem">Bearbeiten</button></div>'+
-   (i.wid?'<a class="wlinktag" href="#schrank">衣 im Kleiderschrank</a>':'')+'<span class="note">'+esc(i.w||'ohne Ort')+' · '+SIZE.filter(function(s){return s[0]===(i.sz||1)})[0][1]+'</span>'+
+   (i.wid?'<a class="wlinktag" href="#schrank">衣 im Kleiderschrank</a>':'')+'<span class="note">'+(i.lb?'<span class="ilb">'+esc(i.lb)+'</span>':'')+esc(i.w||'ohne Ort')+' · '+SIZE.filter(function(s){return s[0]===(i.sz||1)})[0][1]+'</span>'+
    '<div class="irow"><span class="label">Freude?</span><div class="chips">'+JOY.map(function(j){return '<button type="button" class="chip joy" data-ijoy="'+i.id+'" data-v="'+j[0]+'" aria-pressed="'+(i.joy===j[0])+'" title="'+j[2]+'" aria-label="'+j[2]+'">'+j[1]+'</button>'}).join('')+'</div></div>'+
    '<div class="irow"><select data-idec="'+i.id+'" aria-label="Entscheidung für '+esc(i.n)+'">'+DEC.map(function(d){return '<option value="'+d[0]+'"'+((i.dec||'')===d[0]?' selected':'')+'>'+d[1]+'</option>'}).join('')+'</select>'+
    '<button type="button" class="chip vanbtn" data-ivan="'+i.id+'" aria-pressed="'+!!i.van+'"'+(off?' disabled':'')+'><img src="'+icon('van')+'" alt="">'+(i.van?'Im Van':'In den Van')+'</button></div></div></article>'}
@@ -1635,6 +1644,11 @@ function vInv(){var I=invAct(),A=inv().items,f=st.iff||'alle',done=inv().done;
   var V=vanItems(),sp=vanSpace(),L=vanLevel(V.length),next=VLV[L+1];
   var nextCat=KM.filter(function(k){return !done[k[0]]})[0];
   var list=I.filter(function(i){if(f==='alle')return true;if(f==='offen')return !i.dec;if(f==='los')return LET.indexOf(i.dec)>-1;if(f==='van')return i.van;if(f==='freude')return i.joy==='ja';return i.cat===f});
+  var isCat=KM.some(function(k){return k[0]===f}),lbf=isCat?st.ilb||'':'',LBS=isCat?invLabels(f).filter(function(l){return list.some(function(i){return i.lb===l})}):[],noLb=list.filter(function(i){return !i.lb}).length;
+  if(lbf)list=list.filter(function(i){return lbf==='-'?!i.lb:i.lb===lbf});
+  var lbRow=isCat&&LBS.length?'<div class="chips ilbrow" style="margin:-6px 0 16px"><span class="label" style="align-self:center;margin-right:4px">Label</span>'+[['','Alle']].concat(LBS.map(function(l){return [l,l]})).concat(noLb?[['-','Ohne Label']]:[]).map(function(c){var n=c[0]===''?I.filter(function(i){return i.cat===f}).length:I.filter(function(i){return i.cat===f&&(c[0]==='-'?!i.lb:i.lb===c[0])}).length;return '<button type="button" class="chip" data-ilbf="'+esc(c[0])+'" aria-pressed="'+(lbf===c[0])+'">'+esc(c[1])+' · '+n+'</button>'}).join('')+'</div>':'';
+  /* in einer Kategorie ohne Label-Filter: nach Labels gruppiert */
+  var grouped=isCat&&!lbf&&LBS.length?LBS.concat(noLb?['-']:[]).map(function(l){var X=list.filter(function(i){return l==='-'?!i.lb:i.lb===l});return X.length?'<div class="ilbgroup"><h4 class="label">'+(l==='-'?'Ohne Label':esc(l))+' <span class="note">· '+X.length+'</span></h4><div class="igrid">'+X.map(invCard).join('')+'</div></div>':''}).join(''):'';
   var demoB=A.some(function(i){return i.demo})?'<div class="panel" style="margin-bottom:18px;display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap"><span><b>Beispielinventar.</b> So sieht der Reiter gefüllt aus. Lösch es, bevor du deine eigenen Sachen einträgst.</span><button class="btn small" type="button" data-act="iclear">Beispiele löschen</button></div>':'';
   var LB=I.filter(function(i){return LET.indexOf(i.dec)>-1});
   return head('物','Inventar','Dein Besitz','<button class="btn" type="button" data-act="inew">+ Teil</button>')+demoB+
@@ -1648,7 +1662,7 @@ function vInv(){var I=invAct(),A=inv().items,f=st.iff||'alle',done=inv().done;
      return '<li class="'+(dn?'done':cur?'cur':'')+(k[4].length>1?' subc':'')+'"><span class="seal" lang="ja" aria-hidden="true">'+k[2]+'</span><div><b>'+k[4]+'. '+k[1]+'</b><span class="note">'+(dn?'Abgeschlossen am '+deDate(dn):s.n?s.d+' von '+s.n+' entschieden':'Noch nichts erfasst')+'</span>'+(cur?'<p class="note">'+k[3]+'</p>':'')+
      (!dn&&s.n&&s.d===s.n?'<button class="btn small" type="button" data-kmdone="'+k[0]+'" style="margin-top:6px">Kategorie abschließen · +40 XP</button>':'')+'</div></li>'}).join('')+'</ol></div></div>'+
   '<div class="chips" style="margin-bottom:16px">'+[['alle','Alle'],['offen','Offen'],['freude','Macht Freude'],['los','Loslassen'],['van','Im Van']].concat(KM.map(function(k){return [k[0],k[1]]})).map(function(c){var n=c[0]==='alle'?I.length:I.filter(function(i){return c[0]==='offen'?!i.dec:c[0]==='los'?LET.indexOf(i.dec)>-1:c[0]==='van'?i.van:c[0]==='freude'?i.joy==='ja':i.cat===c[0]}).length;return '<button type="button" class="chip" data-iff="'+c[0]+'" aria-pressed="'+(f===c[0])+'">'+c[1]+' · '+n+'</button>'}).join('')+'</div>'+
-  (list.length?'<div class="igrid">'+list.map(invCard).join('')+'</div>':'<div class="empty"><img class="ic big" src="'+icon('kiste')+'" alt=""><b>'+(I.length?'Hier ist nichts':'Noch nichts erfasst')+'</b><span>'+(I.length?'Wähl einen anderen Filter.':'Starte mit deiner Kleidung: alles auf einen Haufen und Teil für Teil eintragen.')+'</span><button class="btn" type="button" data-act="inew">+ Erstes Teil</button></div>')+
+  lbRow+(list.length?(grouped||'<div class="igrid">'+list.map(invCard).join('')+'</div>'):'<div class="empty"><img class="ic big" src="'+icon('kiste')+'" alt=""><b>'+(I.length?'Hier ist nichts':'Noch nichts erfasst')+'</b><span>'+(I.length?'Wähl einen anderen Filter.':'Starte mit deiner Kleidung: alles auf einen Haufen und Teil für Teil eintragen.')+'</span><button class="btn" type="button" data-act="inew">+ Erstes Teil</button></div>')+
   '<div class="grid2" style="margin-top:20px"><div class="panel"><div class="ph"><span class="label">Loslass-Kiste</span><span class="note">'+LB.length+' Teile</span></div>'+
    (LB.length?LET.map(function(d){var X=LB.filter(function(i){return i.dec===d});return X.length?'<div class="lgroup"><span class="label">'+DEC.filter(function(z){return z[0]===d})[0][1]+'</span>'+X.map(function(i){return '<div class="lrow"><img src="'+iicon(i.ic)+'" alt=""><span>'+esc(i.n)+((+i.q||1)>1?' × '+i.q:'')+'</span><button class="btn small" type="button" data-igo="'+i.id+'">Danke & tschüss</button></div>'}).join('')+'</div>':''}).join(''):'<p class="note">Wenn du bei einem Teil Spenden, Verkaufen, Verschenken oder Entsorgen wählst, landet es hier. Sag ihm Danke, bevor es geht. So macht es Marie Kondo.</p>')+'</div>'+
    '<div class="panel"><div class="ph"><span class="label">Losgelassen</span><span class="note">'+goneN+' Teile</span></div>'+(gone.length?gone.slice().sort(function(a,b){return (b.gone||'').localeCompare(a.gone||'')}).slice(0,12).map(function(i){return '<div class="lrow gone"><img src="'+iicon(i.ic)+'" alt=""><span>'+esc(i.n)+'<small>'+DEC.filter(function(z){return z[0]===i.dec})[0][1]+' · '+deDate(i.gone)+'</small></span><button class="btn link" type="button" data-iback="'+i.id+'" style="font-size:.78rem">Zurückholen</button></div>'}).join(''):'<p class="note">Noch nichts losgelassen. Jedes Teil, das geht, macht Platz für das, was dir Freude macht.</p>')+'</div></div>'+
@@ -1701,9 +1715,14 @@ function drawVan(){var cv=$('#vancv');if(!cv)return;var c=cv.getContext('2d'),W=
   if(!V.length){c.fillStyle='#8A7A66';c.font='7px monospace';c.fillText('leer …',80,50)}}
 function openInv(id){var i=id?inv().items.filter(function(x){return x.id===id})[0]:null;ie=i?JSON.parse(JSON.stringify(i)):{n:'',cat:(KM.filter(function(k){return !inv().done[k[0]]})[0]||KM[0])[0],ic:'shirt',q:1,sz:1,w:''};ieId=id||null;
   $('#i-ttl-t').textContent=id?'Teil bearbeiten':'Neues Teil';$('#i-name').value=ie.n;$('#i-cat').innerHTML=KM.map(function(k){return '<option value="'+k[0]+'"'+(k[0]===ie.cat?' selected':'')+'>'+k[2]+' '+k[1]+'</option>'}).join('');
-  $('#i-q').value=ie.q||1;$('#i-w').value=ie.w||'';$('#i-note').value=ie.note||'';iUI();
+  $('#i-q').value=ie.q||1;$('#i-w').value=ie.w||'';$('#i-note').value=ie.note||'';if(!id&&KM.some(function(k){return k[0]===st.iff})){ie.cat=st.iff;$('#i-cat').value=st.iff}$('#i-lb').value=ie.lb||(!id&&st.ilb&&st.ilb!=='-'&&st.iff===ie.cat?st.ilb:'');iLbUI();iUI();
   $('#i-del').innerHTML=id?'<button class="btn ghost" type="button" data-act="idel">Löschen</button>':'';$('#dlg-i').showModal();setTimeout(function(){$('#i-name').focus()},30)}
 var ie=null,ieId=null;
+function iLbUI(){var cat=$('#i-cat').value,L=invLabels(cat),cur=$('#i-lb').value.trim();$('#i-lb-dl').innerHTML=L.map(function(l){return '<option value="'+esc(l)+'">'}).join('');
+  $('#i-lbs').innerHTML=L.map(function(l){return '<button type="button" class="chip" data-ilbp="'+esc(l)+'" aria-pressed="'+(cur===l)+'">'+esc(l)+'</button>'}).join('')}
+document.addEventListener('change',function(e){if(e.target&&e.target.id==='i-cat')iLbUI()});
+document.addEventListener('input',function(e){if(e.target&&e.target.id==='i-lb')iLbUI()});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-ilbp]');if(!b)return;var v=b.dataset.ilbp,inp=$('#i-lb');inp.value=inp.value.trim()===v?'':v;iLbUI()});
 function iUI(){$('#i-icon').innerHTML=Object.keys(IIN).map(function(k){return '<button type="button" data-ii="'+k+'" aria-pressed="'+(k===ie.ic)+'"><img src="'+iicon(k)+'" alt="">'+IIN[k]+'</button>'}).join('');
   $('#i-size').innerHTML=SIZE.map(function(s){return '<button type="button" class="chip" data-isz="'+s[0]+'" aria-pressed="'+((ie.sz||1)===s[0])+'">'+s[1]+' · '+s[2]+'</button>'}).join('')}
 
@@ -2268,12 +2287,13 @@ function openHobby(h){curH=h||null;hi=h?h.icon:'stern';$('#h-title').textContent
   $('#h-del').innerHTML=h?'<button class="btn ghost" type="button" data-act="delhobby">Löschen</button>':'';$('#dlg-h').showModal()}
 $('#f-h').addEventListener('submit',function(ev){ev.preventDefault();var n=$('#h-name').value.trim();if(!n){$('#h-name').focus();return}var h=curH;if(!h){h={id:uid(),tree:[]};db.hobbies.push(h)}h.name=n;h.icon=hi;h.cat=$('#h-cat').value;save();$('#dlg-h').close();location.hash='h-'+h.id;render()});
 /* ---------- Klicks ---------- */
-document.addEventListener('click',function(ev){var t=ev.target.closest('[data-iff],[data-ijoy],[data-ivan],[data-iedit],[data-igo],[data-iback],[data-kmdone],[data-ii],[data-isz],[data-bs],[data-br],[data-bf],[data-bdel],[data-guide],[data-cday],[data-zb],[data-zm],[data-zl],[data-zs],[data-zmo],[data-zen],[data-zp],[data-close],[data-act],[data-hobby],[data-node],[data-filter],[data-edit],[data-eh],[data-dur],[data-fun],[data-hi],[data-qadd]');if(!t)return;var d=t.dataset;
+document.addEventListener('click',function(ev){var t=ev.target.closest('[data-iff],[data-ilbf],[data-ijoy],[data-ivan],[data-iedit],[data-igo],[data-iback],[data-kmdone],[data-ii],[data-isz],[data-bs],[data-br],[data-bf],[data-bdel],[data-guide],[data-cday],[data-zb],[data-zm],[data-zl],[data-zs],[data-zmo],[data-zen],[data-zp],[data-close],[data-act],[data-hobby],[data-node],[data-filter],[data-edit],[data-eh],[data-dur],[data-fun],[data-hi],[data-qadd]');if(!t)return;var d=t.dataset;
   if(d.close!==undefined){t.closest('dialog').close();return}
   if(d.guide){st.guide=d.guide;var gp=$('#guide');var N2=cycNow();gp.outerHTML=guideHTML(N2?({mens:'mens',follikel:'follikel',fenster:'ov',ov:'ov',luteal:'luteal',luteal2:'luteal'}[N2.ph]):'');return}
   if(d.cday){openDay(d.cday);return}
   if(d.bf){st.bf=d.bf;render();return}
-  if(d.iff){st.iff=d.iff;render();return}
+  if(d.iff){if(st.iff!==d.iff)st.ilb='';st.iff=d.iff;render();return}
+  if(d.ilbf!=null){st.ilb=d.ilbf;render();return}
   if(d.ii){ie.ic=d.ii;$$('[data-ii]').forEach(function(b){b.setAttribute('aria-pressed',String(b===t))});return}
   if(d.isz){ie.sz=+d.isz;iUI();return}
   if(d.iedit){openInv(d.iedit);return}
@@ -2336,7 +2356,7 @@ $('#f-z').addEventListener('submit',function(ev){ev.preventDefault();var ds=$('#
   var clean={};Object.keys(zx).forEach(function(k){if(zx[k]!==undefined&&!(Array.isArray(zx[k])&&!zx[k].length))clean[k]=zx[k]});
   var C=cyc();if(Object.keys(clean).length)C.days[ds]=clean;else delete C.days[ds];save();$('#dlg-z').close();render();toast('Gespeichert · Zyklustag '+(function(){var N=cycNow();return N?cday(N.c,ds)>0?cday(N.c,ds):'–':'–'})())});
 $('#f-i').addEventListener('submit',function(ev){ev.preventDefault();var n=$('#i-name').value.trim();if(!n){$('#i-name').focus();toast('Wie heißt das Teil?');return}
-  ie.n=n;ie.cat=$('#i-cat').value;ie.q=Math.max(1,parseInt($('#i-q').value,10)||1);ie.w=$('#i-w').value.trim();ie.note=$('#i-note').value.trim()||undefined;delete ie.demo;
+  ie.n=n;ie.cat=$('#i-cat').value;ie.q=Math.max(1,parseInt($('#i-q').value,10)||1);ie.w=$('#i-w').value.trim();ie.note=$('#i-note').value.trim()||undefined;ie.lb=$('#i-lb').value.trim().slice(0,30)||undefined;delete ie.demo;
   if(ieId){var I=inv().items,ix=I.findIndex(function(x){return x.id===ieId});I[ix]=Object.assign(I[ix],ie)}else{ie.id=uid();ie.joy='';ie.dec='';inv().items.unshift(ie)}
   save();$('#dlg-i').close();render();toast(ieId?'Gespeichert':n+' ist im Inventar')});
 addEventListener('hashchange',render);
