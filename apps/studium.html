@@ -532,7 +532,7 @@ body.ww-lock{overflow:hidden}
 .ww-world .ww-node{width:40%;max-width:200px}
 .ww-world.ww-wide{max-width:1120px}
 .ww-node.lock{cursor:default}.ww-node.lock .ww-dot.spr{filter:saturate(.75);opacity:.85}.ww-node.lock .ww-dot.spr::after{display:none}.ww-node.lock .ww-lbl{opacity:.85}.ww-node.lock .ww-lbl small{color:#9a8aa6}
-.ww-world.ww-wide .ww-node{width:17%;max-width:190px}
+.ww-world.ww-wide .ww-node{width:19%;max-width:210px}
 .ww-path{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
 .ww-path path{fill:none;stroke:#fffbe6;stroke-width:2px;vector-effect:non-scaling-stroke;stroke-linecap:square;stroke-dasharray:2 16;filter:drop-shadow(0 0 3px rgba(255,226,140,.95));animation:wwshine 1.6s linear infinite}
 .ww-path path.draw{stroke:#fff3b0;stroke-width:5px;stroke-dasharray:1 1;stroke-dashoffset:1;filter:drop-shadow(0 0 6px #ffe08a) drop-shadow(0 0 12px rgba(255,200,120,.8));animation:wwdraw 1.1s .5s ease-out forwards,wwfade .8s 2.2s forwards}
@@ -3379,27 +3379,23 @@ function wwVis(T){return T.mods.filter(function(m){return !m.skip&&(!m.wahl||m.p
 function wwWide(){var R=$('#ww');var w=R&&R.clientWidth||window.innerWidth;return w>=700}
 function wwTx(y){var W=ww.W||200;return W/2+15*Math.sin(y/64)}
 /* Aufstieg: jedes Modul eine Zone mit eigener Szene, jedes Thema eine Wurzel */
-function wwLayout(p,T){var P=wwP(p.id),Z=[],vis=wwVis(T),hasWahl=T.mods.some(function(m){return m.wahl}),wide=wwWide(),W=wide?400:200,C=W/2;ww.W=W;ww.wide=wide;
+function wwLayout(p,T){var P=wwP(p.id),Z=[],vis=wwVis(T),hasWahl=T.mods.some(function(m){return m.wahl}),wide=wwWide(),W=wide?400:200,C=wide?4:1;ww.W=W;ww.wide=wide;
   WWORD.forEach(function(L){vis.filter(function(m){return m.L===L}).forEach(function(m){Z.push({m:m,L:L})});if(L==='aeste'&&hasWahl)Z.push({m:null,L:'aeste',wahl:1})});
-  /* Ein durchgehender, geschwungener Weg von unten nach oben (u = Höhe über dem Boden) */
-  var A=wide?150:54,LAM=wide?150:60,xc=function(u){return C+A*Math.tanh(1.7*Math.sin(2*Math.PI*u/LAM))/Math.tanh(1.7)},SP=wide?68:30,nodes=[],pos={},u=0,gi=0;
-  Z.forEach(function(z,ci){z.ci=ci;var m=z.m,list=m&&m.topics.length?m.topics:[null];z.u0=u;u+=wide?52:74;
-    list.forEach(function(t,j){if(j){if(wide){var d=0,pu=u,px0=xc(u);while(d<SP){u+=.5;var nx1=xc(u);d+=Math.sqrt(.25+(nx1-px0)*(nx1-px0));px0=nx1}}else u+=SP}
-      var nx=wide?xc(u):C+(gi%2?1:-1)*A,nd={z:z,m:m,t:t,j:j,x:Math.max(30,Math.min(W-30,nx)),u:u,side:nx<C?-1:1};gi++;
-      if(t){nd.key=wwTopicKey(T.pack,m,t);nd.c=wwContent(T.pack,nd.key);nd.s=wwTopicState(P,nd.key,nd.c)}else nd.s=z.wahl?'plus':m?(wwModState(p,T,m).s):'leer';nodes.push(nd)});
-    u+=(wide?12:26)+(z.L==='sterne'?(wide?70:64):0);z.u1=u});
-  var H=Math.ceil(u);Z.forEach(function(z){z.y0=H-z.u1;z.y1=H-z.u0;z.ban=z.y1-15;if(z.m)pos[z.m.id]=[C,z.ban]});nodes.forEach(function(n){n.y=H-n.u});
+  var y=0,nodes=[],pos={},H;for(var i=Z.length-1;i>=0;i--){var z=Z[i],n=z.m&&z.m.topics.length?z.m.topics.length:1,rows=Math.ceil(n/C);z.y0=y;var top=z.L==='sterne'?(wide?60:70):14;z.y1=y+top+(rows-1)*(wide?38:WWSTEP)+(wide?80:72);z.ban=z.y1-15;y=z.y1}
+  H=y;var gi=0,COLS=[-152,-74,74,152];Z.forEach(function(z,ci){z.ci=ci;var m=z.m;var list=m&&m.topics.length?m.topics:[null];list.forEach(function(t,j){var nx,ny,side;
+      if(wide){var row=Math.floor(j/4),col=row%2?3-j%4:j%4;if(list.length===1)col=gi%2?2:1;ny=z.y1-74-row*38+(col===1||col===2?-8:0);side=col<2?-1:1;nx=Math.max(44,Math.min(W-44,wwTx(ny)+COLS[col]))}
+      else{ny=z.y1-68-j*WWSTEP;side=gi%2?1:-1;nx=Math.max(42,Math.min(158,wwTx(ny)+side*54))}gi++;
+    var nd={z:z,m:m,t:t,j:j,x:nx,y:ny,side:side};if(t){nd.key=wwTopicKey(T.pack,m,t);nd.c=wwContent(T.pack,nd.key);nd.s=wwTopicState(P,nd.key,nd.c)}else nd.s=z.wahl?'plus':m?(wwModState(p,T,m).s):'leer';nodes.push(nd)});if(m)pos[m.id]=[W/2,z.ban]});
   var under=Z.filter(function(z){return z.L==='samen'||z.L==='wurzeln'}),ground=under.length?under[under.length-1].y0:H;
   var fr=0;Z.forEach(function(z){if(!z.m)return;var s=wwModState(p,T,z.m);if(s.aw||s.d||s.manual)fr=Math.max(fr,WWORD.indexOf(z.L))});
   if(fr===0&&!Z.some(function(z){return z.L==='samen'}))fr=1;
-  var G={W:W,H:H,zones:Z,nodes:nodes,pos:pos,ground:ground,clear:fr+1,wide:wide,xc:xc};wwPath(G);return G}
+  var G={W:W,H:H,zones:Z,nodes:nodes,pos:pos,ground:ground,clear:fr+1,wide:wide};wwPath(G);return G}
 /* Der Pfad: alle Wurzeln der Reihe nach, von unten nach oben. Er leuchtet, so weit man lückenlos gekommen ist. */
 function wwDone(s){return s==='bluete'||s==='durst'}
-function wwPath(G){var prev={x:G.W/2,y:G.H-4,u:4},lv=2,nx=-1,segs=[];
-  G.nodes.forEach(function(n,i){var pass=!n.t||!n.c,pts=[],ua=prev.u,ub=n.u,N=Math.max(8,Math.ceil((ub-ua)*(G.wide?.9:1.6)+Math.abs(n.x-prev.x)*.6)),L=0;
-    var smooth=!G.wide||i===0;
-    for(var k=0;k<=N;k++){var t=k/N,uu=ua+(ub-ua)*t,X=smooth?prev.x+(n.x-prev.x)*(1-Math.cos(Math.PI*t))/2:Math.max(30,Math.min(G.W-30,G.xc(uu)));if(k===N)X=n.x;var Y=G.H-uu+3;if(k){var q=pts[k-1];L+=Math.sqrt((X-q[0])*(X-q[0])+(Y-q[1])*(Y-q[1]))}pts.push([X,Y])}
-    segs.push({a:prev,b:n,i:i,lv:lv,pts:pts,L:L});
+function wwPath(G){var prev={x:G.W/2,y:G.H-9},lv=2,nx=-1,segs=[];
+  G.nodes.forEach(function(n,i){var pass=!n.t||!n.c,ax=prev.x,ay=prev.y+3,bx=n.x,by=n.y+3,dx=bx-ax,dy=by-ay,L=Math.sqrt(dx*dx+dy*dy)||1,bend=(i%2?1:-1)*Math.min(12,L*.2);
+    var cx=(ax+bx)/2-dy/L*bend,cy=(ay+by)/2+dx/L*bend,N=Math.max(8,Math.ceil(L*1.4)),pts=[];for(var k=0;k<=N;k++){var t=k/N,u=1-t;pts.push([u*u*ax+2*u*t*cx+t*t*bx,u*u*ay+2*u*t*cy+t*t*by])}
+    segs.push({a:prev,b:n,i:i,lv:lv,ax:ax,ay:ay,bx:bx,by:by,cx:cx,cy:cy,L:L,pts:pts});
     if(lv===2&&nx<0&&!pass&&!wwDone(n.s))nx=i;
     lv=lv<2?0:pass?2:wwDone(n.s)?2:(n.s==='wach'||n.s==='geuebt')?1:0;prev=n});
   G.segs=segs;G.next=nx}
