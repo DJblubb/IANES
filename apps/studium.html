@@ -518,6 +518,38 @@ body.ww-lock{overflow:hidden}
 .ww-rv.no{border-color:var(--shu)}.ww-rv.ok b{color:var(--t-haus)}.ww-rv.no b{color:var(--shu)}
 .ww-rv p{margin:0}.ww-rv .ww-code{margin:6px 0}
 @media (max-width:480px){.ww-pl{padding:14px}.ww-match{grid-template-columns:1fr 1fr;gap:6px}.ww-mi{padding:8px;font-size:.92rem}.ww-lbl{font-size:.88rem;padding:2px 4px 3px}.ww-lbl small{font-size:.8rem}.ww-band small{display:none}}
+.ww-zone{all:unset;box-sizing:border-box;position:absolute;left:50%;transform:translate(-50%,-50%);z-index:3;cursor:pointer;display:flex;gap:7px;align-items:baseline;max-width:92%;font-family:var(--f-px);font-synthesis:none;font-size:.95rem;letter-spacing:.04em;color:var(--ww-ink);background:rgba(255,248,246,.94);padding:4px 12px 5px;border:3px solid var(--ww-plum);border-radius:999px;box-shadow:3px 3px 0 var(--ww-rose);white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.ww-zone span{overflow:hidden;text-overflow:ellipsis}
+.ww-zone i{font-style:normal;font-family:var(--f-display);font-size:1.05rem;color:#d86b98}
+.ww-zone small{font-size:.8rem;color:var(--ww-soft);font-variant-numeric:tabular-nums}
+.ww-zone:hover,.ww-zone:focus-visible,.ww-zone.on{background:#fff;outline:2px solid var(--ww-gold);outline-offset:2px}
+.ww-zone.z-samen,.ww-zone.z-wurzeln{background:rgba(250,238,246,.94)}
+.ww-zone.z-sterne{background:#fff8dc}
+.ww-fly{bottom:auto;animation:wwfloat 6s ease-in-out infinite}
+@keyframes wwfloat{0%,100%{transform:translate(0,0);opacity:.2}30%{opacity:1}50%{transform:translate(10px,-24px);opacity:.9}80%{transform:translate(-6px,-10px);opacity:.5}}
+#ww-sheet{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(760px,calc(100% - 20px));max-height:min(72vh,720px);overflow:auto;z-index:55;overscroll-behavior:contain;box-shadow:4px 4px 0 var(--ink),0 10px 40px rgba(20,10,30,.35)}
+.ww-world{max-width:560px}
+.ww-world .ww-node{width:40%;max-width:200px}
+@media (max-width:480px){.ww-world .ww-lbl{font-size:.84rem;line-height:1.15;padding:2px 5px 3px}.ww-world .ww-lbl small{font-size:.74rem}.ww-zone{font-size:.88rem;padding:3px 10px 4px}}
+.ww-dot.spr{position:relative;width:40px;height:42px;background:transparent no-repeat center/100% 100%;border:0;border-radius:0;box-shadow:none;image-rendering:pixelated;image-rendering:crisp-edges;transform-origin:50% 90%;animation:wwbreath 3.2s ease-in-out infinite}
+.s-bluete .ww-dot.spr{box-shadow:none;filter:drop-shadow(0 0 6px rgba(255,236,160,.95));animation:wwhappy 2.4s ease-in-out infinite}
+.s-wach .ww-dot.spr,.s-geuebt .ww-dot.spr{box-shadow:none;filter:drop-shadow(0 0 4px rgba(255,214,180,.8));animation:wwhop 2.6s ease-in-out infinite}
+.s-durst .ww-dot.spr{background-color:transparent;animation:wwbob 1.6s ease-in-out infinite}
+.s-leer .ww-dot.spr{opacity:.8;animation:none}
+.s-schlaf .ww-dot.spr::after{content:"z";position:absolute;right:-6px;top:-4px;font-family:var(--f-px);font-synthesis:none;font-size:11px;line-height:1;color:#fff;text-shadow:1px 1px 0 #6b4f72;animation:wwz 2.8s ease-in-out infinite}
+.ww-node:hover .ww-dot.spr,.ww-node:focus-visible .ww-dot.spr{transform:scale(1.15)}
+@keyframes wwbreath{50%{transform:scale(1.04,.95)}}
+@keyframes wwhop{0%,70%,100%{transform:translateY(0)}78%{transform:translateY(-4px) scale(.96,1.05)}86%{transform:translateY(0) scale(1.06,.94)}}
+@keyframes wwhappy{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg) translateY(-2px)}}
+@keyframes wwz{0%{opacity:0;transform:translate(0,4px) scale(.7)}40%{opacity:1}100%{opacity:0;transform:translate(6px,-10px) scale(1.15)}}
+.ww-node.wake{z-index:6}
+.ww-node.wake .ww-dot.spr{animation:wwwake 1.4s cubic-bezier(.3,1.6,.5,1) 1}
+.ww-node.wake .ww-dot.spr::before{content:"";position:absolute;left:50%;top:45%;width:4px;height:4px;margin:-2px;background:#fff6c9;animation:wwburst 1.1s ease-out .35s both;box-shadow:0 -22px 0 #ffe08a,16px -16px 0 #f7b8cf,22px 0 0 #a6e3c0,16px 16px 0 #ffe08a,0 22px 0 #f7b8cf,-16px 16px 0 #a6e3c0,-22px 0 0 #ffe08a,-16px -16px 0 #f7b8cf,8px -28px 0 #fff,-26px -8px 0 #fff,26px 10px 0 #fff}
+@keyframes wwwake{0%{transform:scale(1)}18%{transform:scale(1.25,.7)}38%{transform:translateY(-16px) scale(.82,1.25)}58%{transform:translateY(0) scale(1.2,.85)}74%{transform:scale(.94,1.08)}100%{transform:scale(1)}}
+@keyframes wwburst{0%{transform:scale(.2);opacity:1}70%{opacity:1}100%{transform:scale(1.5);opacity:0}}
+.ww-pop{position:absolute;left:50%;top:-30px;transform:translateX(-50%);font-family:var(--f-px);font-synthesis:none;font-size:.95rem;white-space:nowrap;color:#6b4f72;background:#fff8dc;border:2px solid #6b4f72;border-radius:999px;padding:1px 9px 2px;box-shadow:2px 2px 0 #f4a7c4;animation:wwpop 2.4s ease-out both;pointer-events:none}
+@keyframes wwpop{0%{opacity:0;transform:translate(-50%,8px) scale(.6)}15%{opacity:1;transform:translate(-50%,0) scale(1.08)}25%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-14px)}}
+@media (prefers-reduced-motion:reduce){.ww-dot.spr,.ww-node.wake .ww-dot.spr,.s-schlaf .ww-dot.spr::after{animation:none}}
 </style>
 
 <link rel="stylesheet" href="../web-app.css"><style>[data-tab="fokus"]{display:none!important}</style>
@@ -2523,11 +2555,777 @@ var WW_PACKS=[{
  ]}
   }
 }];
+/*VK-START*/
+/* ---------- Samen: Mathematischer Vorkurs (aus deinen Skripten) ---------- */
+(function(P){
+P.mods.unshift(
+ {id:'vk-r',s:'Rechnen',n:'Vorkurs Mathematik · Rechnen',L:'samen',info:'Mengen, Zahlenmengen, Rechnen mit Zahlen und Buchstaben, Gleichungen, Ungleichungen und lineare Gleichungssysteme. Aus deinem Vorkurs-Skript „Rechnen“.',vor:'keine · freiwillig vor Studienbeginn',
+  topics:[{id:'mengen',t:'Mengen'},{id:'zahlen',t:'Zahlenmengen & Intervalle'},{id:'rechnen',t:'Rechnen mit Zahlen'},{id:'terme',t:'Rechnen mit Buchstaben'},{id:'gleich',t:'Lineare & quadratische Gleichungen'},{id:'wurzbetr',t:'Wurzel- & Betragsgleichungen'},{id:'ungl',t:'Ungleichungen'},{id:'lgs',t:'Lineare Gleichungssysteme'}]},
+ {id:'vk-f',s:'Funktionen',n:'Vorkurs Mathematik · Funktionen',L:'samen',info:'Was Funktionen sind, Komposition und Umkehrfunktion, Eigenschaften reeller Funktionen, spezielle Funktionen, Ableitung und Integral. Aus deinem Vorkurs-Skript „Funktionen“.',vor:'Vorkurs Rechnen',
+  topics:[{id:'begriff',t:'Was ist eine Funktion?'},{id:'umkehr',t:'Komposition & Umkehrfunktion'},{id:'eigen',t:'Nullstellen, Monotonie & Symmetrie'},{id:'spezial',t:'Lineare, Polynom- & rationale Funktionen'},{id:'explog',t:'Potenzen, Exponentialfunktion & Logarithmus'},{id:'ableitung',t:'Die Ableitung'},{id:'integral',t:'Integrale'}]}
+);
+Object.assign(P.content,{
+/* ================= Rechnen · Mengen ================= */
+'vk-r/mengen':{
+ learn:[
+  {h:'Was ist eine Menge?',b:'Eine **Menge** ist eine nicht geordnete Zusammenfassung verschiedener Elemente.\n\nIst a ein Element der Menge M, schreibt man **a ∈ M** („a ist Element von M“). Ist a kein Element, schreibt man a ∉ M.\n\n- {1, 2, 3} und {3, 1, 2} sind **dieselbe** Menge – die Reihenfolge spielt keine Rolle.\n- {1, 1, 2, 3} ist dieselbe Menge wie {1, 2, 3} – doppelte Elemente zählen nur einmal.\n\n> Merke: Zwei Mengen M und N sind gleich, wenn jedes Element von M in N liegt und jedes Element von N in M.'},
+  {h:'Mengen beschreiben',b:'Kleine Mengen zählst du einfach auf: M = {2, 4, 6}.\n\nGrößere Mengen beschreibst du über eine **Eigenschaft** ihrer Elemente:\n\nM = {n ∈ ℕ | n ist durch 3 teilbar}\n\nGelesen: „Die Menge aller n aus ℕ, für die gilt: n ist durch 3 teilbar“. Der senkrechte Strich heißt „für die gilt“.\n\nDie Pünktchen-Schreibweise {3, 6, 9, …} ist anschaulich, aber nicht ganz exakt, weil der Leser das Muster erraten muss.'},
+  {h:'Mächtigkeit, leere Menge, Teilmengen',b:'Die **Mächtigkeit** |M| ist die Anzahl der Elemente einer endlichen Menge. |{a, b, c}| = 3. Für unendliche Mengen schreibt man |ℕ| = ∞.\n\nDie **leere Menge** ∅ = { } hat kein Element, |∅| = 0.\n\n**Teilmenge:** M ⊆ N, wenn jedes Element von M auch in N liegt. Jede Menge ist Teilmenge von sich selbst, und ∅ ist Teilmenge jeder Menge.\n\n**Echte Teilmenge:** M ⊊ N, wenn M ⊆ N und M ≠ N – also N hat mindestens ein Element mehr.'},
+  {h:'Mit Mengen rechnen',b:'| Zeichen | Name | Bedeutung |\n| M ∩ N | Durchschnitt | alle a mit a ∈ M **und** a ∈ N |\n| M ∪ N | Vereinigung | alle a mit a ∈ M und/oder a ∈ N |\n| M \\ N | Komplement, „M ohne N“ | alle m ∈ M mit m ∉ N |\n| M × N | kartesisches Produkt | alle Paare (m, n) mit m ∈ M, n ∈ N |\n\nBeispiel mit M = {1, 2, 3}, N = {3, 4}:\n\n- M ∩ N = {3}\n- M ∪ N = {1, 2, 3, 4}\n- M \\ N = {1, 2}\n- M × N = {(1,3), (1,4), (2,3), (2,4), (3,3), (3,4)}\n\nMengen ohne gemeinsames Element heißen **disjunkt**: M ∩ N = ∅.\n\n> Merke: |M × N| = |M| · |N|. Und bei Paaren kommt es – anders als in Mengen – auf die Reihenfolge an: (1, 3) ≠ (3, 1).'}
+ ],
+ prac:[
+  {t:'mc',q:'Welche Mengen sind gleich {1, 2, 3}?',o:['{3, 2, 1}','{1, 1, 2, 3}','{1, 2, 3, 4}','{(1, 2, 3)}'],a:[0,1],ex:'Reihenfolge und Wiederholungen spielen keine Rolle. {(1, 2, 3)} enthält nur ein einziges Element, nämlich ein Tripel.'},
+  {t:'mc',q:'Wie groß ist |{a, b, a, c}|?',o:['3','4','2'],a:0,ex:'Die Menge ist {a, b, c}.'},
+  {t:'match',q:'M = {1, 2, 3, 4}, N = {3, 4, 5}. Ordne zu.',p:[['M ∩ N','{3, 4}'],['M ∪ N','{1, 2, 3, 4, 5}'],['M \\ N','{1, 2}'],['N \\ M','{5}']],ex:''},
+  {t:'gap',q:'Ergänze.',x:'Die leere Menge ist [[Teilmenge]] jeder Menge. Zwei Mengen mit M ∩ N = ∅ heißen [[disjunkt]].',d:['Element','gleichmächtig'],ex:''},
+  {t:'mc',q:'M = {1, 2}, N = {x, y, z}. Wie viele Elemente hat M × N?',o:['6','5','9','2'],a:0,ex:'|M × N| = |M| · |N| = 2 · 3 = 6.'},
+  {t:'mc',q:'Welche Aussage stimmt für M = {1, 2} und N = {1, 2, 3}?',o:['M ⊊ N','N ⊆ M','M = N','M ∩ N = ∅'],a:0,ex:'Jedes Element von M liegt in N, und N hat zusätzlich die 3.'}
+ ],
+ test:[
+  {t:'mc',q:'Welche Beschreibung passt zu {4, 8, 12, 16, …}?',o:['{n ∈ ℕ | n ist durch 4 teilbar}','{n ∈ ℕ | n ist gerade}','{4n | n ∈ {1, 2, 3, 4}}'],a:0,ex:'Die dritte Menge ist endlich: {4, 8, 12, 16}.'},
+  {t:'mc',q:'Welche Aussagen gelten für alle Mengen M, N?',o:['M ∩ N ⊆ M','M ⊆ M ∪ N','M \\ N = N \\ M','M ∩ N = M ∪ N'],a:[0,1],ex:'Komplemente sind nicht symmetrisch: {1,2} \\ {2} = {1}, aber {2} \\ {1,2} = ∅.'},
+  {t:'gap',q:'Ergänze.',x:'M \\ N spricht man „M [[ohne]] N“. Die Anzahl der Elemente heißt [[Mächtigkeit]].',d:['mit','Periode'],ex:''},
+  {t:'mc',q:'Ist (2, 1) ein Element von {1, 2} × {3}?',o:['Nein','Ja'],a:0,ex:'Die zweite Komponente müsste 3 sein.'},
+  {t:'match',q:'Ordne das Zeichen zu.',p:[['∈','ist Element von'],['⊆','ist Teilmenge von'],['∪','Vereinigung'],['∅','leere Menge']],ex:''}
+ ],
+ rep:[
+  {t:'card',f:'Durchschnitt, Vereinigung, Komplement',b:'M ∩ N: in beiden. M ∪ N: in mindestens einer. M \\ N: in M, aber nicht in N.'},
+  {t:'card',f:'Wann sind zwei Mengen gleich?',b:'Wenn jedes Element der einen in der anderen liegt und umgekehrt. Reihenfolge und Wiederholungen sind egal.'},
+  {t:'free',q:'Erkläre den Unterschied zwischen {1, 2} und (1, 2).',m:'{1, 2} ist eine Menge: ungeordnet, also gleich {2, 1}. (1, 2) ist ein geordnetes Paar, z. B. ein Element eines kartesischen Produkts: Hier kommt es auf die Reihenfolge an, (1, 2) ≠ (2, 1).',k:['Menge','Paar','Reihenfolge']}
+ ]},
+
+/* ================= Rechnen · Zahlenmengen ================= */
+'vk-r/zahlen':{
+ learn:[
+  {h:'Von ℕ bis ℝ',b:'- **ℕ** = {1, 2, 3, …} natürliche Zahlen. Im Vorkurs gehört die **0 nicht** dazu. Mit Null schreibt man ℕ₀ = ℕ ∪ {0}.\n- **ℤ** = {…, −2, −1, 0, 1, 2, …} ganze Zahlen\n- **ℚ** = {a/b | a ∈ ℤ, b ∈ ℤ, b ≠ 0} rationale Zahlen (Brüche)\n- **ℝ** reelle Zahlen: alle Punkte auf der Zahlengeraden\n\nEs gilt ℕ ⊊ ℤ ⊊ ℚ ⊊ ℝ.\n\n> Merke: Ob 0 ∈ ℕ ist, wird in Büchern unterschiedlich gehandhabt. Schau immer nach, welche Konvention gilt.'},
+  {h:'Rationale und irrationale Zahlen',b:'Jede rationale Zahl ist als Dezimalzahl entweder **abbrechend** (1/4 = 0,25) oder **periodisch** (1/3 = 0,333… = 0,3̅). Umgekehrt ist jede abbrechende oder periodische Dezimalzahl rational.\n\nDie Ziffernfolge, die sich wiederholt, heißt **Periode**, ihre Länge **Periodenlänge**. Bei 1/7 = 0,142857142857… ist die Periode 142857, die Periodenlänge 6.\n\nDie **irrationalen Zahlen** ℝ \\ ℚ haben unendlich viele Nachkommastellen ohne Periode, z. B. √2, π, e.\n\nTrick für Periode → Bruch: x = 0,3̅ ⇒ 10x = 3,3̅ ⇒ 10x − x = 3 ⇒ x = 3/9 = 1/3.'},
+  {h:'Intervalle',b:'Für a < b:\n\n| Schreibweise | Menge | Name |\n| [a, b] | a ≤ x ≤ b | abgeschlossen |\n| (a, b) | a < x < b | offen |\n| (a, b] | a < x ≤ b | links halboffen |\n| [a, b) | a ≤ x < b | rechts halboffen |\n| [a, ∞) | x ≥ a | uneigentlich |\n| (−∞, a) | x < a | uneigentlich |\n\nEckige Klammer: Randpunkt gehört **dazu**. Runde Klammer: Randpunkt gehört **nicht** dazu. Bei ∞ steht immer eine runde Klammer, weil ∞ keine reelle Zahl ist.'},
+  {h:'Beschränkte Mengen',b:'Eine Menge M ⊆ ℝ ist\n\n- **nach oben beschränkt**, wenn es ein S ∈ ℝ gibt mit m ≤ S für alle m ∈ M,\n- **nach unten beschränkt**, wenn es ein S ∈ ℝ gibt mit m ≥ S für alle m ∈ M,\n- **beschränkt**, wenn beides gilt.\n\nBeispiele: [1, 2] ist beschränkt (S = 2 und S = 1 tun es, aber auch S = 3 als obere Schranke). [a, ∞) ist nur nach unten beschränkt. ℕ ist nach unten durch 1 beschränkt, aber nicht nach oben.\n\n> Merke: Für den Nachweis reicht **eine** passende Schranke. Sie muss nicht die kleinste sein.'}
+ ],
+ prac:[
+  {t:'mc',q:'Welche Zahl ist irrational?',o:['√2','0,12̅','−7/3','√9'],a:0,ex:'√9 = 3, periodische Dezimalzahlen und Brüche sind rational.'},
+  {t:'mc',q:'Ist 0 im Vorkurs ein Element von ℕ?',o:['Nein, dafür gibt es ℕ₀','Ja'],a:0,ex:'Im Vorkurs ist ℕ = {1, 2, 3, …}.'},
+  {t:'match',q:'Ordne das Intervall zu.',p:[['[2, 5]','2 ≤ x ≤ 5'],['(2, 5)','2 < x < 5'],['[2, 5)','2 ≤ x < 5'],['(2, ∞)','x > 2']],ex:''},
+  {t:'gap',q:'Ergänze.',x:'1/3 = 0,333… ist eine [[periodische]] Dezimalzahl mit Periodenlänge [[1]].',d:['abbrechende','3'],ex:''},
+  {t:'mc',q:'Welcher Bruch ist 0,4̅ (also 0,444…)?',o:['4/9','4/10','2/5','1/4'],a:0,ex:'x = 0,4̅ ⇒ 10x − x = 4 ⇒ x = 4/9.'},
+  {t:'mc',q:'Welche Menge ist nicht nach oben beschränkt?',o:['ℕ','[0, 1)','{1, 5, 9}','(−∞, 3]'],a:0,ex:'Zu jeder Schranke S gibt es eine größere natürliche Zahl.'}
+ ],
+ test:[
+  {t:'mc',q:'Welche Aussagen stimmen?',o:['ℤ ⊊ ℚ','Jede periodische Dezimalzahl ist rational.','π ∈ ℚ','ℝ \\ ℚ ist leer.'],a:[0,1],ex:'π ist irrational, und ℝ \\ ℚ enthält z. B. √2.'},
+  {t:'mc',q:'Gehört 3 zu (1, 3]?',o:['Ja','Nein'],a:0,ex:'Eckige Klammer bei 3: Randpunkt gehört dazu.'},
+  {t:'gap',q:'Ergänze.',x:'Bei ∞ steht immer eine [[runde]] Klammer. [a, b] heißt [[abgeschlossenes]] Intervall.',d:['eckige','offenes'],ex:''},
+  {t:'mc',q:'Welcher Bruch ist 0,2̅7̅ (also 0,272727…)?',o:['27/99 = 3/11','27/100','2/7'],a:0,ex:'100x − x = 27 ⇒ x = 27/99 = 3/11.'},
+  {t:'mc',q:'Welche Zahl ist eine obere Schranke von M = (0, 2)?',o:['2','1','0'],a:0,ex:'Alle x ∈ (0, 2) erfüllen x ≤ 2. Auch 5 wäre eine obere Schranke.'}
+ ],
+ rep:[
+  {t:'card',f:'Wann ist eine reelle Zahl rational?',b:'Genau dann, wenn ihre Dezimaldarstellung abbricht oder periodisch ist.'},
+  {t:'card',f:'Eckige vs. runde Intervallklammer',b:'Eckig: Randpunkt gehört dazu. Rund: gehört nicht dazu. Bei ±∞ immer rund.'},
+  {t:'free',q:'Wandle 0,1̅ (= 0,111…) in einen Bruch um und erkläre den Trick.',m:'x = 0,111… Dann ist 10x = 1,111… Subtrahiert: 10x − x = 9x = 1, also x = 1/9. Man multipliziert mit 10 hoch Periodenlänge, damit sich die Periode beim Abziehen weghebt.',k:['10x','9','1/9']}
+ ]},
+
+/* ================= Rechnen · Rechnen mit Zahlen ================= */
+'vk-r/rechnen':{
+ learn:[
+  {h:'Ganze Zahlen und Division mit Rest',b:'Rechenregeln für Vorzeichen:\n\n- (−a) · (−b) = a · b – „minus mal minus gibt plus“\n- (−a) · b = −(a · b)\n- a − (−b) = a + b\n\n**Division mit Rest:** Zu ganzen Zahlen a, b mit b ≠ 0 gibt es ganze Zahlen m und r mit\n\n**a = m · b + r** und 0 ≤ r < |b|.\n\nr heißt **Rest**. Beispiel: 17 = 3 · 5 + 2, Rest 2. Und −7 = (−3) · 3 + 2, Rest 2 (der Rest ist nie negativ!).'},
+  {h:'Brüche',b:'- **Erweitern/Kürzen:** a/b = (a·c)/(b·c) für c ≠ 0\n- **Addieren:** erst gleichnamig machen: a/b + c/d = (ad + cb)/(bd)\n- **Multiplizieren:** Zähler mal Zähler, Nenner mal Nenner: a/b · c/d = (ac)/(bd)\n- **Dividieren:** mit dem Kehrwert malnehmen: (a/b) : (c/d) = a/b · d/c\n\nBeispiel: 1/4 + 1/6 = 3/12 + 2/12 = 5/12.\n\n> Merke: Nie durch 0 teilen. Und kürzen darf man nur Faktoren, keine Summanden: (2 + x)/2 ist **nicht** 1 + x, sondern 1 + x/2.'},
+  {h:'Potenzen und Wurzeln',b:'Für a, b ≠ 0 und ganze Zahlen m, n:\n\n- aᵐ · aⁿ = aᵐ⁺ⁿ\n- aᵐ / aⁿ = aᵐ⁻ⁿ\n- (aᵐ)ⁿ = aᵐ·ⁿ\n- aⁿ · bⁿ = (a·b)ⁿ\n- a⁰ = 1 und a⁻ⁿ = 1/aⁿ\n\n**Wurzel:** Für a ≥ 0 ist √a die nicht-negative Zahl, deren Quadrat a ist. Also √9 = 3, **nicht** ±3.\n\nAllgemein: ⁿ√a = a^(1/n). Damit gelten die Potenzgesetze auch für Wurzeln: √a · √b = √(ab) für a, b ≥ 0.\n\n> Achtung: √(a + b) ist im Allgemeinen **nicht** √a + √b. Beispiel: √(9 + 16) = 5, aber 3 + 4 = 7.'},
+  {h:'Der Betrag',b:'Der **Betrag** einer reellen Zahl ist ihr Abstand zur 0:\n\n|x| = x, falls x ≥ 0, und |x| = −x, falls x < 0.\n\n- |5| = 5, |−5| = 5, |0| = 0\n- |a − b| ist der Abstand von a und b auf der Zahlengeraden.\n- √(x²) = |x| – nicht x!\n\nDas „−x“ bei negativem x wirkt verwirrend, ist aber positiv: Für x = −3 ist −x = 3.'}
+ ],
+ prac:[
+  {t:'mc',q:'Was ist 3/4 − 1/6?',o:['7/12','2/2','1/2','2/10'],a:0,ex:'9/12 − 2/12 = 7/12.'},
+  {t:'mc',q:'Wie lautet die Division mit Rest von 23 durch 4?',o:['23 = 5 · 4 + 3','23 = 6 · 4 − 1','23 = 4 · 4 + 7'],a:0,ex:'Der Rest muss 0 ≤ r < 4 erfüllen.'},
+  {t:'match',q:'Ordne das Ergebnis zu.',p:[['2³ · 2²','2⁵'],['(2³)²','2⁶'],['2³ / 2⁵','2⁻² = 1/4'],['7⁰','1']],ex:''},
+  {t:'mc',q:'Was ist √((−4)²)?',o:['4','−4','±4','16'],a:0,ex:'√(x²) = |x|, also |−4| = 4.'},
+  {t:'gap',q:'Ergänze.',x:'Man dividiert durch einen Bruch, indem man mit dem [[Kehrwert]] multipliziert. Kürzen darf man nur [[Faktoren]].',d:['Nenner','Summanden'],ex:''},
+  {t:'mc',q:'(2/3) : (4/9) = ?',o:['3/2','8/27','6/12'],a:0,ex:'2/3 · 9/4 = 18/12 = 3/2.'}
+ ],
+ test:[
+  {t:'mc',q:'Welcher Rest entsteht bei −7 geteilt durch 3?',o:['2','−1','1'],a:0,ex:'−7 = (−3) · 3 + 2, der Rest ist nie negativ.'},
+  {t:'mc',q:'Welche Gleichungen sind immer richtig (a, b > 0)?',o:['√a · √b = √(ab)','√(a + b) = √a + √b','a⁻² = 1/a²','(a + b)² = a² + b²'],a:[0,2],ex:'Wurzeln und Quadrate verteilen sich nicht über Summen.'},
+  {t:'gap',q:'Ergänze.',x:'|−8| = [[8]] und |3 − 7| = [[4]].',d:['−8','−4'],ex:''},
+  {t:'mc',q:'1/2 + 1/3 + 1/6 = ?',o:['1','3/11','1/2'],a:0,ex:'3/6 + 2/6 + 1/6 = 6/6.'},
+  {t:'mc',q:'Wie lässt sich (x + 4)/4 vereinfachen?',o:['x/4 + 1','x + 1','x','geht nicht'],a:0,ex:'Bruch aufteilen: x/4 + 4/4.'}
+ ],
+ rep:[
+  {t:'card',f:'Division mit Rest',b:'a = m · b + r mit 0 ≤ r < |b|.'},
+  {t:'card',f:'Potenzgesetze',b:'aᵐaⁿ = aᵐ⁺ⁿ · aᵐ/aⁿ = aᵐ⁻ⁿ · (aᵐ)ⁿ = aᵐⁿ · a⁰ = 1 · a⁻ⁿ = 1/aⁿ'},
+  {t:'free',q:'Warum ist √(x²) = |x| und nicht einfach x?',m:'Die Wurzel ist als nicht-negative Zahl definiert. Für negatives x, z. B. x = −3, ist √(x²) = √9 = 3 = −x = |x|. Nur für x ≥ 0 stimmt √(x²) = x.',k:['nicht-negativ','negativ','Betrag']}
+ ]},
+
+/* ================= Rechnen · Terme ================= */
+'vk-r/terme':{
+ learn:[
+  {h:'Ausmultiplizieren',b:'Mit dem **Distributivgesetz** löst du Klammern auf:\n\na · (b + c) = ab + ac\n\n(a + b)(c + d) = ac + ad + bc + bd – jeder mit jedem.\n\nBeispiel: (x + 2)(x − 5) = x² − 5x + 2x − 10 = x² − 3x − 10.\n\n> Merke: Ein Minus vor der Klammer dreht alle Vorzeichen: −(a − b + c) = −a + b − c.'},
+  {h:'Die binomischen Formeln',b:'- **1.** (a + b)² = a² + 2ab + b²\n- **2.** (a − b)² = a² − 2ab + b²\n- **3.** (a + b)(a − b) = a² − b²\n\nBeispiel: (3x − 2)² = 9x² − 12x + 4.\n\nKopfrechentrick mit der dritten: 49 · 51 = (50 − 1)(50 + 1) = 2500 − 1 = 2499.\n\n> Achtung, häufigster Fehler: (a + b)² ist **nicht** a² + b². Das 2ab fehlt dann.'},
+  {h:'Ausklammern und Faktorisieren',b:'**Ausklammern** ist Ausmultiplizieren rückwärts: Suche einen gemeinsamen Faktor.\n\n6x² + 9x = 3x(2x + 3)\n\nAuch die binomischen Formeln kannst du rückwärts lesen:\n\n- x² − 9 = (x + 3)(x − 3)\n- x² + 10x + 25 = (x + 5)²\n\nFaktorisieren ist Gold wert, wenn du später **Nullstellen** suchst: Ein Produkt ist genau dann 0, wenn ein Faktor 0 ist.'},
+  {h:'Einsetzen in Terme',b:'Beim **Einsetzen** ersetzt du jede Variable durch den Wert – am besten **in Klammern**.\n\nT(x) = x² − 2x für x = −3:\n\nT(−3) = (−3)² − 2 · (−3) = 9 + 6 = 15\n\nOhne Klammern passiert schnell −3² = −9 statt (−3)² = 9.\n\nMan kann auch Terme einsetzen: T(a + 1) = (a + 1)² − 2(a + 1) = a² + 2a + 1 − 2a − 2 = a² − 1.'}
+ ],
+ prac:[
+  {t:'mc',q:'(x + 3)² = ?',o:['x² + 6x + 9','x² + 9','x² + 3x + 9','x² + 6x + 6'],a:0,ex:'1. binomische Formel: 2 · x · 3 = 6x.'},
+  {t:'match',q:'Ordne die faktorisierte Form zu.',p:[['x² − 16','(x + 4)(x − 4)'],['x² − 8x + 16','(x − 4)²'],['4x² + 8x','4x(x + 2)'],['x² + 2x + 1','(x + 1)²']],ex:''},
+  {t:'mc',q:'Was ist −(2a − 3b)?',o:['−2a + 3b','−2a − 3b','2a − 3b'],a:0,ex:'Das Minus dreht beide Vorzeichen.'},
+  {t:'gap',q:'Ergänze die dritte binomische Formel.',x:'(a + b)(a − b) = [[a²]] − [[b²]]',d:['2ab','ab'],ex:''},
+  {t:'mc',q:'T(x) = 2x² − x. Was ist T(−2)?',o:['10','6','−10','−6'],a:0,ex:'2 · (−2)² − (−2) = 8 + 2 = 10.'},
+  {t:'mc',q:'(2x − 1)(x + 4) = ?',o:['2x² + 7x − 4','2x² − 4','2x² + 9x − 4','2x² + 7x + 4'],a:0,ex:'2x² + 8x − x − 4.'}
+ ],
+ test:[
+  {t:'mc',q:'(5 − y)² = ?',o:['25 − 10y + y²','25 − y²','25 + y²','25 − 5y + y²'],a:0,ex:'2. binomische Formel.'},
+  {t:'mc',q:'Welche Umformungen stimmen?',o:['x² − 25 = (x − 5)(x + 5)','(a + b)² = a² + b²','3x + 6 = 3(x + 2)','x² + 4 = (x + 2)²'],a:[0,2],ex:'(x + 2)² = x² + 4x + 4.'},
+  {t:'gap',q:'Ergänze.',x:'98 · 102 = (100 − 2)(100 + 2) = 10000 − [[4]] = [[9996]].',d:['2','9998'],ex:''},
+  {t:'mc',q:'T(x) = x² + x. Was ist T(a − 1)?',o:['a² − a','a² − 1','a² + a','a² − 2a'],a:0,ex:'(a − 1)² + (a − 1) = a² − 2a + 1 + a − 1 = a² − a.'},
+  {t:'mc',q:'Wie lautet 12x³ − 18x² ausgeklammert?',o:['6x²(2x − 3)','6x(2x² − 3)','3x²(4x − 3)'],a:0,ex:'Größter gemeinsamer Faktor: 6x².'}
+ ],
+ rep:[
+  {t:'card',f:'Die drei binomischen Formeln',b:'(a+b)² = a²+2ab+b² · (a−b)² = a²−2ab+b² · (a+b)(a−b) = a²−b²'},
+  {t:'card',f:'Warum beim Einsetzen Klammern?',b:'Damit Vorzeichen und Potenzen richtig wirken: (−3)² = 9, aber −3² = −9.'},
+  {t:'free',q:'Faktorisiere x² − 6x + 9 und erkläre, wie du die Form erkennst.',m:'x² − 6x + 9 = (x − 3)². Es ist die 2. binomische Formel mit a = x und b = 3: a² = x², 2ab = 6x, b² = 9, und das Minus steht beim mittleren Glied.',k:['(x − 3)²','binomische','2ab']}
+ ]},
+
+/* ================= Rechnen · Gleichungen ================= */
+'vk-r/gleich':{
+ learn:[
+  {h:'Äquivalenzumformungen',b:'Eine Umformung heißt **Äquivalenzumformung**, wenn sie die **Lösungsmenge nicht verändert**. Erlaubt sind:\n\n- auf beiden Seiten dieselbe Zahl oder denselben Term **addieren/subtrahieren**,\n- beide Seiten mit derselben Zahl **≠ 0 multiplizieren** oder durch sie dividieren.\n\nBeispiel: 3x − 6 = 12 | + 6 ⇒ 3x = 18 | : 3 ⇒ x = 6. Lösungsmenge L = {6}.\n\n> Achtung: Mit 0 multiplizieren macht aus jeder Gleichung 0 = 0 – wahr, aber nutzlos. Durch einen Term mit x teilen ist gefährlich, weil der Term 0 sein könnte.'},
+  {h:'Lineare Gleichungen',b:'Eine **lineare Gleichung** lässt sich auf die Form ax + b = 0 bringen. Vorgehen:\n\n- Klammern auflösen,\n- alle x-Terme auf eine Seite, alle Zahlen auf die andere,\n- durch den Faktor vor x teilen.\n\n5(x − 2) = 2x + 8 ⇒ 5x − 10 = 2x + 8 ⇒ 3x = 18 ⇒ x = 6.\n\nSonderfälle: Kommt am Ende 0 = 5 heraus, gibt es **keine** Lösung, L = ∅. Kommt 0 = 0 heraus, ist **jede** Zahl Lösung, L = ℝ.'},
+  {h:'Quadratische Gleichungen: die pq-Formel',b:'Bringe die Gleichung in die **Normalform** x² + px + q = 0 (notfalls durch den Faktor vor x² teilen). Dann:\n\n**x₁,₂ = −p/2 ± √((p/2)² − q)**\n\nDie **Diskriminante** D = (p/2)² − q entscheidet:\n\n- D > 0: zwei Lösungen\n- D = 0: eine Lösung x = −p/2\n- D < 0: keine reelle Lösung\n\nBeispiel: x² − 5x + 6 = 0, p = −5, q = 6: x = 5/2 ± √(25/4 − 24/4) = 5/2 ± 1/2, also L = {2, 3}.'},
+  {h:'Abkürzungen',b:'Nicht immer brauchst du die pq-Formel:\n\n- **Kein q:** x² − 4x = 0 ⇒ x(x − 4) = 0 ⇒ L = {0, 4}. Ausklammern!\n- **Kein p:** x² − 9 = 0 ⇒ x² = 9 ⇒ L = {−3, 3}. Beide Vorzeichen nicht vergessen.\n- **Faktorisiert:** (x − 1)(x + 7) = 0 ⇒ L = {1, −7}. Ein Produkt ist 0, wenn ein Faktor 0 ist.\n\n> Achtung: Bei x² − 4x = 0 niemals durch x teilen – dann verlierst du die Lösung 0.\n\nProbe: Setz die Lösungen in die Ausgangsgleichung ein.'}
+ ],
+ prac:[
+  {t:'mc',q:'Löse 4x + 7 = 2x − 3.',o:['x = −5','x = 5','x = −2','x = 2'],a:0,ex:'2x = −10.'},
+  {t:'mc',q:'Welche Umformung ist keine Äquivalenzumformung?',o:['beide Seiten mit 0 multiplizieren','auf beiden Seiten 7 addieren','beide Seiten durch 3 teilen'],a:0,ex:'Mit 0 wird jede Gleichung zu 0 = 0.'},
+  {t:'gap',q:'Ergänze die pq-Formel.',x:'x₁,₂ = −[[p/2]] ± √((p/2)² − [[q]])',d:['p','2q'],ex:''},
+  {t:'mc',q:'Lösungsmenge von x² + 2x − 8 = 0?',o:['{2, −4}','{−2, 4}','{4, 8}','∅'],a:0,ex:'p = 2, q = −8: x = −1 ± √(1 + 8) = −1 ± 3.'},
+  {t:'mc',q:'Wie viele reelle Lösungen hat x² + 4x + 5 = 0?',o:['keine','eine','zwei'],a:0,ex:'D = 4 − 5 = −1 < 0.'},
+  {t:'match',q:'Ordne die Lösungsmenge zu.',p:[['x² − 3x = 0','{0, 3}'],['x² − 16 = 0','{−4, 4}'],['(x + 2)(x − 5) = 0','{−2, 5}'],['2x = 2x + 1','∅']],ex:''}
+ ],
+ test:[
+  {t:'mc',q:'Löse 3(x + 1) = 5x − 7.',o:['x = 5','x = −5','x = 2','x = 4'],a:0,ex:'3x + 3 = 5x − 7 ⇒ 10 = 2x.'},
+  {t:'mc',q:'2x² − 8x + 6 = 0. Welche Lösungen?',o:['1 und 3','−1 und −3','2 und 6'],a:0,ex:'Durch 2: x² − 4x + 3 = 0 ⇒ x = 2 ± 1.'},
+  {t:'gap',q:'Ergänze.',x:'Bei x² − 6x + 9 = 0 ist die Diskriminante [[0]], also gibt es genau [[eine]] Lösung.',d:['9','zwei'],ex:'D = 9 − 9 = 0, x = 3.'},
+  {t:'mc',q:'Warum darf man x² = 5x nicht einfach durch x teilen?',o:['Weil man die Lösung x = 0 verliert','Weil das nie erlaubt ist','Weil x² nicht teilbar ist'],a:0,ex:'Richtig: x² − 5x = 0 ⇒ x(x − 5) = 0 ⇒ L = {0, 5}.'},
+  {t:'mc',q:'Welche Lösungsmenge hat 4(x − 1) = 4x − 4?',o:['ℝ','∅','{1}','{0}'],a:0,ex:'Es entsteht 0 = 0, jede Zahl ist Lösung.'}
+ ],
+ rep:[
+  {t:'card',f:'pq-Formel',b:'x² + px + q = 0 ⇒ x = −p/2 ± √((p/2)² − q)'},
+  {t:'card',f:'Was sagt die Diskriminante?',b:'(p/2)² − q > 0: zwei Lösungen · = 0: eine · < 0: keine reelle.'},
+  {t:'free',q:'Löse x² + 6x + 5 = 0 und beschreibe deinen Weg.',m:'Normalform liegt vor mit p = 6, q = 5. pq-Formel: x = −3 ± √(9 − 5) = −3 ± 2. Also x₁ = −1, x₂ = −5, L = {−5, −1}. (Alternativ faktorisieren: (x + 1)(x + 5) = 0.)',k:['−1','−5','pq']}
+ ]},
+
+/* ================= Rechnen · Wurzel- & Betragsgleichungen ================= */
+'vk-r/wurzbetr':{
+ learn:[
+  {h:'Wurzelgleichungen',b:'In einer **Wurzelgleichung** steht x unter einer Wurzel. Vorgehen:\n\n- Wurzel allein auf eine Seite bringen,\n- beide Seiten **quadrieren**,\n- entstehende Gleichung lösen,\n- **Probe machen!**\n\nBeispiel: √(x + 2) = x\n\nQuadrieren: x + 2 = x² ⇒ x² − x − 2 = 0 ⇒ x = 2 oder x = −1.\n\nProbe: √4 = 2 ✓. √1 = 1 ≠ −1 ✗. Also L = {2}.'},
+  {h:'Warum die Probe Pflicht ist',b:'**Quadrieren ist keine Äquivalenzumformung.** Aus a = b folgt a² = b², aber nicht umgekehrt: Aus a² = b² folgt nur a = b **oder** a = −b.\n\nDeshalb können beim Quadrieren **Scheinlösungen** dazukommen, die die ursprüngliche Gleichung nicht erfüllen.\n\nAußerdem gilt der **Definitionsbereich**: Unter der Wurzel darf nichts Negatives stehen, und eine Wurzel ist nie negativ.\n\n> Merke: Bei Wurzelgleichungen ist die Probe kein Bonus, sondern Teil der Lösung.'},
+  {h:'Betragsgleichungen',b:'Betragsgleichungen löst du mit **Fallunterscheidung**, weil |T| je nach Vorzeichen von T anders aussieht.\n\n|x − 3| = 5\n\n- **Fall 1:** x − 3 ≥ 0, also x ≥ 3. Dann x − 3 = 5 ⇒ x = 8. Passt zu x ≥ 3 ✓\n- **Fall 2:** x − 3 < 0, also x < 3. Dann −(x − 3) = 5 ⇒ x = −2. Passt zu x < 3 ✓\n\nL = {−2, 8}. Anschaulich: alle Zahlen mit Abstand 5 von der 3.\n\n> Merke: In jedem Fall prüfen, ob die Lösung zur Fallbedingung passt. |T| = negative Zahl hat nie eine Lösung.'}
+ ],
+ prac:[
+  {t:'mc',q:'Löse √(2x − 1) = 3.',o:['x = 5','x = 2','x = 4,5','keine Lösung'],a:0,ex:'Quadrieren: 2x − 1 = 9 ⇒ x = 5. Probe: √9 = 3 ✓'},
+  {t:'mc',q:'Warum muss man bei Wurzelgleichungen eine Probe machen?',o:['Quadrieren kann Scheinlösungen erzeugen','Weil man sich verrechnen könnte','Weil Wurzeln negativ sein können'],a:0,ex:'Quadrieren ist keine Äquivalenzumformung.'},
+  {t:'match',q:'Ordne die Lösungsmenge zu.',p:[['|x| = 4','{−4, 4}'],['|x − 1| = 2','{−1, 3}'],['|x + 5| = 0','{−5}'],['|x| = −1','∅']],ex:''},
+  {t:'gap',q:'Ergänze.',x:'Aus a² = b² folgt nur a = b oder a = [[−b]]. Betragsgleichungen löst man mit [[Fallunterscheidung]].',d:['b²','Quadrieren'],ex:''},
+  {t:'mc',q:'√x = −2 hat …',o:['keine Lösung','die Lösung 4','die Lösung −4'],a:0,ex:'Eine Wurzel ist nie negativ. Quadrieren würde die Scheinlösung 4 liefern.'}
+ ],
+ test:[
+  {t:'mc',q:'Lösungsmenge von √(x + 6) = x?',o:['{3}','{3, −2}','{−2}','∅'],a:0,ex:'x² − x − 6 = 0 ⇒ 3 oder −2. Probe: √9 = 3 ✓, √4 = 2 ≠ −2 ✗.'},
+  {t:'mc',q:'Lösungsmenge von |2x − 4| = 6?',o:['{−1, 5}','{5}','{1, 5}','{−5, 1}'],a:0,ex:'2x − 4 = 6 ⇒ x = 5; −(2x − 4) = 6 ⇒ x = −1.'},
+  {t:'gap',q:'Ergänze.',x:'Lösungen, die beim Quadrieren dazukommen, aber die Ausgangsgleichung nicht erfüllen, heißen [[Scheinlösungen]].',d:['Nullstellen'],ex:''},
+  {t:'mc',q:'Was bedeutet |x − 2| = 3 anschaulich?',o:['x hat Abstand 3 von 2','x ist 3 größer als 2','x liegt zwischen 2 und 3'],a:0,ex:'|a − b| ist der Abstand von a und b.'},
+  {t:'mc',q:'Für welche x ist √(x − 4) überhaupt definiert?',o:['x ≥ 4','x > 4','x ≥ 0','alle x'],a:0,ex:'Unter der Wurzel darf nichts Negatives stehen.'}
+ ],
+ rep:[
+  {t:'card',f:'Vorgehen bei Wurzelgleichungen',b:'Wurzel isolieren → quadrieren → lösen → Probe (Scheinlösungen streichen).'},
+  {t:'card',f:'Vorgehen bei Betragsgleichungen',b:'Fall T ≥ 0: |T| = T. Fall T < 0: |T| = −T. Lösungen jeweils gegen die Fallbedingung prüfen.'},
+  {t:'free',q:'Löse |x + 1| = 4 mit Fallunterscheidung.',m:'Fall 1: x + 1 ≥ 0, d. h. x ≥ −1: x + 1 = 4 ⇒ x = 3 ✓. Fall 2: x < −1: −(x + 1) = 4 ⇒ x = −5 ✓. L = {−5, 3}.',k:['Fall','3','−5']}
+ ]},
+
+/* ================= Rechnen · Ungleichungen ================= */
+'vk-r/ungl':{
+ learn:[
+  {h:'Umformen von Ungleichungen',b:'Bei Ungleichungen gelten fast dieselben Regeln wie bei Gleichungen – mit **einer wichtigen Ausnahme**:\n\n- Addieren/Subtrahieren auf beiden Seiten: erlaubt.\n- Multiplizieren/Dividieren mit einer **positiven** Zahl: erlaubt.\n- Multiplizieren/Dividieren mit einer **negativen** Zahl: erlaubt, aber das **Ungleichheitszeichen dreht sich um**.\n\nBeispiel: −2x < 6 | : (−2) ⇒ x > −3.\n\nDie Lösungsmenge ist meist ein **Intervall**: L = (−3, ∞).'},
+  {h:'Lineare Ungleichungen',b:'3x − 5 ≤ x + 7\n\n⇒ 2x ≤ 12 ⇒ x ≤ 6\n\nL = (−∞, 6]\n\nAm Zahlenstrahl: alles links von 6, die 6 eingeschlossen.\n\n> Merke: Beim Teilen durch einen Term mit unbekanntem Vorzeichen (z. B. durch x) weißt du nicht, ob sich das Zeichen dreht. Dann brauchst du eine **Fallunterscheidung**.'},
+  {h:'Quadratische und Bruch-Ungleichungen',b:'**Quadratisch:** x² − x − 6 > 0\n\nNullstellen bestimmen: x = −2 und x = 3. Faktorisiert: (x + 2)(x − 3) > 0. Ein Produkt ist positiv, wenn beide Faktoren das **gleiche Vorzeichen** haben:\n\n- beide positiv: x > 3\n- beide negativ: x < −2\n\nL = (−∞, −2) ∪ (3, ∞). Bild dazu: nach oben geöffnete Parabel, die außerhalb der Nullstellen über der x-Achse liegt.\n\n**Bruch-Ungleichungen** wie 1/(x − 1) > 2: Erst Definitionslücke x ≠ 1 notieren, dann Fallunterscheidung nach dem Vorzeichen des Nenners, weil man mit ihm multipliziert.'},
+  {h:'Betragsungleichungen',b:'|x − a| < r bedeutet: **Abstand von a ist kleiner als r**.\n\n|x − 2| < 3 ⇔ −3 < x − 2 < 3 ⇔ −1 < x < 5, also L = (−1, 5).\n\n|x − a| > r bedeutet: Abstand größer als r – also links **oder** rechts weit weg:\n\n|x| > 4 ⇔ x < −4 oder x > 4, L = (−∞, −4) ∪ (4, ∞).\n\nIm Zweifel hilft wieder die Fallunterscheidung wie bei Betragsgleichungen.'}
+ ],
+ prac:[
+  {t:'mc',q:'Löse −3x ≥ 12.',o:['x ≤ −4','x ≥ −4','x ≤ 4','x ≥ 4'],a:0,ex:'Durch −3 teilen dreht das Zeichen.'},
+  {t:'mc',q:'Lösungsmenge von 2x + 1 < 7?',o:['(−∞, 3)','(−∞, 3]','(3, ∞)','[3, ∞)'],a:0,ex:'2x < 6 ⇒ x < 3, die 3 gehört nicht dazu.'},
+  {t:'gap',q:'Ergänze.',x:'Multipliziert man eine Ungleichung mit einer [[negativen]] Zahl, [[dreht]] sich das Ungleichheitszeichen um.',d:['positiven','bleibt'],ex:''},
+  {t:'match',q:'Ordne die Lösungsmenge zu.',p:[['|x| < 2','(−2, 2)'],['|x| ≥ 2','(−∞, −2] ∪ [2, ∞)'],['|x − 1| ≤ 1','[0, 2]'],['x² < 0','∅']],ex:''},
+  {t:'mc',q:'Lösungsmenge von x² − 4 < 0?',o:['(−2, 2)','(−∞, −2) ∪ (2, ∞)','(−∞, 2)'],a:0,ex:'Parabel nach oben geöffnet, unter der Achse zwischen den Nullstellen ±2.'}
+ ],
+ test:[
+  {t:'mc',q:'Löse 5 − 2x > 1.',o:['x < 2','x > 2','x < −2','x > −2'],a:0,ex:'−2x > −4 ⇒ x < 2.'},
+  {t:'mc',q:'Lösungsmenge von (x − 1)(x − 4) ≤ 0?',o:['[1, 4]','(1, 4)','(−∞, 1] ∪ [4, ∞)'],a:0,ex:'Zwischen den Nullstellen ist das Produkt negativ, an den Nullstellen 0.'},
+  {t:'mc',q:'|x + 3| < 1 bedeutet …',o:['−4 < x < −2','2 < x < 4','x < −4 oder x > −2'],a:0,ex:'Abstand von −3 kleiner als 1.'},
+  {t:'gap',q:'Ergänze.',x:'Teilt man durch einen Term, dessen Vorzeichen man nicht kennt, braucht man eine [[Fallunterscheidung]].',d:['Probe'],ex:''},
+  {t:'mc',q:'Welche Zahl liegt in der Lösungsmenge von x² > 9?',o:['−5','0','3','2,9'],a:0,ex:'(−5)² = 25 > 9. Bei 3 gilt nur Gleichheit.'}
+ ],
+ rep:[
+  {t:'card',f:'Die Sonderregel bei Ungleichungen',b:'Multiplizieren/Dividieren mit negativer Zahl dreht das Ungleichheitszeichen.'},
+  {t:'card',f:'|x − a| < r vs. |x − a| > r',b:'< r: a − r < x < a + r (ein Intervall). > r: x < a − r oder x > a + r (zwei Teile).'},
+  {t:'free',q:'Löse x² − 2x − 3 < 0 und begründe dein Ergebnis.',m:'Nullstellen: x² − 2x − 3 = (x + 1)(x − 3), also −1 und 3. Die Parabel ist nach oben geöffnet und liegt zwischen den Nullstellen unter der x-Achse. L = (−1, 3).',k:['−1','3','Parabel']}
+ ]},
+
+/* ================= Rechnen · LGS ================= */
+'vk-r/lgs':{
+ learn:[
+  {h:'Was ist ein lineares Gleichungssystem?',b:'Ein **lineares Gleichungssystem** (LGS) besteht aus mehreren linearen Gleichungen mit denselben Variablen, z. B.\n\n```\n x + 2y + 3z = 14\n2x −  y +  z =  3\n3x + y −  z =  2\n```\n\nEine **Lösung** ist ein Tupel (r, s, t), das **alle** Gleichungen gleichzeitig erfüllt, wenn man r für x, s für y und t für z einsetzt.\n\nGeometrisch: Zwei Gleichungen mit x, y sind zwei Geraden in der Ebene, drei Gleichungen mit x, y, z sind drei Ebenen im Raum. Die Lösungen sind die gemeinsamen Punkte.'},
+  {h:'Erlaubte Umformungen',b:'Die Lösungsmenge bleibt gleich, wenn du\n\n- zwei Gleichungen **vertauschst**,\n- eine Gleichung mit einer Zahl **≠ 0 multiplizierst**,\n- ein Vielfaches einer Gleichung **zu einer anderen addierst**.\n\nDie dritte Umformung ist der Motor des Gauß-Verfahrens: Damit eliminierst du Variablen.'},
+  {h:'Dreiecksform und Gauß-Verfahren',b:'Ziel ist die **Dreiecksform**:\n\n```\nx + 2y + 3z = 14\n    −5y − 5z = −25\n          −4z = −12\n```\n\nDann löst du **von unten nach oben** auf: z = 3, dann −5y − 15 = −25 ⇒ y = 2, dann x + 4 + 9 = 14 ⇒ x = 1.\n\n**Gauß-Verfahren:** Mit der ersten Gleichung eliminierst du x aus allen weiteren Gleichungen, mit der (neuen) zweiten dann y aus der dritten – bis die Dreiecksform dasteht.\n\nIm Beispiel: II − 2·I und III − 3·I, danach III − 1·II.'},
+  {h:'Keine, eine oder unendlich viele Lösungen',b:'Ein LGS hat **genau eine**, **keine** oder **unendlich viele** Lösungen – nie z. B. genau zwei.\n\n- Entsteht eine Zeile **0 = 5** (Widerspruch): keine Lösung, L = ∅.\n- Entsteht **0 = 0**: Diese Gleichung ist überflüssig. Bleiben weniger Gleichungen als Variablen, gibt es (sofern kein Widerspruch) unendlich viele Lösungen. Eine Variable wird dann frei gewählt, z. B. z = t.\n\nEin System mit **weniger Gleichungen als Variablen** heißt **unterbestimmt**. Hat es eine Lösung, dann gleich unendlich viele – geometrisch z. B. die Schnittgerade zweier Ebenen.'}
+ ],
+ prac:[
+  {t:'mc',q:'Ist (1, 2) eine Lösung von x + y = 3 und 2x − y = 0?',o:['Ja','Nein'],a:0,ex:'1 + 2 = 3 ✓ und 2 − 2 = 0 ✓.'},
+  {t:'match',q:'Ordne die Situation der Lösungsmenge zu.',p:[['Zeile 0 = 7 entsteht','keine Lösung'],['saubere Dreiecksform, alle Variablen bestimmt','genau eine Lösung'],['2 Gleichungen, 3 Variablen, kein Widerspruch','unendlich viele Lösungen']],ex:''},
+  {t:'mc',q:'Welche Umformung ist nicht erlaubt?',o:['Eine Gleichung mit 0 multiplizieren','Zwei Gleichungen vertauschen','Das Doppelte von I zu II addieren'],a:0,ex:'Damit würde Information verloren gehen.'},
+  {t:'mc',q:'Löse x + y = 5, x − y = 1.',o:['x = 3, y = 2','x = 2, y = 3','x = 4, y = 1'],a:0,ex:'Addieren: 2x = 6.'},
+  {t:'gap',q:'Ergänze.',x:'In Dreiecksform löst man von [[unten]] nach [[oben]] auf.',d:['links','rechts'],ex:''},
+  {t:'mc',q:'Dreiecksform: x + y + z = 6, y + z = 5, 2z = 6. Was ist x?',o:['1','2','3'],a:0,ex:'z = 3, y = 2, x = 6 − 5 = 1.'}
+ ],
+ test:[
+  {t:'mc',q:'Löse 2x + y = 7, x − y = −1.',o:['x = 2, y = 3','x = 3, y = 1','x = 1, y = 5'],a:0,ex:'Addieren: 3x = 6, x = 2, y = 3.'},
+  {t:'mc',q:'Wie viele Lösungen hat x + y = 2, 2x + 2y = 5?',o:['keine','eine','unendlich viele'],a:0,ex:'II − 2·I liefert 0 = 1.'},
+  {t:'mc',q:'Wie viele Lösungen hat x + y = 2, 2x + 2y = 4?',o:['unendlich viele','keine','eine'],a:0,ex:'II − 2·I liefert 0 = 0; es bleibt eine Gleichung mit zwei Variablen.'},
+  {t:'gap',q:'Ergänze.',x:'Ein LGS mit weniger Gleichungen als Variablen heißt [[unterbestimmt]]. Hat es eine Lösung, hat es [[unendlich]] viele.',d:['überbestimmt','genau zwei'],ex:''},
+  {t:'mc',q:'Mit welcher Umformung eliminierst du x aus II, wenn I: x + 2y = 3 und II: 4x − y = 5?',o:['II − 4·I','II + 4·I','II − I'],a:0,ex:'4x − 4x = 0.'}
+ ],
+ rep:[
+  {t:'card',f:'Die drei erlaubten LGS-Umformungen',b:'Vertauschen · mit Zahl ≠ 0 multiplizieren · Vielfaches einer Gleichung zu einer anderen addieren.'},
+  {t:'card',f:'Woran erkennt man „keine Lösung“?',b:'An einer Zeile der Form 0 = c mit c ≠ 0.'},
+  {t:'free',q:'Beschreibe in eigenen Worten, wie das Gauß-Verfahren funktioniert.',m:'Man eliminiert schrittweise Variablen, indem man Vielfache einer Gleichung zu anderen addiert: Mit Gleichung I wird x aus allen anderen entfernt, mit der neuen II dann y aus III usw. So entsteht eine Dreiecksform, die man von unten nach oben auflöst.',k:['eliminieren','Dreiecksform','unten nach oben']}
+ ]},
+
+/* ================= Funktionen · Begriff ================= */
+'vk-f/begriff':{
+ learn:[
+  {h:'Die Definition',b:'Eine **Funktion** ordnet **jedem** Element aus einer Menge D **genau ein** Element aus einer Menge W zu.\n\n- D heißt **Definitionsbereich**,\n- W heißt **Wertebereich** (im Vorkurs ist das die Zielmenge).\n\nZwei Bedingungen also: Kein Element aus D darf leer ausgehen, und keines darf zwei Werte bekommen. Dass mehrere x denselben Wert haben, ist dagegen erlaubt.\n\nBeispiel aus dem Skript: Die **Caesar-Verschlüsselung** verschiebt jeden Buchstaben um 3 Stellen (A ↦ D, B ↦ E, …) – eine Funktion vom Alphabet ins Alphabet.'},
+  {h:'Funktionen aufschreiben',b:'Eine Funktion wird so definiert:\n\n**f : D → W, x ↦ f(x)** oder **f : D → W mit f(x) = … für alle x ∈ D**\n\nBeispiel: f : ℝ → ℝ mit f(x) = x² + 1.\n\nDabei muss gelten:\n\n- f(x) ist für **jedes** x ∈ D eindeutig festgelegt,\n- f(x) liegt **in W**.\n\nGegenbeispiel: f : ℕ → ℕ mit f(x) = x − 1 ist **keine** Funktion, denn f(1) = 0 ∉ ℕ (im Vorkurs ist 0 ∉ ℕ).'},
+  {h:'Bild, Gleichheit, Wertetabelle',b:'Der **Bildbereich** Bild(f) = {f(x) | x ∈ D} sind die Werte, die **tatsächlich** angenommen werden. Er ist eine Teilmenge von W.\n\nf : ℝ → ℝ, f(x) = x² + 1 hat Wertebereich ℝ, aber Bild(f) = [1, ∞).\n\n**Gleichheit:** f : D → W und g : D′ → W′ sind gleich, wenn D = D′, W = W′ und f(x) = g(x) für alle x ∈ D. Andere Namen oder Formeln spielen keine Rolle, verschiedene Wertebereiche schon!\n\nEine **Wertetabelle** beschreibt eine Funktion nur vollständig, wenn D **endlich** ist.'},
+  {h:'Fallunterscheidungen',b:'Eine Funktion kann stückweise definiert werden:\n\nf(x) = 2x, falls x < 2\nf(x) = 7, falls x ≥ 2\n\nAuch dann muss **jedem** x genau ein Wert zugeordnet sein. Die Fälle dürfen sich also nicht widersprüchlich überlappen, und keiner darf fehlen.\n\nDer **maximale Definitionsbereich** einer Formel enthält alle reellen Zahlen, für die die Formel Sinn ergibt. Bei 1/(x − 3) ist das ℝ \\ {3}, bei √(x + 1) das Intervall [−1, ∞).'}
+ ],
+ prac:[
+  {t:'mc',q:'Welche Vorschrift ist eine Funktion ℝ → ℝ?',o:['f(x) = x³ − 2','f(x) = 1/x','f(x) = √x','f(x) = ±x'],a:0,ex:'1/x ist bei 0 nicht definiert, √x nicht für negative x, ±x gibt zwei Werte.'},
+  {t:'mc',q:'f : ℝ → ℝ, f(x) = x². Was ist Bild(f)?',o:['[0, ∞)','ℝ','(0, ∞)'],a:0,ex:'Quadrate sind nie negativ, und jede Zahl ≥ 0 wird erreicht.'},
+  {t:'gap',q:'Ergänze.',x:'Eine Funktion ordnet [[jedem]] Element aus D [[genau ein]] Element aus W zu.',d:['manchen','mindestens ein'],ex:''},
+  {t:'mc',q:'Sind f : ℕ → ℕ, f(x) = 2x und g : ℕ → ℤ, g(x) = 2x gleich?',o:['Nein, die Wertebereiche unterscheiden sich','Ja, die Formel ist dieselbe'],a:0,ex:'Zur Funktion gehören D, W und die Zuordnung.'},
+  {t:'match',q:'Ordne den maximalen Definitionsbereich zu.',p:[['1/(x − 3)','ℝ \\ {3}'],['√(x + 1)','[−1, ∞)'],['x² − 5','ℝ'],['1/x²','ℝ \\ {0}']],ex:''},
+  {t:'mc',q:'Caesar-Verschlüsselung um 3: Was ist f(X)?',o:['A','Z','C'],a:0,ex:'X → Y → Z → A (das Alphabet läuft im Kreis).'}
+ ],
+ test:[
+  {t:'mc',q:'Warum ist f : ℕ → ℕ, f(n) = n − 1 keine Funktion (Vorkurs-ℕ)?',o:['f(1) = 0 liegt nicht in ℕ','Weil n − 1 nicht eindeutig ist','Weil ℕ unendlich ist'],a:0,ex:'Jeder Funktionswert muss im Wertebereich liegen.'},
+  {t:'mc',q:'Welche Aussagen stimmen?',o:['Bild(f) ⊆ W','Zwei x dürfen denselben Funktionswert haben.','Ein x darf zwei Funktionswerte haben.'],a:[0,1],ex:''},
+  {t:'gap',q:'Ergänze.',x:'Eine Wertetabelle beschreibt eine Funktion nur vollständig, wenn der [[Definitionsbereich]] [[endlich]] ist.',d:['Wertebereich','unendlich'],ex:''},
+  {t:'mc',q:'f(x) = x falls x ≤ 0, f(x) = x + 1 falls x ≥ 0. Ist das eine Funktion?',o:['Nein, bei x = 0 gibt es zwei Werte','Ja'],a:0,ex:'Für x = 0 greifen beide Fälle mit 0 bzw. 1.'},
+  {t:'mc',q:'Maximaler Definitionsbereich von √(4 − x)?',o:['(−∞, 4]','[4, ∞)','ℝ \\ {4}'],a:0,ex:'4 − x ≥ 0 ⇔ x ≤ 4.'}
+ ],
+ rep:[
+  {t:'card',f:'Definition einer Funktion',b:'Jedem Element aus D wird genau ein Element aus W zugeordnet.'},
+  {t:'card',f:'Wertebereich vs. Bild',b:'Wertebereich W: die Zielmenge aus der Definition. Bild(f): die Werte, die wirklich vorkommen, Bild(f) ⊆ W.'},
+  {t:'free',q:'Wann sind zwei Funktionen gleich?',m:'Wenn Definitionsbereiche gleich sind, Wertebereiche gleich sind und für jedes x aus dem Definitionsbereich dieselben Funktionswerte herauskommen. Namen und Schreibweise der Formel spielen keine Rolle.',k:['Definitionsbereich','Wertebereich','Funktionswert']}
+ ]},
+
+/* ================= Funktionen · Komposition & Umkehr ================= */
+'vk-f/umkehr':{
+ learn:[
+  {h:'Komposition',b:'Für f : M₁ → M₂ und g : M₂ → M₃ ist die **Komposition**\n\n**g ∘ f : M₁ → M₃, x ↦ g(f(x))**\n\nGelesen „g Kringel f“ oder „g **nach** f“: Erst wird f angewendet, dann g.\n\nBeispiel: f(x) = x + 1, g(x) = x².\n\n- (g ∘ f)(x) = g(x + 1) = (x + 1)²\n- (f ∘ g)(x) = f(x²) = x² + 1\n\n> Merke: Die Reihenfolge zählt, im Allgemeinen ist g ∘ f ≠ f ∘ g.'},
+  {h:'Identität und Umkehrfunktion',b:'Die **identische Abbildung** id_M : M → M, m ↦ m lässt alles, wie es ist.\n\nf : D → W heißt **invertierbar**, wenn es g : W → D gibt mit\n\n**g ∘ f = id_D und f ∘ g = id_W.**\n\ng heißt **Umkehrfunktion** (inverse Funktion), oft f⁻¹ geschrieben. g macht f rückgängig und umgekehrt.\n\nBeispiel: Die Caesar-Entschlüsselung (zurückschieben um 3) ist die Umkehrfunktion der Verschlüsselung.\n\n> Achtung: f⁻¹(x) ist nicht 1/f(x).'},
+  {h:'Wann gibt es eine Umkehrfunktion?',b:'Damit g jeden Wert eindeutig zurückführen kann, muss f\n\n- jeden Wert aus W **mindestens einmal** treffen (W = Bild(f)) und\n- jeden Wert **höchstens einmal** treffen.\n\nFür reelle Funktionen gilt ein bequemes Kriterium: Ist f **streng monoton** (wachsend oder fallend) und W = Bild(f), dann ist f invertierbar.\n\nf : ℝ → ℝ, f(x) = x² ist nicht invertierbar (f(−2) = f(2)). Eingeschränkt auf f : [0, ∞) → [0, ∞) schon: Die Umkehrfunktion ist √x.'},
+  {h:'Umkehrfunktion berechnen',b:'Rezept: Setze **y = f(x)** und löse nach **x** auf. Erhältst du x = B(y), ist g(y) = B(y).\n\nBeispiel: f : ℝ → ℝ, f(x) = 3x − 6.\n\ny = 3x − 6 ⇒ y + 6 = 3x ⇒ x = (y + 6)/3\n\nAlso g(y) = (y + 6)/3 = y/3 + 2.\n\nProbe: g(f(x)) = (3x − 6 + 6)/3 = x ✓'}
+ ],
+ prac:[
+  {t:'mc',q:'f(x) = 2x, g(x) = x − 3. Was ist (g ∘ f)(5)?',o:['7','4','−1','10'],a:0,ex:'Erst f: 10, dann g: 7.'},
+  {t:'mc',q:'f(x) = 2x, g(x) = x − 3. Was ist (f ∘ g)(5)?',o:['4','7','10'],a:0,ex:'Erst g: 2, dann f: 4.'},
+  {t:'gap',q:'Ergänze.',x:'g ∘ f liest man „g [[nach]] f“: Zuerst wird [[f]] angewendet.',d:['vor','g'],ex:''},
+  {t:'mc',q:'Umkehrfunktion von f : ℝ → ℝ, f(x) = x/2 + 1?',o:['g(y) = 2y − 2','g(y) = 2y + 1','g(y) = y/2 − 1'],a:0,ex:'y = x/2 + 1 ⇒ x = 2(y − 1).'},
+  {t:'mc',q:'Ist f : ℝ → ℝ, f(x) = x² invertierbar?',o:['Nein, z. B. f(−1) = f(1), und negative Werte werden nie erreicht','Ja, die Umkehrfunktion ist √x'],a:0,ex:'Erst nach Einschränkung auf [0, ∞) → [0, ∞).'},
+  {t:'match',q:'Ordne zu.',p:[['id_M','m ↦ m'],['g ∘ f','x ↦ g(f(x))'],['Umkehrfunktion','g mit g∘f = id und f∘g = id']],ex:''}
+ ],
+ test:[
+  {t:'mc',q:'f(x) = x², g(x) = x + 4. Was ist (f ∘ g)(x)?',o:['(x + 4)²','x² + 4','x² + 4x'],a:0,ex:'Erst g, dann f.'},
+  {t:'mc',q:'Umkehrfunktion von f : ℝ → ℝ, f(x) = 5 − x?',o:['g(y) = 5 − y','g(y) = y − 5','g(y) = 1/(5 − y)'],a:0,ex:'y = 5 − x ⇒ x = 5 − y. f ist ihre eigene Umkehrfunktion.'},
+  {t:'mc',q:'Welche Bedingungen garantieren, dass eine reelle Funktion invertierbar ist?',o:['streng monoton und W = Bild(f)','stetig','nach oben beschränkt'],a:0,ex:''},
+  {t:'gap',q:'Ergänze.',x:'f⁻¹(x) bezeichnet die [[Umkehrfunktion]], nicht [[1/f(x)]].',d:['Ableitung','f(−x)'],ex:''},
+  {t:'mc',q:'Gilt immer g ∘ f = f ∘ g?',o:['Nein','Ja'],a:0,ex:'Gegenbeispiel: (x + 1)² ≠ x² + 1.'}
+ ],
+ rep:[
+  {t:'card',f:'Komposition g ∘ f',b:'x ↦ g(f(x)): erst f, dann g. Reihenfolge zählt.'},
+  {t:'card',f:'Rezept Umkehrfunktion',b:'y = f(x) setzen, nach x auflösen: x = B(y) ⇒ f⁻¹(y) = B(y). Probe mit f⁻¹(f(x)) = x.'},
+  {t:'free',q:'Berechne die Umkehrfunktion von f : ℝ → ℝ, f(x) = 4x + 8 und mach die Probe.',m:'y = 4x + 8 ⇒ x = (y − 8)/4 = y/4 − 2. Also g(y) = y/4 − 2. Probe: g(f(x)) = (4x + 8)/4 − 2 = x + 2 − 2 = x.',k:['y','(y − 8)/4','Probe']}
+ ]},
+
+/* ================= Funktionen · Eigenschaften ================= */
+'vk-f/eigen':{
+ learn:[
+  {h:'Nullstellen und Beschränktheit',b:'Eine **reelle Funktion** hat D ⊆ ℝ und W ⊆ ℝ.\n\n**Nullstelle:** ein x ∈ D mit f(x) = 0 – dort schneidet der Graph die x-Achse.\n\n**Beschränkt:**\n\n- nach oben, wenn es a ∈ ℝ gibt mit f(x) ≤ a für alle x ∈ D,\n- nach unten, wenn es b ∈ ℝ gibt mit f(x) ≥ b für alle x ∈ D,\n- beschränkt, wenn beides gilt.\n\nf(x) = x² + 1 ist nach unten durch 1 beschränkt, nach oben nicht. sin(x) ist durch −1 und 1 beschränkt.'},
+  {h:'Monotonie',b:'Für alle x, y ∈ D mit **x < y** gilt bei f …\n\n| Eigenschaft | Bedingung |\n| monoton wachsend | f(x) ≤ f(y) |\n| streng monoton wachsend | f(x) < f(y) |\n| monoton fallend | f(x) ≥ f(y) |\n| streng monoton fallend | f(x) > f(y) |\n\nBeispiele: f(x) = 2x + 1 ist streng monoton wachsend. Eine konstante Funktion ist monoton wachsend **und** monoton fallend, aber nicht streng. f(x) = x² auf ℝ ist weder noch – erst fallend, dann wachsend.'},
+  {h:'Funktionsgraph und Symmetrie',b:'Der **Funktionsgraph** ist die Menge {(x, f(x)) | x ∈ D} ⊆ D × W.\n\nDamit Symmetrie überhaupt in Frage kommt, muss mit x auch −x in D liegen. Dann ist der Graph\n\n- **achsensymmetrisch zur y-Achse**, wenn **f(−x) = f(x)** für alle x,\n- **punktsymmetrisch zum Ursprung**, wenn **f(−x) = −f(x)** für alle x.\n\nBeispiele: x², x⁴, |x|, cos(x) sind achsensymmetrisch. x, x³, 1/x, sin(x) sind punktsymmetrisch. x² + x ist weder noch.'}
+ ],
+ prac:[
+  {t:'mc',q:'Welche Nullstellen hat f(x) = x² − 4x?',o:['0 und 4','4','−4 und 0','2'],a:0,ex:'x(x − 4) = 0.'},
+  {t:'match',q:'Ordne die Symmetrie zu.',p:[['x⁴ − 2x²','achsensymmetrisch'],['x³ + x','punktsymmetrisch'],['x² + x','keine von beiden'],['|x|','achsensymmetrisch']],ex:''},
+  {t:'gap',q:'Ergänze.',x:'Punktsymmetrie zum Ursprung bedeutet f(−x) = [[−f(x)]], Achsensymmetrie bedeutet f(−x) = [[f(x)]].',d:['f(−x)','1/f(x)'],ex:''},
+  {t:'mc',q:'f(x) = −3x + 2 ist …',o:['streng monoton fallend','streng monoton wachsend','konstant'],a:0,ex:'Für x < y ist −3x > −3y.'},
+  {t:'mc',q:'Ist f(x) = 1/(x² + 1) beschränkt?',o:['Ja, 0 < f(x) ≤ 1','Nur nach oben','Nein'],a:0,ex:'Der Nenner ist ≥ 1.'}
+ ],
+ test:[
+  {t:'mc',q:'Welche Funktionen sind streng monoton wachsend auf ℝ?',o:['x³','eˣ','x²','−x'],a:[0,1],ex:''},
+  {t:'mc',q:'Warum kann f : [0, 5] → ℝ, f(x) = x² nicht achsensymmetrisch sein?',o:['Mit x liegt nicht auch −x im Definitionsbereich','Weil x² nie symmetrisch ist','Weil 5 ungerade ist'],a:0,ex:''},
+  {t:'gap',q:'Ergänze.',x:'Eine konstante Funktion ist monoton wachsend und monoton [[fallend]], aber nicht [[streng]] monoton.',d:['steigend','stetig'],ex:''},
+  {t:'mc',q:'Wie viele Nullstellen hat f(x) = x² + 1?',o:['keine','eine','zwei'],a:0,ex:'x² + 1 ≥ 1.'},
+  {t:'mc',q:'Was ist der Funktionsgraph von f : {1, 2} → ℝ, f(x) = 3x?',o:['{(1, 3), (2, 6)}','{3, 6}','{(3, 1), (6, 2)}'],a:0,ex:'Paare (x, f(x)).'}
+ ],
+ rep:[
+  {t:'card',f:'Test auf Symmetrie',b:'f(−x) = f(x): achsensymmetrisch. f(−x) = −f(x): punktsymmetrisch zum Ursprung.'},
+  {t:'card',f:'Streng monoton wachsend',b:'Für alle x < y gilt f(x) < f(y).'},
+  {t:'free',q:'Prüfe, ob f(x) = x³ − 2x punktsymmetrisch ist, und begründe.',m:'f(−x) = (−x)³ − 2(−x) = −x³ + 2x = −(x³ − 2x) = −f(x). Also ist der Graph punktsymmetrisch zum Ursprung.',k:['f(−x)','−f(x)','punktsymmetrisch']}
+ ]},
+
+/* ================= Funktionen · Spezielle Funktionen ================= */
+'vk-f/spezial':{
+ learn:[
+  {h:'Lineare Funktionen',b:'f(x) = **ax + b** mit a ≠ 0. Der Graph ist eine **Gerade**.\n\n- a ist die **Steigung**: Geht man 1 nach rechts, geht es a nach oben (oder unten, wenn a < 0).\n- b ist der **y-Achsenabschnitt**: f(0) = b.\n\nSteigung aus zwei Punkten: a = (y₂ − y₁)/(x₂ − x₁).\n\nNullstelle: ax + b = 0 ⇒ x = −b/a.\n\nBeispiel: Gerade durch (1, 3) und (3, 7): a = 4/2 = 2, b = 3 − 2 = 1, also f(x) = 2x + 1.'},
+  {h:'Polynomfunktionen',b:'f(x) = aₙxⁿ + aₙ₋₁xⁿ⁻¹ + … + a₁x + a₀ mit aₙ ≠ 0 heißt **Polynomfunktion vom Grad n**.\n\n- Grad 1: Geraden, Grad 2: Parabeln, Grad 3: kubische Funktionen …\n- Ein Polynom vom Grad n hat **höchstens n Nullstellen**.\n- Ist x₀ eine Nullstelle, lässt sich der Faktor (x − x₀) abspalten.\n\nBei Parabeln f(x) = ax² + bx + c: a > 0 nach oben geöffnet, a < 0 nach unten. Den Scheitel erhält man z. B. durch quadratische Ergänzung.'},
+  {h:'Rationale Funktionen',b:'f(x) = **p(x)/q(x)** mit Polynomen p und q, wobei D die Nullstellen von q **nicht** enthält.\n\n- Die **Nullstellen von f** sind die Nullstellen von p, die in D liegen.\n- An Nullstellen des Nenners hat f eine **Definitionslücke**, oft mit Polstelle (der Graph schießt nach ±∞).\n\nBeispiel: f(x) = (x − 2)/(x² − 1) auf ℝ \\ {−1, 1}. Nullstelle 2, Lücken bei ±1.\n\nDie Grundform 1/x hat eine Polstelle bei 0 und nähert sich für große |x| der x-Achse.'},
+  {h:'Die Betragsfunktion',b:'f(x) = |x| ist x für x ≥ 0 und −x für x < 0. Der Graph ist ein **V** mit Spitze im Ursprung, achsensymmetrisch.\n\n|a − b| ist der Abstand von a und b.\n\n**Dreiecksungleichung:** Für alle a, b ∈ ℝ gilt\n\n**|a + b| ≤ |a| + |b|**\n\nGleichheit genau dann, wenn a und b nicht unterschiedliche Vorzeichen haben. Beispiel: |3 + (−5)| = 2 ≤ 3 + 5 = 8.'}
+ ],
+ prac:[
+  {t:'mc',q:'Welche Steigung hat die Gerade durch (2, 1) und (4, 9)?',o:['4','8','2','1/4'],a:0,ex:'(9 − 1)/(4 − 2) = 4.'},
+  {t:'mc',q:'Wo liegt die Nullstelle von f(x) = 3x − 12?',o:['x = 4','x = −4','x = 12','x = 3'],a:0,ex:'x = 12/3.'},
+  {t:'gap',q:'Ergänze.',x:'Ein Polynom vom Grad n hat [[höchstens]] n Nullstellen. Bei f(x) = ax + b ist b der [[y-Achsenabschnitt]].',d:['genau','Scheitel'],ex:''},
+  {t:'match',q:'Ordne den Funktionstyp zu.',p:[['f(x) = 2x − 1','linear'],['f(x) = x³ − x','Polynom vom Grad 3'],['f(x) = 1/(x − 2)','rational'],['f(x) = |x|','Betragsfunktion']],ex:''},
+  {t:'mc',q:'Welche Nullstellen hat f(x) = (x² − 9)/(x + 3) auf ℝ \\ {−3}?',o:['nur 3','3 und −3','keine'],a:0,ex:'−3 ist nicht im Definitionsbereich.'},
+  {t:'mc',q:'Die Parabel f(x) = −2x² + 5 ist …',o:['nach unten geöffnet','nach oben geöffnet'],a:0,ex:'a = −2 < 0.'}
+ ],
+ test:[
+  {t:'mc',q:'Welche Gerade geht durch (0, −2) mit Steigung 3?',o:['f(x) = 3x − 2','f(x) = −2x + 3','f(x) = 3x + 2'],a:0,ex:''},
+  {t:'mc',q:'Welche Aussagen stimmen für alle a, b ∈ ℝ?',o:['|a + b| ≤ |a| + |b|','|a + b| = |a| + |b|','|a · b| = |a| · |b|'],a:[0,2],ex:'Gegenbeispiel zur zweiten: a = 1, b = −1.'},
+  {t:'gap',q:'Ergänze.',x:'Bei f(x) = p(x)/q(x) gehören die Nullstellen von [[q]] nicht zum Definitionsbereich, die Nullstellen von f sind die von [[p]] in D.',d:['f','x'],ex:''},
+  {t:'mc',q:'Wie viele Nullstellen kann ein Polynom vom Grad 4 höchstens haben?',o:['4','2','5','unendlich viele'],a:0,ex:''},
+  {t:'mc',q:'Gerade durch (−1, 4) und (1, 0)?',o:['f(x) = −2x + 2','f(x) = 2x + 2','f(x) = −2x − 2'],a:0,ex:'a = (0 − 4)/(1 + 1) = −2, b = 0 + 2·1 = 2.'}
+ ],
+ rep:[
+  {t:'card',f:'Steigung aus zwei Punkten',b:'a = (y₂ − y₁)/(x₂ − x₁)'},
+  {t:'card',f:'Dreiecksungleichung',b:'|a + b| ≤ |a| + |b| für alle reellen a, b.'},
+  {t:'free',q:'Bestimme die lineare Funktion durch (2, 5) und (6, 13) und erkläre die Schritte.',m:'Steigung a = (13 − 5)/(6 − 2) = 2. Dann b aus 5 = 2·2 + b ⇒ b = 1. Also f(x) = 2x + 1.',k:['Steigung','2','b = 1']}
+ ]},
+
+/* ================= Funktionen · Potenzen, exp, log ================= */
+'vk-f/explog':{
+ learn:[
+  {h:'Potenz- und Wurzelfunktionen',b:'f(x) = a·xʳ mit rationalem r ≠ 0 heißt **Potenzfunktion**. Der maximale Definitionsbereich hängt von r ab:\n\n- r ∈ ℕ (z. B. x³): ganz ℝ\n- r negativ ganz (z. B. x⁻¹ = 1/x): ℝ \\ {0}\n- r positiv, nicht ganz (z. B. x^(1/2) = √x): [0, ∞)\n- r negativ, nicht ganz (z. B. x^(−1/2)): (0, ∞)\n\nFür r = 1/n heißen sie **Wurzelfunktionen**: x^(1/n) = ⁿ√x.'},
+  {h:'Winkelfunktionen',b:'sin und cos sind **periodisch** mit Periode 2π: sin(x + 2π) = sin(x).\n\n- Werte immer zwischen −1 und 1.\n- sin(0) = 0, cos(0) = 1, sin(π/2) = 1, cos(π) = −1.\n- **sin²(x) + cos²(x) = 1** für alle x.\n- tan(x) = sin(x)/cos(x), definiert wo cos(x) ≠ 0, mit Periode π.\n\nWinkel werden hier im **Bogenmaß** gemessen: 180° entspricht π, 90° entspricht π/2.'},
+  {h:'Exponentialfunktionen',b:'Für a > 0 ist **expₐ(x) = aˣ** die Exponentialfunktion zur Basis a.\n\n- Sie ist immer **positiv**: aˣ > 0.\n- a⁰ = 1, der Graph geht immer durch (0, 1).\n- a > 1: streng monoton wachsend (Wachstum). 0 < a < 1: streng monoton fallend (Zerfall).\n- aˣ⁺ʸ = aˣ · aʸ\n\nBesonders wichtig ist die Basis **e ≈ 2,718** (eulersche Zahl): eˣ.'},
+  {h:'Logarithmus',b:'Der **Logarithmus** ist die Umkehrfunktion der Exponentialfunktion:\n\n**logₐ(y) = x ⇔ aˣ = y** (für a > 0, a ≠ 1, y > 0)\n\n„Mit welcher Hochzahl muss ich a potenzieren, um y zu erhalten?“ log₂(8) = 3, weil 2³ = 8.\n\nRegeln:\n\n- logₐ(u · v) = logₐ(u) + logₐ(v)\n- logₐ(u / v) = logₐ(u) − logₐ(v)\n- logₐ(uʳ) = r · logₐ(u)\n- logₐ(1) = 0, logₐ(a) = 1\n\nln = logₑ heißt **natürlicher Logarithmus**. Logarithmen gibt es nur für **positive** Zahlen.'}
+ ],
+ prac:[
+  {t:'mc',q:'log₃(81) = ?',o:['4','3','27','9'],a:0,ex:'3⁴ = 81.'},
+  {t:'mc',q:'Welche Aussage über aˣ (a > 0) stimmt immer?',o:['aˣ > 0','aˣ ist wachsend','aˣ hat eine Nullstelle'],a:0,ex:'Für 0 < a < 1 ist sie fallend; eine Nullstelle hat sie nie.'},
+  {t:'match',q:'Ordne den Wert zu.',p:[['sin(0)','0'],['cos(0)','1'],['sin(π/2)','1'],['cos(π)','−1']],ex:''},
+  {t:'gap',q:'Ergänze die Logarithmusregel.',x:'log(u · v) = log(u) [[+]] log(v) und log(uʳ) = [[r]] · log(u).',d:['·','u'],ex:''},
+  {t:'mc',q:'Was ist ln(1)?',o:['0','1','e','nicht definiert'],a:0,ex:'e⁰ = 1.'},
+  {t:'mc',q:'Welchen maximalen Definitionsbereich hat f(x) = x^(1/3) nach der Vorkurs-Konvention?',o:['[0, ∞)','ℝ','ℝ \\ {0}'],a:0,ex:'Für positive, nicht ganze r ist Dmax = [0, ∞).'}
+ ],
+ test:[
+  {t:'mc',q:'log₂(1/8) = ?',o:['−3','3','1/3','−1/3'],a:0,ex:'2⁻³ = 1/8.'},
+  {t:'mc',q:'Welche Aussagen stimmen?',o:['sin²(x) + cos²(x) = 1','sin hat Periode 2π','cos(x) kann 2 werden'],a:[0,1],ex:'Werte liegen in [−1, 1].'},
+  {t:'gap',q:'Ergänze.',x:'Der Logarithmus ist die [[Umkehrfunktion]] der Exponentialfunktion und nur für [[positive]] Zahlen definiert.',d:['Ableitung','negative'],ex:''},
+  {t:'mc',q:'log(5) + log(2) = ?',o:['log(10)','log(7)','log(5)·log(2)'],a:0,ex:'Produktregel.'},
+  {t:'mc',q:'Wie viel Grad sind π/3 im Bogenmaß?',o:['60°','30°','90°','120°'],a:0,ex:'π entspricht 180°.'}
+ ],
+ rep:[
+  {t:'card',f:'Was bedeutet logₐ(y) = x?',b:'aˣ = y. „Welche Hochzahl macht aus a die Zahl y?“'},
+  {t:'card',f:'Logarithmusgesetze',b:'log(uv) = log u + log v · log(u/v) = log u − log v · log(uʳ) = r·log u'},
+  {t:'free',q:'Löse 2ˣ = 32 und 2ˣ = 10 (die zweite nur als Ausdruck).',m:'2ˣ = 32 = 2⁵ ⇒ x = 5. 2ˣ = 10 ⇒ x = log₂(10) = ln(10)/ln(2) ≈ 3,32.',k:['5','log','ln']}
+ ]},
+
+/* ================= Funktionen · Ableitung ================= */
+'vk-f/ableitung':{
+ learn:[
+  {h:'Steigung einer Kurve',b:'Bei einer Geraden f(x) = ax + b ist die Steigung überall a, und es gilt\n\na = (f(x + h) − f(x))/h für jedes h ≠ 0.\n\nBei Kurven ändert sich die Steigung. Die **Steigung in einem Punkt x** ist die Steigung der **Tangente** dort.\n\nIdee: Bilde den Quotienten (f(x + h) − f(x))/h – die Steigung der Sekante durch (x, f(x)) und (x + h, f(x + h)) – und lass h **gegen 0** gehen. Existiert dieser Grenzwert, heißt er **Ableitung f′(x)**.'},
+  {h:'Ein Beispiel von Hand',b:'f(x) = x²:\n\n(f(x + h) − f(x))/h = ((x + h)² − x²)/h = (2xh + h²)/h = 2x + h\n\nLässt man h gegen 0 gehen, bleibt **f′(x) = 2x**.\n\nIm Punkt x = 3 hat die Parabel also die Steigung 6, im Punkt x = 0 die Steigung 0 (Scheitel!).\n\nDie Funktion x ↦ f′(x) heißt **Ableitungsfunktion**.'},
+  {h:'Ableitungsregeln',b:'| Regel | Formel |\n| Potenzregel | (xⁿ)′ = n·xⁿ⁻¹ |\n| Faktorregel | (c·f)′ = c·f′ |\n| Summenregel | (f + g)′ = f′ + g′ |\n| Produktregel | (f·g)′ = f′·g + f·g′ |\n| Quotientenregel | (f/g)′ = (f′·g − f·g′)/g² |\n| Kettenregel | (g ∘ f)′(x) = g′(f(x)) · f′(x) |\n\nWichtige Ableitungen: (eˣ)′ = eˣ · (ln x)′ = 1/x · (sin x)′ = cos x · (cos x)′ = −sin x · Konstanten haben Ableitung 0.'},
+  {h:'Ableitung und Extremwerte',b:'- f′(x) > 0 auf einem Intervall ⇒ f ist dort streng monoton **wachsend**.\n- f′(x) < 0 ⇒ streng monoton **fallend**.\n- An einem lokalen Maximum oder Minimum im Inneren des Definitionsbereichs gilt **f′(x₀) = 0** (waagrechte Tangente).\n\nAber Achtung: f′(x₀) = 0 ist nur **notwendig**, nicht hinreichend. f(x) = x³ hat f′(0) = 0, aber kein Extremum (Sattelpunkt).\n\nVorgehen: f′(x) = 0 lösen, dann prüfen, ob f′ dort das Vorzeichen wechselt (+ → − Maximum, − → + Minimum).'}
+ ],
+ prac:[
+  {t:'mc',q:'f(x) = x⁵. f′(x) = ?',o:['5x⁴','x⁴','5x⁵','4x⁵'],a:0,ex:'Potenzregel.'},
+  {t:'mc',q:'f(x) = 3x² − 4x + 7. f′(x) = ?',o:['6x − 4','6x − 4 + 7','3x − 4','6x²'],a:0,ex:'Konstante fällt weg.'},
+  {t:'match',q:'Ordne die Ableitung zu.',p:[['eˣ','eˣ'],['sin x','cos x'],['ln x','1/x'],['cos x','−sin x']],ex:''},
+  {t:'gap',q:'Ergänze die Produktregel.',x:'(f·g)′ = f′·[[g]] + f·[[g′]]',d:['f′','g²'],ex:''},
+  {t:'mc',q:'f(x) = (2x + 1)³. f′(x) = ?',o:['6(2x + 1)²','3(2x + 1)²','6x²'],a:0,ex:'Kettenregel: 3(2x + 1)² · 2.'},
+  {t:'mc',q:'Wo hat f(x) = x² − 6x eine waagrechte Tangente?',o:['x = 3','x = 6','x = 0','x = −3'],a:0,ex:'f′(x) = 2x − 6 = 0.'}
+ ],
+ test:[
+  {t:'mc',q:'f(x) = x · eˣ. f′(x) = ?',o:['eˣ + x·eˣ','eˣ','x·eˣ','1·eˣ·x²'],a:0,ex:'Produktregel.'},
+  {t:'mc',q:'Welche Aussagen stimmen?',o:['f′(x) > 0 auf einem Intervall ⇒ f wächst dort streng.','f′(x₀) = 0 ⇒ bei x₀ liegt sicher ein Extremum.','Bei x³ ist f′(0) = 0, aber kein Extremum.'],a:[0,2],ex:''},
+  {t:'gap',q:'Ergänze.',x:'Die Ableitung ist der Grenzwert von (f(x + h) − f(x))/h, wenn h gegen [[0]] geht. Sie ist die Steigung der [[Tangente]].',d:['1','Sekante'],ex:''},
+  {t:'mc',q:'f(x) = 1/x = x⁻¹. f′(x) = ?',o:['−1/x²','1/x²','−1/x','ln x'],a:0,ex:'(x⁻¹)′ = −x⁻².'},
+  {t:'mc',q:'f(x) = x³ − 3x. Wo liegen Kandidaten für Extremstellen?',o:['x = −1 und x = 1','x = 0','x = 3'],a:0,ex:'f′(x) = 3x² − 3 = 0 ⇒ x² = 1.'}
+ ],
+ rep:[
+  {t:'card',f:'Kettenregel',b:'(g(f(x)))′ = g′(f(x)) · f′(x) – äußere Ableitung mal innere Ableitung.'},
+  {t:'card',f:'Notwendige Bedingung für Extremstellen',b:'f′(x₀) = 0. Hinreichend ist z. B. ein Vorzeichenwechsel von f′.'},
+  {t:'free',q:'Leite f(x) = x² von Hand über den Quotienten (f(x + h) − f(x))/h ab.',m:'((x + h)² − x²)/h = (x² + 2xh + h² − x²)/h = (2xh + h²)/h = 2x + h. Für h gegen 0 bleibt f′(x) = 2x.',k:['2xh','h','2x']}
+ ]},
+
+/* ================= Funktionen · Integrale ================= */
+'vk-f/integral':{
+ learn:[
+  {h:'Integral als Fläche',b:'Das **Integral** ∫ₐᵇ f(x) dx misst die **orientierte Fläche** zwischen dem Graphen von f und der x-Achse von a bis b:\n\n- Flächen **oberhalb** der x-Achse zählen **positiv**,\n- Flächen **unterhalb** zählen **negativ**.\n\nBeispiel: ∫₀² 3 dx = 6 (Rechteck 2 × 3).\n\n∫₋₁¹ x dx = 0, weil sich die Dreiecke links (negativ) und rechts (positiv) aufheben.'},
+  {h:'Stammfunktionen',b:'F heißt **Stammfunktion** von f, wenn **F′ = f** gilt. Ableiten rückwärts!\n\n| f(x) | eine Stammfunktion F(x) |\n| xⁿ (n ≠ −1) | xⁿ⁺¹/(n + 1) |\n| 1/x (x > 0) | ln x |\n| eˣ | eˣ |\n| sin x | −cos x |\n| cos x | sin x |\n\nMit F ist auch F + C eine Stammfunktion für jede Konstante C, weil die Ableitung von C null ist.'},
+  {h:'Der Hauptsatz',b:'Der **Hauptsatz der Differential- und Integralrechnung** verbindet Fläche und Ableitung:\n\n**∫ₐᵇ f(x) dx = F(b) − F(a)**, wobei F eine Stammfunktion von f ist.\n\nMan schreibt auch [F(x)]ₐᵇ.\n\nBeispiel: ∫₁³ 2x dx = [x²]₁³ = 9 − 1 = 8.\n\nDie Konstante C spielt keine Rolle, weil sie sich beim Abziehen weghebt.'},
+  {h:'Rechenregeln und Flächen',b:'- ∫ (f + g) = ∫ f + ∫ g\n- ∫ c·f = c · ∫ f\n- ∫ₐᵇ f + ∫ᵇᶜ f = ∫ₐᶜ f\n- ∫ₐᵃ f = 0 und ∫ᵇₐ f = −∫ₐᵇ f\n\n> Merke: Willst du die **echte Fläche** (immer positiv), wenn der Graph die x-Achse schneidet, teile an den Nullstellen auf und nimm die Beträge der Teilintegrale.\n\nBeispiel: Fläche zwischen x und der Achse auf [−1, 1] ist 1/2 + 1/2 = 1, obwohl das Integral 0 ist.'}
+ ],
+ prac:[
+  {t:'mc',q:'Eine Stammfunktion von f(x) = x³?',o:['x⁴/4','3x²','x⁴','x³/3'],a:0,ex:'(x⁴/4)′ = x³.'},
+  {t:'mc',q:'∫₀² x dx = ?',o:['2','4','1','0'],a:0,ex:'[x²/2]₀² = 2.'},
+  {t:'gap',q:'Ergänze den Hauptsatz.',x:'∫ₐᵇ f(x) dx = F([[b]]) − F([[a]])',d:['0','x'],ex:''},
+  {t:'match',q:'Ordne eine Stammfunktion zu.',p:[['cos x','sin x'],['eˣ','eˣ'],['1/x (x > 0)','ln x'],['2x','x²']],ex:''},
+  {t:'mc',q:'∫₋₂² x³ dx = ?',o:['0','8','16','4'],a:0,ex:'x³ ist punktsymmetrisch, die Flächen heben sich auf.'},
+  {t:'mc',q:'∫₁⁴ 3 dx = ?',o:['9','12','3','4'],a:0,ex:'Rechteck: Breite 3, Höhe 3.'}
+ ],
+ test:[
+  {t:'mc',q:'∫₀¹ (3x² + 1) dx = ?',o:['2','4','1','3'],a:0,ex:'[x³ + x]₀¹ = 2.'},
+  {t:'mc',q:'Welche Aussagen stimmen?',o:['Flächen unter der x-Achse zählen im Integral negativ.','Jede Funktion hat genau eine Stammfunktion.','∫ᵇₐ f = −∫ₐᵇ f'],a:[0,2],ex:'Stammfunktionen gibt es bis auf eine Konstante.'},
+  {t:'gap',q:'Ergänze.',x:'F heißt Stammfunktion von f, wenn [[F′]] = f gilt. Mit F ist auch F + [[C]] eine Stammfunktion.',d:['f′','x'],ex:''},
+  {t:'mc',q:'∫₀^π sin x dx = ?',o:['2','0','1','π'],a:0,ex:'[−cos x]₀^π = 1 − (−1) = 2.'},
+  {t:'mc',q:'Wie groß ist die echte Fläche zwischen f(x) = x und der x-Achse auf [−2, 2]?',o:['4','0','2','8'],a:0,ex:'Zwei Dreiecke mit Fläche je 2.'}
+ ],
+ rep:[
+  {t:'card',f:'Hauptsatz der Differential- und Integralrechnung',b:'∫ₐᵇ f(x) dx = F(b) − F(a) mit F′ = f.'},
+  {t:'card',f:'Stammfunktion von xⁿ',b:'xⁿ⁺¹/(n + 1) für n ≠ −1; für 1/x: ln x.'},
+  {t:'free',q:'Warum kann ein Integral 0 sein, obwohl der Graph Fläche einschließt?',m:'Weil Flächen unterhalb der x-Achse negativ zählen. Sind positive und negative Anteile gleich groß, heben sie sich auf, z. B. bei ∫₋₁¹ x dx. Für die echte Fläche teilt man an den Nullstellen auf und addiert die Beträge.',k:['negativ','aufheben','Nullstellen']}
+ ]}
+});
+})(WW_PACKS[0]);
+
+(function(P){
+var i=P.mods.findIndex(function(m){return m.id==='vk-f'});
+P.mods.splice(i+1,0,
+ {id:'vk-g',s:'Geometrie',n:'Vorkurs Mathematik · Geometrie',L:'samen',info:'Winkel, Dreiecke und Kongruenz, Pythagoras und Thales, Flächen und Kreise, Vektoren, Geraden und Ebenen, Trigonometrie. Aus deinem Vorkurs-Skript „Geometrie“.',vor:'Vorkurs Rechnen',
+  topics:[{id:'dreieck',t:'Winkel, Dreiecke & Kongruenz'},{id:'pyth',t:'Pythagoras & Thales'},{id:'flaeche',t:'Flächen & Kreise'},{id:'vektor',t:'Vektoren & Skalarprodukt'},{id:'gerade',t:'Geraden, Ebenen & Abstände'},{id:'trigo',t:'Sinus, Cosinus & Tangens'}]},
+ {id:'vk-s',s:'Stochastik',n:'Vorkurs Mathematik · Stochastik',L:'samen',info:'Zufallsexperimente und Laplace, Baumdiagramme und Pfadregeln, bedingte Wahrscheinlichkeit, Zählen mit dem Urnenmodell, Erwartungswert und Standardabweichung, Binomialverteilung und σ-Regeln. Aus deinem Vorkurs-Skript „Stochastik“.',vor:'Vorkurs Rechnen',
+  topics:[{id:'laplace',t:'Zufall & Laplace-Modell'},{id:'baum',t:'Baumdiagramme & Pfadregeln'},{id:'bedingt',t:'Bedingte Wahrscheinlichkeit'},{id:'urne',t:'Zählen & Urnenmodell'},{id:'zufallsvar',t:'Erwartungswert & Standardabweichung'},{id:'binom',t:'Binomialverteilung & σ-Regeln'}]});
+Object.assign(P.content,{
+/* ================= Geometrie · Dreiecke ================= */
+'vk-g/dreieck':{
+ learn:[
+  {h:'Winkel',b:'Ein Winkel wird in **Grad** oder im **Bogenmaß** gemessen. Ein Vollwinkel hat 360°, das entspricht 2π.\n\n| Grad | Bogenmaß | Name |\n| 90° | π/2 | rechter Winkel |\n| 180° | π | gestreckter Winkel |\n| 360° | 2π | Vollwinkel |\n\nUmrechnen: Bogenmaß = Grad · π/180.\n\nAn zwei sich schneidenden Geraden sind **Scheitelwinkel** gleich groß, **Nebenwinkel** ergänzen sich zu 180°. An Parallelen, die von einer Geraden geschnitten werden, sind **Stufenwinkel** und **Wechselwinkel** gleich groß.'},
+  {h:'Die Winkelsumme',b:'> Satz: Die Summe der Innenwinkel in einem Dreieck beträgt stets **180°** (im Bogenmaß π).\n\nDie Idee des Beweises: Zieh durch C eine Parallele zu AB. Die Winkel α und β tauchen als Wechselwinkel an dieser Parallelen wieder auf und bilden zusammen mit γ einen gestreckten Winkel.\n\nFolge: In einem **Viereck** ist die Winkelsumme 360° (2π), denn eine Diagonale zerlegt es in zwei Dreiecke.\n\nBeschriftung: Ecken A, B, C, die Seite gegenüber von A heißt a, der Winkel bei A heißt α.'},
+  {h:'Die Kongruenzsätze',b:'Zwei Dreiecke heißen **kongruent**, wenn sie deckungsgleich sind. Dafür reichen schon drei passende Angaben:\n\n| Satz | Übereinstimmend |\n| SSS | alle drei Seiten |\n| SWS | zwei Seiten und der **eingeschlossene** Winkel |\n| WSW | eine Seite und die beiden **anliegenden** Winkel |\n| SWW | eine Seite, ein anliegender und der **gegenüberliegende** Winkel |\n| SsW | zwei Seiten und der Winkel gegenüber der **längeren** Seite |\n\n> Merke: Bei zwei Seiten und einem Winkel kommt es darauf an, wo der Winkel liegt. Liegt er gegenüber der kürzeren Seite, kann es zwei verschiedene Dreiecke geben.'}
+ ],
+ prac:[
+  {t:'mc',q:'In einem Dreieck ist α = 50° und β = 65°. Wie groß ist γ?',o:['65°','75°','115°','55°'],a:0,ex:'180° − 50° − 65° = 65°.'},
+  {t:'mc',q:'Wie viel sind 60° im Bogenmaß?',o:['π/3','π/6','π/2','2π/3'],a:0,ex:'60 · π/180 = π/3.'},
+  {t:'match',q:'Ordne den Kongruenzsatz zu.',p:[['drei Seiten','SSS'],['zwei Seiten + eingeschlossener Winkel','SWS'],['eine Seite + beide anliegenden Winkel','WSW'],['zwei Seiten + Winkel gegenüber der längeren','SsW']],ex:''},
+  {t:'gap',q:'Ergänze.',x:'Nebenwinkel ergänzen sich zu [[180°]]. Die Winkelsumme im Viereck ist [[360°]].',d:['90°','270°'],ex:''},
+  {t:'mc',q:'Ein Dreieck hat drei gleich große Winkel. Wie groß ist jeder?',o:['60°','45°','90°'],a:0,ex:'180° / 3.'}
+ ],
+ test:[
+  {t:'mc',q:'Welche Angaben legen ein Dreieck eindeutig fest?',o:['a = 5, b = 7, γ = 40° (γ liegt zwischen a und b)','α = 50°, β = 60°, γ = 70°','a = 3, b = 4, c = 5'],a:[0,2],ex:'Nur Winkel legen die Größe nicht fest (ähnliche, aber nicht kongruente Dreiecke).'},
+  {t:'mc',q:'Ein Viereck hat Winkel 90°, 90° und 120°. Der vierte?',o:['60°','90°','30°'],a:0,ex:'360° − 300°.'},
+  {t:'gap',q:'Ergänze.',x:'Scheitelwinkel sind [[gleich groß]]. 3π/4 entspricht [[135°]].',d:['verschieden','120°'],ex:''},
+  {t:'mc',q:'Warum ist die Winkelsumme im Dreieck 180°?',o:['α und β tauchen als Wechselwinkel an einer Parallelen durch C auf und bilden mit γ einen gestreckten Winkel.','Weil jedes Dreieck einen rechten Winkel hat.','Weil drei Seiten 180 ergeben.'],a:0,ex:''},
+  {t:'mc',q:'Wofür steht SWS?',o:['zwei Seiten und der eingeschlossene Winkel','Seite, Winkel, Seite in beliebiger Lage','zwei Winkel und eine Seite'],a:0,ex:''}
+ ],
+ rep:[
+  {t:'card',f:'Grad ↔ Bogenmaß',b:'Bogenmaß = Grad · π/180. 90° = π/2, 180° = π, 360° = 2π.'},
+  {t:'card',f:'Die fünf Kongruenzsätze',b:'SSS · SWS (eingeschlossen) · WSW (anliegend) · SWW · SsW (gegenüber der längeren Seite).'},
+  {t:'free',q:'Erkläre, warum die Innenwinkelsumme im Viereck 360° ist.',m:'Eine Diagonale zerlegt das Viereck in zwei Dreiecke. Jedes hat die Winkelsumme 180°, und die Dreieckswinkel setzen zusammen genau die Viereckswinkel zusammen: 2 · 180° = 360°.',k:['Diagonale','zwei Dreiecke','180']}
+ ]},
+/* ================= Geometrie · Pythagoras & Thales ================= */
+'vk-g/pyth':{
+ learn:[
+  {h:'Der Satz des Pythagoras',b:'> Satz: In einem rechtwinkligen Dreieck gilt **a² + b² = c²**.\n\nDabei sind a und b die Seiten, die den rechten Winkel einschließen (**Katheten**), und c ist die Seite gegenüber dem rechten Winkel (**Hypotenuse**, immer die längste Seite).\n\nBeispiel: a = 3, b = 4 ⇒ c² = 9 + 16 = 25 ⇒ c = 5.\n\nUmgekehrt: Fehlt eine Kathete, rechnest du a = √(c² − b²).'},
+  {h:'Pythagoras überall',b:'Mit Pythagoras berechnest du\n\n- die **Diagonale eines Rechtecks**: d = √(a² + b²),\n- die **Raumdiagonale eines Quaders**: d = √(a² + b² + c²),\n- den **Abstand zweier Punkte** (x₁; y₁) und (x₂; y₂): √((x₂ − x₁)² + (y₂ − y₁)²),\n- die **Höhe eines gleichseitigen Dreiecks** mit Seite s: h = (√3/2) · s.\n\nDie Umkehrung gilt auch: Erfüllen drei Seiten a² + b² = c², dann ist das Dreieck rechtwinklig.'},
+  {h:'Der Satz des Thales',b:'> Satz: Liegt C auf einem Kreis mit Durchmesser AB, dann ist der Winkel bei C ein **rechter Winkel**.\n\nDer Kreis heißt **Thaleskreis** über AB.\n\nWarum? Verbinde C mit dem Mittelpunkt M. Es entstehen zwei gleichschenklige Dreiecke (alle Strecken zu M sind Radien). Deren Basiswinkel α und β ergeben zusammen den Winkel bei C, und aus 2α + 2β = 180° folgt α + β = 90°.\n\nAuch hier gilt die Umkehrung: Ist der Winkel bei C ein rechter, liegt C auf dem Thaleskreis.'}
+ ],
+ prac:[
+  {t:'mc',q:'Katheten 6 und 8. Wie lang ist die Hypotenuse?',o:['10','14','√28','48'],a:0,ex:'36 + 64 = 100.'},
+  {t:'mc',q:'Hypotenuse 13, eine Kathete 5. Die andere?',o:['12','8','√194'],a:0,ex:'√(169 − 25) = √144.'},
+  {t:'gap',q:'Ergänze.',x:'Die Seite gegenüber dem rechten Winkel heißt [[Hypotenuse]], die beiden anderen heißen [[Katheten]].',d:['Ankathete','Diagonalen'],ex:''},
+  {t:'mc',q:'Abstand der Punkte (1; 2) und (4; 6)?',o:['5','7','25','√7'],a:0,ex:'√(3² + 4²).'},
+  {t:'mc',q:'C liegt auf dem Kreis mit Durchmesser AB. Welcher Winkel ist bei C?',o:['90°','60°','180°','hängt von C ab'],a:0,ex:'Satz des Thales.'}
+ ],
+ test:[
+  {t:'mc',q:'Ist ein Dreieck mit den Seiten 7, 24, 25 rechtwinklig?',o:['Ja','Nein'],a:0,ex:'49 + 576 = 625 = 25².'},
+  {t:'mc',q:'Diagonale eines Quadrats mit Seite 1?',o:['√2','2','1,5'],a:0,ex:''},
+  {t:'mc',q:'Raumdiagonale eines Würfels mit Kantenlänge 2?',o:['2√3','4','2√2'],a:0,ex:'√(4 + 4 + 4) = √12 = 2√3.'},
+  {t:'gap',q:'Ergänze.',x:'Im Beweis des Thalessatzes entstehen zwei [[gleichschenklige]] Dreiecke, weil alle Strecken zum Mittelpunkt [[Radien]] sind.',d:['rechtwinklige','Durchmesser'],ex:''},
+  {t:'mc',q:'In welchem Dreieck darf man a² + b² = c² verwenden?',o:['nur im rechtwinkligen, mit c gegenüber dem rechten Winkel','in jedem Dreieck','im gleichseitigen'],a:0,ex:''}
+ ],
+ rep:[
+  {t:'card',f:'Satz des Pythagoras',b:'Im rechtwinkligen Dreieck: a² + b² = c², c ist die Hypotenuse.'},
+  {t:'card',f:'Satz des Thales',b:'C auf dem Kreis mit Durchmesser AB ⇒ Winkel bei C ist 90°.'},
+  {t:'free',q:'Wie berechnest du den Abstand zweier Punkte in der Ebene, und warum funktioniert das?',m:'Abstand = √((x₂ − x₁)² + (y₂ − y₁)²). Die Differenzen der Koordinaten sind die Katheten eines rechtwinkligen Dreiecks, die Verbindungsstrecke ist die Hypotenuse – also Pythagoras.',k:['Pythagoras','Katheten','Wurzel']}
+ ]},
+/* ================= Geometrie · Flächen ================= */
+'vk-g/flaeche':{
+ learn:[
+  {h:'Dreiecke und Vierecke',b:'| Figur | Flächeninhalt |\n| Rechteck | a · b |\n| rechtwinkliges Dreieck | a · b / 2 (Katheten) |\n| beliebiges Dreieck | g · h / 2 |\n| Parallelogramm | g · h |\n| Trapez | (a + c)/2 · h |\n\nBeim Dreieck ist g eine beliebige Seite und h die **Höhe**, die senkrecht auf g steht. Welche Seite du nimmst, ist egal – das Ergebnis ist immer gleich.\n\n> Merke: Die Höhe ist nicht die schräge Seite, sondern der senkrechte Abstand.'},
+  {h:'Kreis und π',b:'Für einen Kreis mit Radius r gilt\n\n- **Umfang** U = 2πr\n- **Flächeninhalt** A = πr²\n\nDie Kreiszahl **π ≈ 3,14159** ist irrational. Sie ist der Flächeninhalt des Einheitskreises (r = 1), und 2π ist dessen Umfang – daher kommt das Bogenmaß.\n\nBeispiel: r = 3 ⇒ U = 6π ≈ 18,85, A = 9π ≈ 28,27.\n\nVerdoppelst du den Radius, verdoppelt sich der Umfang, die Fläche aber vervierfacht sich.'},
+  {h:'Strahlensätze',b:'Zwei Strahlen mit gemeinsamem Startpunkt S werden von zwei **parallelen** Geraden geschnitten. Dann gilt:\n\n- **1. Strahlensatz:** Die Abschnitte auf dem einen Strahl stehen im gleichen Verhältnis wie die entsprechenden Abschnitte auf dem anderen: SA/SA′ = SB/SB′.\n- **2. Strahlensatz:** Die Parallelenabschnitte stehen im Verhältnis der Strahlabschnitte ab S: AB/A′B′ = SA/SA′.\n\nAnwendung: Höhe eines Baums über seinen Schatten und den Schatten eines Stabs.'}
+ ],
+ prac:[
+  {t:'mc',q:'Dreieck mit Grundseite 8 und Höhe 5. Fläche?',o:['20','40','13'],a:0,ex:'8 · 5 / 2.'},
+  {t:'mc',q:'Kreis mit Radius 2. Flächeninhalt?',o:['4π','2π','8π','π'],a:0,ex:'πr² = 4π.'},
+  {t:'match',q:'Ordne die Formel zu.',p:[['Rechteck','a · b'],['Dreieck','g · h / 2'],['Kreisumfang','2πr'],['Kreisfläche','πr²']],ex:''},
+  {t:'gap',q:'Ergänze.',x:'Verdoppelt man den Radius, wird die Kreisfläche [[vier]]mal so groß, der Umfang [[zwei]]mal so groß.',d:['acht','drei'],ex:''},
+  {t:'mc',q:'Ein 2 m langer Stab wirft 3 m Schatten, ein Baum 18 m. Wie hoch ist der Baum?',o:['12 m','27 m','9 m'],a:0,ex:'Strahlensatz: h/18 = 2/3.'}
+ ],
+ test:[
+  {t:'mc',q:'Trapez mit a = 6, c = 4, h = 3. Fläche?',o:['15','30','12'],a:0,ex:'(6 + 4)/2 · 3.'},
+  {t:'mc',q:'Umfang eines Kreises mit Durchmesser 10?',o:['10π','20π','25π'],a:0,ex:'r = 5, U = 2π · 5.'},
+  {t:'mc',q:'Welche Aussagen stimmen?',o:['Bei g · h/2 muss h senkrecht auf g stehen.','Die Wahl der Grundseite ändert den Flächeninhalt.','π ist irrational.'],a:[0,2],ex:''},
+  {t:'gap',q:'Ergänze.',x:'Die Strahlensätze gelten nur, wenn die schneidenden Geraden [[parallel]] sind.',d:['senkrecht'],ex:''},
+  {t:'mc',q:'Rechtwinkliges Dreieck mit Katheten 5 und 12. Fläche?',o:['30','60','17'],a:0,ex:'5 · 12 / 2.'}
+ ],
+ rep:[
+  {t:'card',f:'Kreis',b:'U = 2πr, A = πr².'},
+  {t:'card',f:'Fläche eines beliebigen Dreiecks',b:'g · h / 2, h steht senkrecht auf g.'},
+  {t:'free',q:'Warum vervierfacht sich die Kreisfläche, wenn der Radius sich verdoppelt?',m:'A = πr². Mit 2r statt r wird A = π(2r)² = 4πr². Der Radius geht quadratisch ein, der Umfang 2πr nur linear.',k:['quadratisch','4πr²','πr²']}
+ ]},
+/* ================= Geometrie · Vektoren ================= */
+'vk-g/vektor':{
+ learn:[
+  {h:'Punkte und Vektoren',b:'Ein Punkt in der Ebene wird im Vorkurs als **(a; b)** geschrieben. Ein **Vektor** ist ein Pfeil mit Länge, Richtung und Orientierung – wo er startet, ist egal. Man schreibt ihn als Spalte, hier platzsparend als (a, b)ᵀ.\n\n- ℝ² ist die Menge aller Vektoren der Ebene, ℝ³ die des Raums.\n- Der Vektor von A nach B: **AB→ = B − A** (Ende minus Anfang).\n- Der **Nullvektor** 0→ hat alle Komponenten 0.\n- **Länge:** |(a, b)ᵀ| = √(a² + b²), im Raum √(a² + b² + c²).\n\nBeispiel: A = (1; 2), B = (4; 6) ⇒ AB→ = (3, 4)ᵀ mit Länge 5.'},
+  {h:'Rechnen mit Vektoren',b:'- **Addition:** komponentenweise, anschaulich Pfeile aneinanderhängen.\n- **Vielfaches:** r · v→ hat die r-fache Länge; für r < 0 dreht sich die Orientierung um. −AB→ = BA→.\n- **Kollinear:** v→ und w→ heißen kollinear, wenn w→ = r · v→ für eine reelle Zahl r gilt – sie sind parallel.\n\nBeispiel: (2, −1, 3)ᵀ und (−4, 2, −6)ᵀ sind kollinear (r = −2).'},
+  {h:'Das Skalarprodukt',b:'Für v→ = (v₁, v₂, v₃)ᵀ und w→ = (w₁, w₂, w₃)ᵀ ist\n\n**⟨v→, w→⟩ = v₁w₁ + v₂w₂ + v₃w₃** – eine **Zahl**, kein Vektor.\n\n- ⟨v→, v→⟩ = |v→|²\n- **Winkel:** cos(α) = ⟨v→, w→⟩ / (|v→| · |w→|)\n- **Orthogonal** (senkrecht) sind v→ und w→ genau dann, wenn ⟨v→, w→⟩ = 0.\n\nBeispiel: ⟨(1, 2, 3)ᵀ, (2, −1, 0)ᵀ⟩ = 2 − 2 + 0 = 0 ⇒ orthogonal.'}
+ ],
+ prac:[
+  {t:'mc',q:'A = (2; 1), B = (5; 5). Was ist AB→?',o:['(3, 4)ᵀ','(7, 6)ᵀ','(−3, −4)ᵀ'],a:0,ex:'Ende minus Anfang.'},
+  {t:'mc',q:'Länge von (2, 3, 6)ᵀ?',o:['7','11','√11','49'],a:0,ex:'√(4 + 9 + 36) = √49.'},
+  {t:'mc',q:'⟨(1, 4)ᵀ, (3, −1)ᵀ⟩ = ?',o:['−1','7','(3, −4)ᵀ'],a:0,ex:'3 − 4.'},
+  {t:'gap',q:'Ergänze.',x:'Zwei Vektoren sind orthogonal, wenn ihr Skalarprodukt [[0]] ist. Sie sind kollinear, wenn einer ein [[Vielfaches]] des anderen ist.',d:['1','Summe'],ex:''},
+  {t:'mc',q:'Welche Vektoren sind kollinear zu (1, −2)ᵀ?',o:['(−3, 6)ᵀ','(2, −4)ᵀ','(2, 1)ᵀ'],a:[0,1],ex:'(2, 1)ᵀ ist sogar orthogonal dazu.'}
+ ],
+ test:[
+  {t:'mc',q:'Für welches t sind (2, t)ᵀ und (3, −6)ᵀ orthogonal?',o:['t = 1','t = −1','t = 4'],a:0,ex:'6 − 6t = 0.'},
+  {t:'mc',q:'Welcher Winkel liegt zwischen (1, 0)ᵀ und (1, 1)ᵀ?',o:['45°','90°','30°'],a:0,ex:'cos α = 1/√2.'},
+  {t:'mc',q:'Welche Aussagen stimmen?',o:['Das Skalarprodukt ist eine Zahl.','−AB→ = BA→','|2v→| = 4|v→|'],a:[0,1],ex:'|2v→| = 2|v→|.'},
+  {t:'gap',q:'Ergänze.',x:'⟨v→, v→⟩ ist das [[Quadrat]] der Länge von v→. cos(α) = ⟨v→, w→⟩ geteilt durch [[|v→| · |w→|]].',d:['Doppelte','|v→| + |w→|'],ex:''},
+  {t:'mc',q:'Länge von AB→ für A = (1; 1; 1), B = (3; 3; 2)?',o:['3','9','√5'],a:0,ex:'(2, 2, 1)ᵀ, √9.'}
+ ],
+ rep:[
+  {t:'card',f:'Skalarprodukt und Winkel',b:'⟨v,w⟩ = v₁w₁ + v₂w₂ (+ v₃w₃). cos α = ⟨v,w⟩/(|v||w|). Orthogonal ⇔ ⟨v,w⟩ = 0.'},
+  {t:'card',f:'Vektor zwischen zwei Punkten',b:'AB→ = B − A (Ende minus Anfang).'},
+  {t:'free',q:'Wie prüfst du, ob zwei Vektoren senkrecht aufeinander stehen? Nenne ein Beispiel.',m:'Man berechnet das Skalarprodukt; ist es 0, sind sie orthogonal (sofern beide nicht der Nullvektor sind). Beispiel: ⟨(1, 2)ᵀ, (−2, 1)ᵀ⟩ = −2 + 2 = 0.',k:['Skalarprodukt','0','orthogonal']}
+ ]},
+/* ================= Geometrie · Geraden & Ebenen ================= */
+'vk-g/gerade':{
+ learn:[
+  {h:'Geraden in Parameterform',b:'Eine Gerade wird beschrieben durch\n\n**g : x→ = p→ + r · v→, r ∈ ℝ**\n\n- p→ ist der **Stützvektor** (Ortsvektor eines Punkts auf g),\n- v→ ≠ 0→ ist der **Richtungsvektor**.\n\nJedes r liefert einen Punkt der Geraden. Gerade durch A und B: p→ = A, v→ = AB→.\n\n**Punktprobe:** Liegt Q auf g? Setze Q für x→ ein und prüfe, ob **ein** r alle Komponentengleichungen erfüllt.'},
+  {h:'Lage zweier Geraden',b:'In der **Ebene (ℝ²)** gibt es drei Fälle: Die Geraden **schneiden** sich in einem Punkt, sie sind **gleich**, oder sie sind **parallel** ohne Schnittpunkt.\n\nIm **Raum (ℝ³)** kommt ein vierter Fall dazu: **windschief** – nicht parallel, aber auch kein Schnittpunkt.\n\nVorgehen: Sind die Richtungsvektoren kollinear? Ja ⇒ gleich oder parallel (Punktprobe entscheidet). Nein ⇒ Gleichsetzen; hat das LGS eine Lösung, schneiden sie sich, sonst sind sie windschief.'},
+  {h:'Ebenen und Abstände',b:'Eine Ebene im Raum hat mehrere Darstellungen:\n\n- **Parameterform:** E : x→ = p→ + r·v→ + s·w→ mit **nicht kollinearen** v→, w→.\n- **Normalenform:** E : ⟨n→, x→⟩ = d. Der **Normalenvektor** n→ steht senkrecht auf der Ebene.\n- **Koordinatenform:** E : ax₁ + bx₂ + cx₃ = d, dabei ist (a, b, c)ᵀ ein Normalenvektor.\n\nDer **Abstand** zweier Objekte ist die Länge der **kürzesten** Verbindung. Vom Punkt P zu einer Geraden oder Ebene ist das die Länge von PQ→, wobei Q so gewählt ist, dass PQ→ senkrecht auf der Geraden bzw. Ebene steht.'}
+ ],
+ prac:[
+  {t:'mc',q:'Welcher Punkt liegt auf g : x→ = (1, 2)ᵀ + r(2, 1)ᵀ?',o:['(5; 4)','(4; 5)','(2; 1)'],a:0,ex:'r = 2.'},
+  {t:'mc',q:'Welche Lage ist nur im Raum möglich?',o:['windschief','parallel','schneidend','gleich'],a:0,ex:''},
+  {t:'gap',q:'Ergänze.',x:'In x→ = p→ + r·v→ heißt p→ [[Stützvektor]] und v→ [[Richtungsvektor]].',d:['Normalenvektor','Nullvektor'],ex:''},
+  {t:'mc',q:'Normalenvektor der Ebene 2x₁ − x₂ + 3x₃ = 7?',o:['(2, −1, 3)ᵀ','(7, 0, 0)ᵀ','(1, 1, 1)ᵀ'],a:0,ex:'Koeffizienten ablesen.'},
+  {t:'mc',q:'g und h haben die Richtungsvektoren (1, 2, 0)ᵀ und (−2, −4, 0)ᵀ. Was folgt?',o:['parallel oder gleich','schneidend','windschief'],a:0,ex:'Die Richtungen sind kollinear.'}
+ ],
+ test:[
+  {t:'mc',q:'Liegt (0; 0; 0) auf der Ebene x₁ + x₂ + x₃ = 1?',o:['Nein','Ja'],a:0,ex:'0 ≠ 1.'},
+  {t:'mc',q:'Abstand des Punkts (0; 0; 5) zur Ebene x₃ = 0?',o:['5','0','√5'],a:0,ex:'Die x₁x₂-Ebene; die kürzeste Verbindung geht senkrecht nach unten.'},
+  {t:'mc',q:'Warum müssen v→ und w→ in der Parameterform einer Ebene nicht kollinear sein?',o:['Sonst spannen sie nur eine Gerade auf','Sonst ist das Skalarprodukt 0','Das ist egal'],a:0,ex:''},
+  {t:'gap',q:'Ergänze.',x:'Der Abstand ist die Länge der [[kürzesten]] Verbindung. Dafür steht PQ→ [[senkrecht]] auf der Ebene.',d:['längsten','parallel'],ex:''},
+  {t:'mc',q:'Wie viele Lagebeziehungen zweier Geraden gibt es in ℝ²?',o:['3','4','2'],a:0,ex:'schneiden, gleich, parallel.'}
+ ],
+ rep:[
+  {t:'card',f:'Lage zweier Geraden im Raum',b:'gleich · parallel · schneidend · windschief.'},
+  {t:'card',f:'Drei Ebenenformen',b:'Parameterform p + r·v + s·w · Normalenform ⟨n, x⟩ = d · Koordinatenform ax₁ + bx₂ + cx₃ = d.'},
+  {t:'free',q:'Beschreibe, wie du entscheidest, ob zwei Geraden im Raum windschief sind.',m:'Zuerst prüfen, ob die Richtungsvektoren kollinear sind. Wenn nicht, die Geradengleichungen gleichsetzen und das LGS lösen. Hat es keine Lösung, gibt es keinen Schnittpunkt, und die Geraden sind windschief.',k:['kollinear','gleichsetzen','keine Lösung']}
+ ]},
+/* ================= Geometrie · Trigonometrie ================= */
+'vk-g/trigo':{
+ learn:[
+  {h:'Seiten im rechtwinkligen Dreieck',b:'Bezogen auf einen spitzen Winkel α:\n\n- **Hypotenuse:** gegenüber dem rechten Winkel,\n- **Ankathete:** liegt an α an (und ist nicht die Hypotenuse),\n- **Gegenkathete:** liegt α gegenüber.\n\nZwei rechtwinklige Dreiecke mit demselben Winkel α sind ähnlich. Deshalb hängen die Seitenverhältnisse **nur von α** ab, nicht von der Größe des Dreiecks.'},
+  {h:'Sinus, Cosinus, Tangens',b:'| Name | Verhältnis |\n| sin(α) | Gegenkathete / Hypotenuse |\n| cos(α) | Ankathete / Hypotenuse |\n| tan(α) | Gegenkathete / Ankathete |\n\nEselsbrücke: **GAGA HHAG** – Gegen/Hypo, An/Hypo, Gegen/An.\n\nWichtige Werte:\n\n| α | sin | cos |\n| 30° | 1/2 | √3/2 |\n| 45° | √2/2 | √2/2 |\n| 60° | √3/2 | 1/2 |\n\nAußerdem: tan(α) = sin(α)/cos(α) und sin²(α) + cos²(α) = 1 (Pythagoras im Einheitskreis).'},
+  {h:'Seiten und Winkel berechnen',b:'**Seite gesucht:** Gegeben c = 10 und α = 30°. Gegenkathete a = c · sin(α) = 10 · 1/2 = 5.\n\n**Winkel gesucht:** Gegeben Gegenkathete 3 und Ankathete 3. tan(α) = 1 ⇒ α = 45°.\n\nFür den Winkel brauchst du die Umkehrfunktionen arcsin, arccos, arctan (auf dem Taschenrechner sin⁻¹ usw.).\n\n> Merke: Diese Definitionen gelten nur im **rechtwinkligen** Dreieck. Für beliebige Winkel erweitert man sie über den Einheitskreis.'}
+ ],
+ prac:[
+  {t:'mc',q:'sin(α) ist …',o:['Gegenkathete / Hypotenuse','Ankathete / Hypotenuse','Gegenkathete / Ankathete'],a:0,ex:''},
+  {t:'match',q:'Ordne den Wert zu.',p:[['sin(30°)','1/2'],['cos(60°)','1/2'],['tan(45°)','1'],['cos(30°)','√3/2']],ex:''},
+  {t:'mc',q:'Hypotenuse 8, α = 60°. Ankathete von α?',o:['4','4√3','8√3'],a:0,ex:'8 · cos 60° = 4.'},
+  {t:'gap',q:'Ergänze.',x:'tan(α) = sin(α) / [[cos(α)]] und sin²(α) + cos²(α) = [[1]].',d:['sin(α)','0'],ex:''},
+  {t:'mc',q:'Gegenkathete 5, Hypotenuse 10. Winkel α?',o:['30°','60°','45°'],a:0,ex:'sin α = 1/2.'}
+ ],
+ test:[
+  {t:'mc',q:'Warum hängt sin(α) nicht von der Größe des Dreiecks ab?',o:['Rechtwinklige Dreiecke mit gleichem α sind ähnlich, die Verhältnisse bleiben gleich.','Weil die Hypotenuse immer 1 ist.','Weil α immer 30° ist.'],a:0,ex:''},
+  {t:'mc',q:'Ankathete 4, Gegenkathete 3. Hypotenuse und sin(α)?',o:['5 und 3/5','5 und 4/5','7 und 3/7'],a:0,ex:'Pythagoras: 5. sin = 3/5.'},
+  {t:'gap',q:'Ergänze.',x:'Die Seite, die an α anliegt und nicht Hypotenuse ist, heißt [[Ankathete]].',d:['Gegenkathete'],ex:''},
+  {t:'mc',q:'cos(45°) = ?',o:['√2/2','1/2','√3/2','1'],a:0,ex:''},
+  {t:'mc',q:'Eine Leiter (5 m) lehnt im Winkel 60° zum Boden an der Wand. Wie hoch reicht sie?',o:['5 · sin 60° ≈ 4,33 m','5 · cos 60° = 2,5 m','5 m'],a:0,ex:'Die Höhe ist die Gegenkathete des Bodenwinkels.'}
+ ],
+ rep:[
+  {t:'card',f:'GAGA HHAG',b:'sin = Gegen/Hypo · cos = An/Hypo · tan = Gegen/An.'},
+  {t:'card',f:'Werte bei 30°, 45°, 60°',b:'sin: 1/2, √2/2, √3/2 · cos: √3/2, √2/2, 1/2.'},
+  {t:'free',q:'Wie berechnest du in einem rechtwinkligen Dreieck einen Winkel aus zwei Seiten?',m:'Je nachdem, welche Seiten bekannt sind, bildet man das passende Verhältnis (Gegen/Hypo für sin, An/Hypo für cos, Gegen/An für tan) und wendet die Umkehrfunktion an, z. B. α = arctan(Gegenkathete/Ankathete).',k:['Verhältnis','arctan','Umkehrfunktion']}
+ ]},
+/* ================= Stochastik · Laplace ================= */
+'vk-s/laplace':{
+ learn:[
+  {h:'Zufallsexperimente',b:'Ein **Zufallsexperiment** hat mehrere mögliche Ergebnisse, und man kann nicht vorhersagen, welches eintritt – Würfeln, Münzwurf, Ziehen aus einer Urne.\n\n- Die **Ergebnismenge Ω** enthält alle möglichen Ergebnisse. Beim Würfel: Ω = {1, 2, 3, 4, 5, 6}.\n- Ein **Ereignis** ist eine Teilmenge E ⊆ Ω, z. B. „ungerade Zahl“ E = {1, 3, 5}.\n- Ein **Elementarereignis** enthält genau ein Ergebnis.\n- Das **Gegenereignis** Ē = Ω \\ E tritt ein, wenn E nicht eintritt.'},
+  {h:'Das Laplace-Modell',b:'Im **Laplace-Modell** sind alle Ergebnisse **gleich wahrscheinlich**. Dann gilt für |Ω| = n:\n\nP(ω) = 1/n für jedes ω ∈ Ω und\n\n**P(E) = |E| / |Ω|** = Anzahl günstige / Anzahl mögliche.\n\nBeispiel: P(„ungerade“) = 3/6 = 1/2.\n\n> Achtung: Laplace gilt nur, wenn die Ergebnisse wirklich gleich wahrscheinlich sind. Beim Werfen zweier Würfel ist die **Augensumme** 7 wahrscheinlicher als 2 – also Ω als Paare (a, b) wählen, nicht als Summen.'},
+  {h:'Rechenregeln',b:'Für jede Wahrscheinlichkeitsverteilung gilt:\n\n- 0 ≤ P(E) ≤ 1\n- P(∅) = 0, P(Ω) = 1\n- **P(Ē) = 1 − P(E)** – oft der schnellste Weg, z. B. bei „mindestens ein …“\n- P(E) ist die Summe der Wahrscheinlichkeiten seiner Ergebnisse.\n\nDie **relative Häufigkeit** h(E) = (Anzahl Treffer)/(Anzahl Versuche) erfüllt dieselben Regeln und nähert sich bei vielen Versuchen P(E) an.'}
+ ],
+ prac:[
+  {t:'mc',q:'Wahrscheinlichkeit, mit einem Würfel eine Zahl größer als 4 zu werfen?',o:['1/3','1/2','2/3','1/6'],a:0,ex:'{5, 6}: 2/6.'},
+  {t:'mc',q:'Zwei Würfel. Wahrscheinlichkeit für Augensumme 2?',o:['1/36','1/11','1/12','1/6'],a:0,ex:'Nur (1, 1) von 36 gleich wahrscheinlichen Paaren.'},
+  {t:'gap',q:'Ergänze.',x:'P(Ē) = [[1]] − P(E). Im Laplace-Modell ist P(E) = |E| geteilt durch [[|Ω|]].',d:['0','|Ē|'],ex:''},
+  {t:'mc',q:'Urne mit 3 roten und 7 blauen Kugeln. P(rot)?',o:['3/10','3/7','7/10'],a:0,ex:''},
+  {t:'mc',q:'Zwei Würfel. Wahrscheinlichkeit für Augensumme 7?',o:['1/6','1/11','1/36','7/36'],a:0,ex:'(1,6), (2,5), (3,4), (4,3), (5,2), (6,1): 6/36.'}
+ ],
+ test:[
+  {t:'mc',q:'Dreimal Münzwurf. P(mindestens einmal Kopf)?',o:['7/8','1/2','3/8','1/8'],a:0,ex:'1 − P(nie Kopf) = 1 − 1/8.'},
+  {t:'mc',q:'Welche Aussagen stimmen?',o:['P(∅) = 0','P(E) kann größer als 1 sein','P(E) + P(Ē) = 1'],a:[0,2],ex:''},
+  {t:'mc',q:'Warum sind die Augensummen zweier Würfel kein Laplace-Modell?',o:['Die Summen sind nicht gleich wahrscheinlich','Weil es 11 Summen gibt','Weil Würfel unfair sind'],a:0,ex:''},
+  {t:'gap',q:'Ergänze.',x:'Die Menge aller möglichen Ergebnisse heißt [[Ergebnismenge]], eine Teilmenge davon heißt [[Ereignis]].',d:['Häufigkeit','Pfad'],ex:''},
+  {t:'mc',q:'Karte aus 32 Skatkarten. P(Ass)?',o:['1/8','1/4','1/32'],a:0,ex:'4 Asse: 4/32.'}
+ ],
+ rep:[
+  {t:'card',f:'Laplace-Wahrscheinlichkeit',b:'P(E) = |E|/|Ω| – nur wenn alle Ergebnisse gleich wahrscheinlich sind.'},
+  {t:'card',f:'Gegenereignis',b:'P(Ē) = 1 − P(E). Ideal für „mindestens einmal“.'},
+  {t:'free',q:'Berechne P(mindestens eine 6 bei zwei Würfen) und erkläre den Trick.',m:'Gegenereignis: keine 6 in beiden Würfen, P = 5/6 · 5/6 = 25/36. Also P(mindestens eine 6) = 1 − 25/36 = 11/36. „Mindestens eins“ ist über das Gegenereignis „keins“ viel einfacher.',k:['Gegenereignis','25/36','11/36']}
+ ]},
+/* ================= Stochastik · Baumdiagramme ================= */
+'vk-s/baum':{
+ learn:[
+  {h:'Mehrstufige Experimente',b:'Ein **n-stufiges Zufallsexperiment** besteht aus mehreren nacheinander (oder parallel) ausgeführten Zufallsexperimenten, z. B. zweimal Ziehen aus einer Urne.\n\nIm **Baumdiagramm** steht an jeder Verzweigung eine Stufe, an den Ästen die Wahrscheinlichkeiten. Jedes Ergebnis entspricht einem **Pfad** von der Wurzel bis zu einem Blatt.\n\nDie Ergebnisse sind Tupel, z. B. (rot, blau).'},
+  {h:'Die Pfadregeln',b:'- **Erste Pfadregel (Produktregel):** Die Wahrscheinlichkeit eines Pfads ist das **Produkt** der Wahrscheinlichkeiten entlang des Pfads.\n- **Zweite Pfadregel (Summenregel):** Die Wahrscheinlichkeit eines Ereignisses ist die **Summe** der Wahrscheinlichkeiten aller Pfade, die zu ihm gehören.\n\nBeispiel Urne mit 3 roten und 5 blauen Kugeln, zweimal **mit Zurücklegen**:\n\nP(rot, rot) = 3/8 · 3/8 = 9/64.\n\nP(beide gleich) = 9/64 + 25/64 = 34/64.\n\n> Merke: An jeder Verzweigung summieren sich die Astwahrscheinlichkeiten zu 1.'},
+  {h:'Ohne Zurücklegen',b:'Legt man die Kugel **nicht** zurück, ändert sich die zweite Stufe:\n\nUrne 3 rot, 5 blau:\n\n- P(rot, rot) = 3/8 · 2/7 = 6/56\n- P(rot, blau) = 3/8 · 5/7 = 15/56\n- P(blau, rot) = 5/8 · 3/7 = 15/56\n- P(blau, blau) = 5/8 · 4/7 = 20/56\n\nSumme: 56/56 = 1 ✓\n\nDie zweite Stufe **hängt** dann vom Ergebnis der ersten ab – die Stufen sind nicht unabhängig.'}
+ ],
+ prac:[
+  {t:'mc',q:'Zwei Münzwürfe. P(Kopf, Kopf)?',o:['1/4','1/2','1/3'],a:0,ex:'1/2 · 1/2.'},
+  {t:'mc',q:'Urne 2 rot, 3 blau, zweimal ohne Zurücklegen. P(rot, rot)?',o:['1/10','4/25','2/5'],a:0,ex:'2/5 · 1/4 = 2/20.'},
+  {t:'gap',q:'Ergänze.',x:'Entlang eines Pfads wird [[multipliziert]], über mehrere Pfade wird [[addiert]].',d:['subtrahiert','dividiert'],ex:''},
+  {t:'mc',q:'Zwei Münzwürfe. P(genau einmal Kopf)?',o:['1/2','1/4','3/4'],a:0,ex:'(K, Z) und (Z, K): 1/4 + 1/4.'},
+  {t:'mc',q:'Wie viele Pfade hat das Baumdiagramm für dreimaligen Münzwurf?',o:['8','6','3','9'],a:0,ex:'2³.'}
+ ],
+ test:[
+  {t:'mc',q:'Urne 3 rot, 5 blau, zweimal mit Zurücklegen. P(genau eine rote)?',o:['30/64','15/64','9/64'],a:0,ex:'2 · 3/8 · 5/8.'},
+  {t:'mc',q:'Welche Aussage stimmt für jede Verzweigung im Baum?',o:['Die Astwahrscheinlichkeiten ergeben zusammen 1','Alle Äste sind gleich wahrscheinlich','Die Äste werden multipliziert'],a:0,ex:''},
+  {t:'mc',q:'Urne 4 rot, 1 blau, zweimal ohne Zurücklegen. P(blau, blau)?',o:['0','1/25','1/20'],a:0,ex:'Nach dem ersten Blau ist keins mehr da.'},
+  {t:'gap',q:'Ergänze.',x:'Jedes Ergebnis eines mehrstufigen Experiments entspricht einem [[Pfad]] von der Wurzel bis zu einem [[Blatt]].',d:['Ast','Knoten'],ex:''},
+  {t:'mc',q:'Würfel zweimal. P(beide Würfe 6)?',o:['1/36','1/12','1/6'],a:0,ex:''}
+ ],
+ rep:[
+  {t:'card',f:'Die zwei Pfadregeln',b:'Produktregel: entlang des Pfads multiplizieren. Summenregel: Pfade eines Ereignisses addieren.'},
+  {t:'card',f:'Mit vs. ohne Zurücklegen',b:'Mit: Wahrscheinlichkeiten bleiben gleich. Ohne: zweite Stufe hängt vom ersten Zug ab.'},
+  {t:'free',q:'Urne mit 2 roten und 2 blauen Kugeln, zweimal ohne Zurücklegen. Berechne P(zwei gleiche Farben).',m:'P(rot, rot) = 2/4 · 1/3 = 1/6, P(blau, blau) = 2/4 · 1/3 = 1/6. Summe nach der zweiten Pfadregel: 1/3.',k:['1/6','1/3','Pfadregel']}
+ ]},
+/* ================= Stochastik · Bedingt ================= */
+'vk-s/bedingt':{
+ learn:[
+  {h:'Bedingte Wahrscheinlichkeit',b:'**P(B | A)** ist die Wahrscheinlichkeit, dass B eintritt, **unter der Bedingung**, dass A schon eingetreten ist. Im Baumdiagramm steht sie an den Ästen der zweiten Stufe.\n\nDaraus folgt die Produktregel:\n\n**P(A ∩ B) = P(A) · P(B | A)**\n\nund umgestellt **P(B | A) = P(A ∩ B) / P(A)** (für P(A) > 0).\n\nBeispiel: Urne 3 rot, 5 blau, ohne Zurücklegen: P(2. rot | 1. rot) = 2/7.'},
+  {h:'Stochastische Unabhängigkeit',b:'Zwei Ereignisse A und B heißen **stochastisch unabhängig**, wenn\n\n**P(B | A) = P(B)**\n\n– das Wissen über A ändert nichts an B. Gleichwertig:\n\n**P(A ∩ B) = P(A) · P(B)**\n\nBeispiel: Zwei Münzwürfe sind unabhängig. Zweimaliges Ziehen **ohne** Zurücklegen ist es nicht.\n\n> Achtung: „unabhängig“ ist nicht dasselbe wie „unvereinbar“ (A ∩ B = ∅). Unvereinbare Ereignisse mit positiver Wahrscheinlichkeit sind sogar immer **abhängig**.'},
+  {h:'Die Vierfeldertafel',b:'Bei zwei Merkmalen A und B ordnet die **Vierfeldertafel** alle Kombinationen:\n\n| | A | Ā | |\n| B | P(A ∩ B) | P(Ā ∩ B) | P(B) |\n| B̄ | P(A ∩ B̄) | P(Ā ∩ B̄) | P(B̄) |\n| | P(A) | P(Ā) | 1 |\n\nZeilen und Spalten summieren sich zu den Randwerten. So füllst du fehlende Felder auf und kannst Unabhängigkeit prüfen: Gilt in einem Feld P(A ∩ B) = P(A) · P(B)?'}
+ ],
+ prac:[
+  {t:'mc',q:'P(A) = 0,5 und P(B | A) = 0,4. P(A ∩ B)?',o:['0,2','0,9','0,8'],a:0,ex:'0,5 · 0,4.'},
+  {t:'mc',q:'P(A ∩ B) = 0,12, P(A) = 0,3. P(B | A)?',o:['0,4','0,036','0,42'],a:0,ex:'0,12 / 0,3.'},
+  {t:'gap',q:'Ergänze.',x:'A und B sind unabhängig, wenn P(A ∩ B) = P(A) [[·]] P(B) gilt, also wenn P(B | A) = [[P(B)]].',d:['+','P(A)'],ex:''},
+  {t:'mc',q:'P(A) = 0,4, P(B) = 0,5, P(A ∩ B) = 0,2. Unabhängig?',o:['Ja','Nein'],a:0,ex:'0,4 · 0,5 = 0,2.'},
+  {t:'mc',q:'Vierfeldertafel: P(A) = 0,6 und P(A ∩ B) = 0,45. P(A ∩ B̄)?',o:['0,15','0,55','0,4'],a:0,ex:'Spalte A: 0,6 − 0,45.'}
+ ],
+ test:[
+  {t:'mc',q:'P(A) = 0,2, P(B) = 0,3, A und B unabhängig. P(A ∩ B)?',o:['0,06','0,5','0,1'],a:0,ex:''},
+  {t:'mc',q:'A und B sind unvereinbar mit P(A), P(B) > 0. Sind sie unabhängig?',o:['Nein, denn P(A ∩ B) = 0 ≠ P(A)·P(B)','Ja, immer'],a:0,ex:''},
+  {t:'gap',q:'Ergänze.',x:'P(B | A) liest man „Wahrscheinlichkeit von B [[unter der Bedingung]] A“.',d:['ohne'],ex:''},
+  {t:'mc',q:'Zieht man zweimal ohne Zurücklegen, sind die Züge …',o:['abhängig','unabhängig'],a:0,ex:'Der erste Zug ändert den Inhalt der Urne.'},
+  {t:'mc',q:'Vierfeldertafel: P(B) = 0,3. P(B̄)?',o:['0,7','0,3','1,3'],a:0,ex:''}
+ ],
+ rep:[
+  {t:'card',f:'Bedingte Wahrscheinlichkeit',b:'P(B | A) = P(A ∩ B) / P(A).'},
+  {t:'card',f:'Unabhängigkeit',b:'P(A ∩ B) = P(A) · P(B), gleichwertig P(B | A) = P(B).'},
+  {t:'free',q:'Erkläre den Unterschied zwischen „unvereinbar“ und „unabhängig“.',m:'Unvereinbar heißt, die Ereignisse können nicht gleichzeitig eintreten: A ∩ B = ∅. Unabhängig heißt, das Eintreten von A ändert die Wahrscheinlichkeit von B nicht: P(A ∩ B) = P(A)·P(B). Unvereinbare Ereignisse mit positiver Wahrscheinlichkeit sind abhängig, weil A das Eintreten von B ausschließt.',k:['A ∩ B = ∅','P(A)·P(B)','abhängig']}
+ ]},
+/* ================= Stochastik · Urne ================= */
+'vk-s/urne':{
+ learn:[
+  {h:'Das Zählprinzip',b:'Besteht ein Vorgang aus k Schritten mit n₁, n₂, …, n_k Möglichkeiten, gibt es insgesamt\n\n**n₁ · n₂ · … · n_k** Möglichkeiten.\n\nBeispiel: 3 Hosen, 4 Shirts, 2 Paar Schuhe ⇒ 3 · 4 · 2 = 24 Outfits.\n\n**Fakultät:** n! = 1 · 2 · … · n ist die Anzahl der Reihenfolgen von n verschiedenen Objekten. 0! = 1, 3! = 6, 5! = 120.'},
+  {h:'Die vier Urnenmodelle',b:'Ziehe k Kugeln aus einer Urne mit n Kugeln:\n\n| | mit Reihenfolge | ohne Reihenfolge |\n| mit Zurücklegen | nᵏ | (n + k − 1 über k) |\n| ohne Zurücklegen | n!/(n − k)! | (n über k) |\n\nDer **Binomialkoeffizient** „n über k“ ist\n\n**(n über k) = n! / (k! · (n − k)!)**\n\nund zählt, wie viele k-elementige Teilmengen eine n-elementige Menge hat.'},
+  {h:'Beispiele',b:'- **PIN mit 4 Ziffern:** mit Zurücklegen, mit Reihenfolge: 10⁴ = 10 000.\n- **Siegerpodest** bei 8 Läufern: ohne Zurücklegen, mit Reihenfolge: 8 · 7 · 6 = 336.\n- **Lotto 6 aus 49:** ohne Zurücklegen, ohne Reihenfolge: (49 über 6) = 13 983 816.\n\nDamit lassen sich Laplace-Wahrscheinlichkeiten berechnen: P(6 Richtige) = 1/13 983 816.\n\n> Merke: Frag dich immer zuerst: Darf sich etwas wiederholen? Spielt die Reihenfolge eine Rolle?'}
+ ],
+ prac:[
+  {t:'mc',q:'Wie viele dreistellige Codes aus den Ziffern 0–9 gibt es?',o:['1000','720','30'],a:0,ex:'10³.'},
+  {t:'mc',q:'5! = ?',o:['120','25','60','24'],a:0,ex:''},
+  {t:'mc',q:'(5 über 2) = ?',o:['10','20','5','25'],a:0,ex:'5!/(2! · 3!) = 120/12.'},
+  {t:'match',q:'Ordne das Modell zu.',p:[['PIN-Code','mit Zurücklegen, mit Reihenfolge'],['Siegerpodest','ohne Zurücklegen, mit Reihenfolge'],['Lotto','ohne Zurücklegen, ohne Reihenfolge']],ex:''},
+  {t:'gap',q:'Ergänze.',x:'(n über k) zählt die [[k]]-elementigen Teilmengen einer [[n]]-elementigen Menge.',d:['n','k'],ex:''}
+ ],
+ test:[
+  {t:'mc',q:'Auf wie viele Arten können sich 4 Personen in eine Reihe stellen?',o:['24','16','4','256'],a:0,ex:'4!.'},
+  {t:'mc',q:'Wie viele Möglichkeiten gibt es, 2 von 6 Personen für ein Team auszuwählen?',o:['15','30','12','36'],a:0,ex:'(6 über 2).'},
+  {t:'mc',q:'Wie viele Möglichkeiten für Platz 1 und 2 bei 6 Personen?',o:['30','15','36'],a:0,ex:'6 · 5, die Reihenfolge zählt.'},
+  {t:'gap',q:'Ergänze.',x:'0! ist per Definition [[1]]. (n über 0) ist immer [[1]].',d:['0','n'],ex:''},
+  {t:'mc',q:'Welche Fragen klären das Urnenmodell?',o:['Mit oder ohne Zurücklegen?','Mit oder ohne Reihenfolge?','Welche Farbe haben die Kugeln?'],a:[0,1],ex:''}
+ ],
+ rep:[
+  {t:'card',f:'Binomialkoeffizient',b:'(n über k) = n!/(k!(n − k)!)'},
+  {t:'card',f:'Urnenmodell mit Reihenfolge',b:'Mit Zurücklegen: nᵏ. Ohne Zurücklegen: n!/(n − k)!'},
+  {t:'free',q:'Warum ist die Zahl für Lotto (49 über 6) und nicht 49 · 48 · 47 · 46 · 45 · 44?',m:'Das Produkt zählt die Ziehungen mit Reihenfolge. Beim Lotto ist die Reihenfolge egal; jede Auswahl von 6 Zahlen wurde 6! mal gezählt. Teilt man durch 6!, erhält man (49 über 6).',k:['Reihenfolge','6!','teilen']}
+ ]},
+/* ================= Stochastik · Zufallsvariablen ================= */
+'vk-s/zufallsvar':{
+ learn:[
+  {h:'Zufallsvariablen',b:'Eine **Zufallsvariable** X ordnet jedem Ergebnis eines Zufallsexperiments eine **Zahl** zu – zum Beispiel einen Gewinn.\n\nGlücksrad: rot (Hälfte), gelb (Viertel), blau (Viertel). Spiel: rot 0 €, gelb +1 €, blau −1 €.\n\nDann ist P(X = 0) = 1/2, P(X = 1) = 1/4, P(X = −1) = 1/4. Diese Tabelle heißt **Wahrscheinlichkeitsverteilung** von X.'},
+  {h:'Der Erwartungswert',b:'Nimmt X die Werte x₁, …, xₙ an, ist der **Erwartungswert**\n\n**E(X) = x₁ · P(X = x₁) + … + xₙ · P(X = xₙ)**\n\nEr ist der Mittelwert, den man bei sehr vielen Durchführungen erwartet. Man schreibt auch μ.\n\nBeispiel Würfel: E(X) = (1 + 2 + … + 6)/6 = 3,5 – ein Wert, der nie gewürfelt wird!\n\nEin Spiel mit E(X) = 0 heißt **fair**.'},
+  {h:'Die Standardabweichung',b:'Zwei Spiele können denselben Erwartungswert haben und trotzdem sehr verschieden sein: ±1 € oder +60 €/−80 €. Die **Standardabweichung** misst, wie stark die Werte um μ streuen:\n\n**σ(X) = √((x₁ − μ)² · P(X = x₁) + … + (xₙ − μ)² · P(X = xₙ))**\n\nDurch die Wurzel hat σ dieselbe Einheit wie X (z. B. Euro).\n\nBeispiel Glücksrad (0, +1, −1): μ = 0, σ = √(0 · 1/2 + 1 · 1/4 + 1 · 1/4) = √(1/2) ≈ 0,71.'}
+ ],
+ prac:[
+  {t:'mc',q:'X: 10 € mit P = 0,2, sonst 0 €. E(X)?',o:['2 €','10 €','0,2 €'],a:0,ex:'10 · 0,2.'},
+  {t:'mc',q:'Einsatz 1 €, Gewinn 5 € mit P = 1/6, sonst nichts. Erwarteter Reingewinn?',o:['−1/6 €','5/6 €','0 €'],a:0,ex:'5 · 1/6 − 1 = −1/6.'},
+  {t:'gap',q:'Ergänze.',x:'Ein Spiel heißt [[fair]], wenn der Erwartungswert [[0]] ist.',d:['gerecht','1'],ex:''},
+  {t:'mc',q:'X nimmt immer den Wert 4 an. σ(X)?',o:['0','4','2'],a:0,ex:'Keine Streuung.'},
+  {t:'mc',q:'Was misst die Standardabweichung?',o:['wie stark die Werte um den Erwartungswert streuen','den häufigsten Wert','den größten Gewinn'],a:0,ex:''}
+ ],
+ test:[
+  {t:'mc',q:'X: −2 mit P = 1/2, 2 mit P = 1/2. E(X) und σ(X)?',o:['0 und 2','0 und 4','2 und 0'],a:0,ex:'σ = √(4 · 1/2 + 4 · 1/2) = 2.'},
+  {t:'mc',q:'Erwartungswert der Augenzahl eines fairen Würfels?',o:['3,5','3','6'],a:0,ex:''},
+  {t:'gap',q:'Ergänze.',x:'Wegen der [[Wurzel]] hat σ dieselbe [[Einheit]] wie X.',d:['Summe','Wahrscheinlichkeit'],ex:''},
+  {t:'mc',q:'Welche Aussagen stimmen?',o:['E(X) muss kein möglicher Wert von X sein.','Gleicher Erwartungswert bedeutet gleiche Streuung.','σ ist nie negativ.'],a:[0,2],ex:''},
+  {t:'mc',q:'X: 0 mit P = 0,5, 4 mit P = 0,5. E(X)?',o:['2','4','0'],a:0,ex:''}
+ ],
+ rep:[
+  {t:'card',f:'Erwartungswert',b:'E(X) = Σ xᵢ · P(X = xᵢ).'},
+  {t:'card',f:'Standardabweichung',b:'σ = √(Σ (xᵢ − μ)² · P(X = xᵢ)).'},
+  {t:'free',q:'Erkläre an einem Beispiel, warum der Erwartungswert allein ein Spiel nicht vollständig beschreibt.',m:'Spiel 1: ±1 € mit je 1/4, sonst 0 – Erwartungswert 0. Spiel 2: +10 € (1/2), −80 € (1/4), +60 € (1/4) – auch Erwartungswert 0. Spiel 2 streut aber viel stärker, man kann viel gewinnen oder verlieren. Das misst die Standardabweichung.',k:['Erwartungswert','streut','Standardabweichung']}
+ ]},
+/* ================= Stochastik · Binomial ================= */
+'vk-s/binom':{
+ learn:[
+  {h:'Bernoulli-Ketten',b:'Ein **Bernoulli-Experiment** hat genau zwei Ausgänge: **Treffer** (Wahrscheinlichkeit p) oder **Niete** (1 − p).\n\nEine **Bernoulli-Kette der Länge n** wiederholt es n-mal **unabhängig** mit gleichem p – z. B. 10-mal Würfeln, Treffer = „6“.\n\nDie Zufallsvariable X zählt die Treffer. Sie heißt **binomialverteilt** mit den Parametern n und p.'},
+  {h:'Die Binomialverteilung',b:'**P(X = k) = (n über k) · pᵏ · (1 − p)ⁿ⁻ᵏ**\n\nWarum? Jeder Pfad mit genau k Treffern hat nach der Produktregel die Wahrscheinlichkeit pᵏ(1 − p)ⁿ⁻ᵏ, und es gibt (n über k) solche Pfade.\n\nBeispiel: 4 Münzwürfe, P(genau 2-mal Kopf) = (4 über 2) · (1/2)² · (1/2)² = 6/16.\n\nKenngrößen:\n\n- **μ = E(X) = n · p**\n- **σ = √(n · p · (1 − p))**'},
+  {h:'Kumuliert und σ-Regeln',b:'Die **kumulierte Wahrscheinlichkeit** P(X ≤ r) summiert alle P(X = k) für k ≤ r. Damit:\n\n- P(X ≥ 10) = 1 − P(X ≤ 9)\n- P(10 ≤ X ≤ 15) = P(X ≤ 15) − P(X ≤ 9)\n\n**σ-Regeln** (gute Näherung, wenn σ > 3):\n\n| Bereich | Wahrscheinlichkeit |\n| μ ± σ | ≈ 68,3 % |\n| μ ± 2σ | ≈ 95,4 % |\n| μ ± 3σ | ≈ 99,7 % |\n\nBeispiel: n = 100, p = 0,5: μ = 50, σ = 5. Mit ≈ 95,4 % liegt die Kopfzahl zwischen 40 und 60.'}
+ ],
+ prac:[
+  {t:'mc',q:'n = 20, p = 0,3. Erwartungswert?',o:['6','14','0,3'],a:0,ex:'20 · 0,3.'},
+  {t:'mc',q:'Drei Münzwürfe. P(genau einmal Kopf)?',o:['3/8','1/8','1/3'],a:0,ex:'(3 über 1) · 1/8.'},
+  {t:'gap',q:'Ergänze.',x:'P(X = k) = ([[n über k]]) · pᵏ · (1 − p)^(n − k). Die Standardabweichung ist √(n · p · [[(1 − p)]]).',d:['k über n','p'],ex:''},
+  {t:'mc',q:'Wie berechnet man P(X ≥ 5) mit kumulierten Werten?',o:['1 − P(X ≤ 4)','1 − P(X ≤ 5)','P(X ≤ 5)'],a:0,ex:''},
+  {t:'match',q:'Ordne die σ-Regel zu.',p:[['μ ± σ','≈ 68,3 %'],['μ ± 2σ','≈ 95,4 %'],['μ ± 3σ','≈ 99,7 %']],ex:''}
+ ],
+ test:[
+  {t:'mc',q:'n = 100, p = 0,5. Wie groß ist σ?',o:['5','25','50','10'],a:0,ex:'√(100 · 0,25).'},
+  {t:'mc',q:'Welche Bedingungen braucht eine Bernoulli-Kette?',o:['genau zwei Ausgänge pro Stufe','gleiches p in jeder Stufe','unabhängige Stufen','p = 1/2'],a:[0,1,2],ex:''},
+  {t:'mc',q:'5-mal würfeln. P(keine 6)?',o:['(5/6)⁵','5/6','1/6⁵'],a:0,ex:'k = 0.'},
+  {t:'gap',q:'Ergänze.',x:'P(X ≤ r) heißt [[kumulierte]] Wahrscheinlichkeit. P(3 ≤ X ≤ 7) = P(X ≤ 7) − P(X ≤ [[2]]).',d:['bedingte','3'],ex:''},
+  {t:'mc',q:'μ = 50, σ = 5. In welchem Bereich liegt X mit etwa 99,7 %?',o:['35 bis 65','45 bis 55','40 bis 60'],a:0,ex:'μ ± 3σ.'}
+ ],
+ rep:[
+  {t:'card',f:'Binomialverteilung',b:'P(X = k) = (n über k) pᵏ (1 − p)ⁿ⁻ᵏ, μ = np, σ = √(np(1 − p)).'},
+  {t:'card',f:'σ-Regeln',b:'μ ± σ ≈ 68,3 % · μ ± 2σ ≈ 95,4 % · μ ± 3σ ≈ 99,7 % (wenn σ > 3).'},
+  {t:'free',q:'Erkläre, woher der Faktor (n über k) in der Binomialformel kommt.',m:'Jeder Pfad mit genau k Treffern und n − k Nieten hat nach der Produktregel dieselbe Wahrscheinlichkeit pᵏ(1 − p)ⁿ⁻ᵏ. Die Anzahl solcher Pfade ist die Anzahl der Möglichkeiten, die k Trefferpositionen unter n Stufen auszuwählen, also (n über k). Summenregel: Anzahl mal Pfadwahrscheinlichkeit.',k:['Pfade','Produktregel','auswählen']}
+ ]}
+});
+})(WW_PACKS[0]);
+
+/*VK-END*/
 /*WW-PACKS-END*/
 
 /*WW-START*/
 /* ---------- Wurzelwerk: Lernspiel pro Studiengang ---------- */
-var WWL=[{id:'sterne',n:'Sterne',k:'星',sub:'Abschluss'},{id:'krone',n:'Krone',k:'冠',sub:'Praktikum & Seminar'},{id:'aeste',n:'Äste',k:'枝',sub:'Wahlpflicht'},{id:'stamm',n:'Stamm',k:'幹',sub:'Pflichtmodule'},{id:'wurzeln',n:'Wurzeln',k:'根',sub:'Studieneingang'}];
+var WWL=[{id:'sterne',n:'Sterne',k:'星',sub:'Abschluss'},{id:'krone',n:'Krone',k:'冠',sub:'Praktikum & Seminar'},{id:'aeste',n:'Äste',k:'枝',sub:'Wahlpflicht'},{id:'stamm',n:'Stamm',k:'幹',sub:'Pflichtmodule'},{id:'wurzeln',n:'Wurzeln',k:'根',sub:'Studieneingang'},{id:'samen',n:'Samen',k:'種',sub:'Vorkurs'}];
 var WWSTAGE=[[0,'Samenkorn','Semen somnolentum'],[50,'Keimling','Germen curiosum'],[200,'Schössling','Surculus studiosus'],[450,'Bäumchen','Arbuscula sapiens'],[800,'Weltenbaum','Arbor mundi']];
 var WWREP=[0,3,7,16,35,80];
 var ww={pid:null,sel:null,play:null,ctx:null};
@@ -2562,88 +3360,153 @@ function wwSnd(kind){if(!wwData().snd)return;try{var C=ww.ctx||(ww.ctx=new (wind
 
 /* ---------- Welt zeichnen ---------- */
 function wwRand(seed){var s=seed>>>0||1;return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296}}
-function wwLayout(p,T){var W=200,y=6,pos={},bands={},vis=function(L){return T.mods.filter(function(m){return m.L===L&&!m.skip&&(!m.wahl||m.pick)})};
-  var S=vis('sterne');bands.sterne=[y,y+56];S.forEach(function(m,i){pos[m.id]=[100+(i-(S.length-1)/2)*50,y+30]});y+=56;
-  var K=vis('krone');bands.krone=[y,y+62];K.forEach(function(m,i){pos[m.id]=[K.length===1?100:60+i*(80/Math.max(1,K.length-1)),y+30+(i%2)*6]});y+=62;
-  var A=vis('aeste'),hasWahl=T.mods.some(function(m){return m.wahl});var an=A.length+(hasWahl?1:0),ar=Math.max(1,Math.ceil(an/2));bands.aeste=[y,y+ar*40+12];
-  var items=A.map(function(m){return m.id});if(hasWahl)items.push('_wahl');items.forEach(function(id,i){var row=Math.floor(i/2),side=i%2?1:-1;pos[id]=[100+side*(58-row*3),y+18+row*40+(i%2)*8]});y=bands.aeste[1];
-  var St=vis('stamm');bands.stamm=[y,y+Math.max(1,St.length)*34+14];St.forEach(function(m,i){pos[m.id]=[100+(i%2?1:-1)*36,y+20+i*34]});y=bands.stamm[1];
-  var ground=y+6;y=ground;var R=vis('wurzeln'),rr=Math.max(1,Math.ceil(R.length/3));bands.wurzeln=[ground,ground+rr*46+30];
-  R.forEach(function(m,i){var row=Math.floor(i/3),col=i%3;pos[m.id]=[32+col*68+(row%2?10:0)-(row%2&&col===2?4:0),ground+34+row*46]});
-  return {W:W,H:bands.wurzeln[1],pos:pos,bands:bands,ground:ground,trunkTop:bands.aeste[0]+10}}
-function wwLayerProg(p,T,L){var ms=T.mods.filter(function(m){return m.L===L&&!m.skip&&(!m.wahl||m.pick)});if(!ms.length)return 0;var s=0;ms.forEach(function(m){var st=wwModState(p,T,m);s+=st.s==='bluete'||st.s==='durst'?1:st.n?(st.d/st.n)*.8+(st.aw?.1:0):0});return s/ms.length}
-function wwDraw(cv,p,T,G){var W=G.W,H=G.H;cv.width=W;cv.height=H;var x=cv.getContext('2d');x.imageSmoothingEnabled=false;var rnd=wwRand(7),px=function(a,b,c,w,h){x.fillStyle=c;x.fillRect(Math.round(a),Math.round(b),w||1,h||1)};
-  var pr={};WWL.forEach(function(l){pr[l.id]=wwLayerProg(p,T,l.id)});
-  /* Himmel */
-  var sky=[['#5d5a9e',0],['#7b74b8',.16],['#9d90cf',.32],['#c3a8db',.5],['#e6bcd8',.68],['#f6cfd3',.84],['#fbe0cc',1]];
-  var gH=G.ground;for(var yy=0;yy<gH;yy++){var f=yy/gH,c=sky[0][0];for(var i=0;i<sky.length;i++)if(f>=sky[i][1])c=sky[i][0];x.fillStyle=c;x.fillRect(0,yy,W,1);
-    /* Dithering an den Bandgrenzen */
-    for(var j=1;j<sky.length;j++){var by=Math.round(sky[j][1]*gH);if(yy>=by-3&&yy<by){for(var xx=(yy%2);xx<W;xx+=2)px(xx,yy,sky[j][0])}}}
-  /* Sterne */
-  var sl=pr.sterne;for(var i2=0;i2<90;i2++){var sx=rnd()*W,sy=rnd()*(gH*.6),b=rnd();var on=b<.35+sl*.65;px(sx,sy,on?(b<.15?'#fffbe6':'#fde8f4'):'#8d86c4');if(on&&b<.06){px(sx-1,sy,'#f7c6e0');px(sx+1,sy,'#f7c6e0');px(sx,sy-1,'#f7c6e0');px(sx,sy+1,'#f7c6e0')}}
-  /* Mond */
-  var mx=172,my=22;for(var a=-7;a<=7;a++)for(var b2=-7;b2<=7;b2++){if(a*a+b2*b2<=49&&!((a+3)*(a+3)+(b2-2)*(b2-2)<=36))px(mx+a,my+b2,'#fff3c8')}px(mx+4,my+1,'#f4a7c4');px(mx+5,my+1,'#f4a7c4');px(mx+3,my-2,'#6b5a7a')
-  /* Sternbild über dem Abschluss */
-  var ab=T.mods.filter(function(m){return m.L==='sterne'&&!m.skip})[0];if(ab&&G.pos[ab.id]){var c0=G.pos[ab.id],cs=[[-42,-14],[-24,-22],[0,-24],[22,-18],[40,-10],[28,8],[-30,8]];x.strokeStyle=sl>=1?'rgba(255,236,160,.95)':'rgba(255,240,250,.35)';x.lineWidth=1;x.beginPath();cs.forEach(function(q,i){var X=c0[0]+q[0]+.5,Y=c0[1]+q[1]+.5;if(i)x.lineTo(X,Y);else x.moveTo(X,Y)});x.stroke();cs.forEach(function(q){var X=c0[0]+q[0],Y=c0[1]+q[1];px(X,Y,sl>=1?'#fffbe0':'#e4dcf6');if(sl>=1){px(X-1,Y,'#ffd66e');px(X+1,Y,'#ffd66e');px(X,Y-1,'#ffd66e');px(X,Y+1,'#ffd66e')}})}
-  /* Erde */
-  var soil=['#b88a86','#a77b7d','#966d75','#845f6c','#735363'];for(var y3=gH;y3<H;y3++){var k=Math.min(soil.length-1,Math.floor((y3-gH)/((H-gH)/soil.length)));x.fillStyle=soil[k];x.fillRect(0,y3,W,1)}
-  for(var s3=0;s3<150;s3++){var X=rnd()*W,Y=gH+4+rnd()*(H-gH-4),r=rnd();px(X,Y,r<.5?'#c99a92':r<.8?'#7a5866':'#d8aeb0',r<.92?1:2,1)}
-  for(var c3=0;c3<10;c3++){var X2=rnd()*W,Y2=gH+20+rnd()*(H-gH-30),cc=['#c8b3f2','#a6e3d0','#f7b8d2'][c3%3];px(X2,Y2,cc,1,3);px(X2-1,Y2+1,cc,3,1);px(X2,Y2,'#ffffff')}
-  /* Wurzeln */
-  var base=[100,gH+2];T.mods.filter(function(m){return m.L==='wurzeln'&&!m.skip}).forEach(function(m,i){var q=G.pos[m.id];if(!q)return;var st=wwModState(p,T,m),col=st.s==='bluete'?'#ffe08a':st.s==='durst'?'#a8dcf5':st.s==='wach'?'#f6b98c':'#6e4f60',glow=st.s==='bluete'?'rgba(255,240,170,.35)':st.s==='wach'?'rgba(255,210,180,.25)':null;
-    var c1=[base[0]+(q[0]-base[0])*.2,base[1]+(q[1]-base[1])*.7],c2=[q[0]+(i%2?6:-6),base[1]+(q[1]-base[1])*.35];
-    for(var t=0;t<=1;t+=.01){var u=1-t,X3=u*u*u*base[0]+3*u*u*t*c1[0]+3*u*t*t*c2[0]+t*t*t*q[0],Y3=u*u*u*base[1]+3*u*u*t*c1[1]+3*u*t*t*c2[1]+t*t*t*q[1],w=Math.max(1,Math.round(4-t*3));if(glow){x.fillStyle=glow;x.fillRect(Math.round(X3-w/2)-1,Math.round(Y3)-1,w+2,3)}px(X3-w/2,Y3,col,w,2)}
-    /* Seitenfasern */
-    for(var f2=0;f2<3;f2++){var tx=q[0]+(f2-1)*5,ty=q[1]+4;for(var l=0;l<6;l++)px(tx+(f2-1)*l*.6,ty+l,col)}});
-  /* Gras */
-  var gp=Math.max(pr.wurzeln,.1);for(var gx=0;gx<W;gx++){var hgt=1+Math.floor(rnd()*3*gp+gp);x.fillStyle=gp>.5?'#8fd0a0':gp>.2?'#a6d8b0':'#b9d6bd';x.fillRect(gx,gH-hgt+1,1,hgt+1)}
-  x.fillStyle='#9a6f78';x.fillRect(0,gH+2,W,1);
-  /* Stamm */
-  var sp=pr.stamm,top=G.trunkTop,tc=sp>.66?['#c4927c','#a8786a','#dcae96']:sp>.2||pr.wurzeln>.5?['#b48a80','#9a736e','#c9a096']:['#a2899a','#8d7588','#b49cad'];
-  for(var y4=top;y4<=gH+2;y4++){var f3=(y4-top)/(gH-top),hw=Math.round(5+f3*5+(y4>gH-6?(y4-(gH-6))*1.5:0));x.fillStyle=tc[0];x.fillRect(100-hw,y4,hw*2,1);x.fillStyle=tc[1];x.fillRect(100-hw,y4,1,1);x.fillRect(100+hw-2,y4,2,1);if((y4*7)%11<2){x.fillStyle=tc[2];x.fillRect(100-hw+2+((y4*3)%(hw*2-4)),y4,2,1)}}
-  /* Zweige zu Pflichtmodulen */
-  T.mods.filter(function(m){return m.L==='stamm'&&!m.skip}).forEach(function(m){var q=G.pos[m.id];if(!q)return;var dir=q[0]<100?-1:1;for(var t=0;t<=1;t+=.04){px(100+dir*6+(q[0]-100-dir*6)*t,q[1]+4-t*4,tc[0],2,2)}});
-  /* Äste */
-  var ap=pr.aeste,ac=ap>.5?'#c4927c':ap>0?'#b48a80':'#a2899a';Object.keys(G.pos).forEach(function(id){var m=T.mods.filter(function(z){return z.id===id})[0];if(!(m&&m.L==='aeste')&&id!=='_wahl')return;var q=G.pos[id],sx2=100+(q[0]<100?-4:4),sy2=Math.min(q[1]+26,top+30);for(var t=0;t<=1;t+=.02){var w2=Math.max(1,Math.round(3-t*2));px(sx2+(q[0]-sx2)*t,sy2+(q[1]+4-sy2)*t-Math.sin(t*Math.PI)*6,ac,w2,w2)}});
-  /* Krone: Laub */
-  var kp=Math.max(pr.krone,ap*.6),kb=G.bands.krone,lc=kp>.6?['#9fd8b0','#bfe8c8','#86c79c']:kp>.15?['#b3d9be','#c9e6d0','#9ccbaa']:['#c3bad6','#d2c9e2','#b4aacb'];
-  var r2=wwRand(11);for(var n2=0;n2<260;n2++){var ang=r2()*Math.PI*2,rad=Math.sqrt(r2()),cx=100+Math.cos(ang)*rad*70,cy=kb[0]+40+Math.sin(ang)*rad*30;px(cx,cy,lc[n2%3],2,2)}
-  if(pr.krone>.4){for(var n3=0;n3<26;n3++){var a4=r2()*Math.PI*2,rd=Math.sqrt(r2()),bx=100+Math.cos(a4)*rd*64,by=kb[0]+40+Math.sin(a4)*rd*26;px(bx,by,n3%2?'#f7b8cf':'#fde3ee');px(bx+1,by,'#ef9cbc')}}
-  /* Nebel über noch fernen Ebenen */
-  var order=['wurzeln','stamm','aeste','krone','sterne'];order.forEach(function(L,i){if(!i)return;var prev=pr[order[i-1]],fog=Math.max(0,Math.min(1,1-prev*1.4))*(L==='sterne'?.75:.85);if(fog<.05)return;var bd=G.bands[L];if(!bd)return;var y0=bd[0],y1=L==='stamm'?gH:bd[1];
-    var BY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];for(var y5=y0;y5<y1;y5++){var edge=Math.min(1,(y5-y0)/14,(y1-y5)/14);for(var x5=0;x5<W;x5++){var n4=(Math.sin(x5*.07+y5*.13)+Math.sin(x5*.031-y5*.05))*.25+.5,th=BY[(y5&3)*4+(x5&3)]/16;if(th<fog*.55*edge*(.55+n4*.6)){x.fillStyle=n4>.55?'rgba(255,250,255,.55)':'rgba(240,228,250,.45)';x.fillRect(x5,y5,1,1)}}}});
+var WWORD=['samen','wurzeln','stamm','aeste','krone','sterne'],WWSTEP=30;
+function wwVis(T){return T.mods.filter(function(m){return !m.skip&&(!m.wahl||m.pick)})}
+function wwTx(y){return 100+15*Math.sin(y/64)}
+/* Aufstieg: jedes Modul eine Zone mit eigener Szene, jedes Thema eine Wurzel */
+function wwLayout(p,T){var P=wwP(p.id),Z=[],vis=wwVis(T),hasWahl=T.mods.some(function(m){return m.wahl});
+  WWORD.forEach(function(L){vis.filter(function(m){return m.L===L}).forEach(function(m){Z.push({m:m,L:L})});if(L==='aeste'&&hasWahl)Z.push({m:null,L:'aeste',wahl:1})});
+  /* von oben nach unten aufbauen */
+  var y=0,nodes=[],pos={},H;for(var i=Z.length-1;i>=0;i--){var z=Z[i],n=z.m&&z.m.topics.length?z.m.topics.length:1;z.y0=y;var top=z.L==='sterne'?70:14;z.y1=y+top+(n-1)*WWSTEP+72;z.ban=z.y1-15;y=z.y1}
+  H=y;var gi=0;Z.forEach(function(z,ci){z.ci=ci;var m=z.m;var list=m&&m.topics.length?m.topics:[null];list.forEach(function(t,j){var ny=z.y1-68-j*WWSTEP,side=gi++%2?1:-1,nx=Math.max(42,Math.min(158,wwTx(ny)+side*54));
+    var nd={z:z,m:m,t:t,j:j,x:nx,y:ny,side:side};if(t){nd.key=wwTopicKey(T.pack,m,t);nd.c=wwContent(T.pack,nd.key);nd.s=wwTopicState(P,nd.key,nd.c)}else nd.s=z.wahl?'plus':m?(wwModState(p,T,m).s):'leer';nodes.push(nd)});if(m)pos[m.id]=[100,z.ban]});
+  var under=Z.filter(function(z){return z.L==='samen'||z.L==='wurzeln'}),ground=under.length?under[under.length-1].y0:H;
+  /* Nebel-Grenze: Ebene mit Fortschritt + eine darüber */
+  var fr=0;Z.forEach(function(z){if(!z.m)return;var s=wwModState(p,T,z.m);if(s.aw||s.d||s.manual)fr=Math.max(fr,WWORD.indexOf(z.L))});
+  if(fr===0&&!Z.some(function(z){return z.L==='samen'}))fr=1;
+  return {W:200,H:H,zones:Z,nodes:nodes,pos:pos,ground:ground,clear:fr+1}}
+function wwHex(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]}
+function wwMix(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}
+var WWGU=['#2f2442','#43305a','#5a3f62','#735363','#8c6670','#a77b7d','#c0928a'],WWGS=['#fde6cf','#fbd5d2','#f2c4dc','#ddb6e2','#bfa7dd','#9d90cf','#7b74b8','#5d5a9e','#433f86','#2c2a63','#1d1c45'],
+  WWACC=['#f4a7c4','#a6e3d0','#c8b3f2','#ffe08a','#a8dcf5','#f6b98c'],WWBY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+function wwDraw(cv,p,T,G){var W=G.W,H=G.H;cv.width=W;cv.height=H;var x=cv.getContext('2d');x.imageSmoothingEnabled=false;
+  var px=function(a,b,c,w,h){x.fillStyle=c;x.fillRect(Math.round(a),Math.round(b),w||1,h||1)};
+  var Z=G.zones,U=Z.filter(function(z){return z.L==='samen'||z.L==='wurzeln'}),S=Z.filter(function(z){return z.L!=='samen'&&z.L!=='wurzeln'});
+  var gu=WWGU.map(wwHex),gs=WWGS.map(wwHex);
+  /* 1 · Hintergrund je Zone als Pixel-Verlauf mit geordnetem Dithering */
+  var img=x.createImageData(W,H),D=img.data;
+  function paint(z,grad,fa,fb,acc){var a=wwHex(acc);for(var yy=Math.floor(z.y0);yy<Math.ceil(z.y1)&&yy<H;yy++){var f=fa+(fb-fa)*(z.y1-yy)/(z.y1-z.y0),pos=Math.max(0,Math.min(.9999,f))*(grad.length-1),i=Math.floor(pos),t=pos-i;
+      var c0=wwMix(grad[i],a,.1),c1=wwMix(grad[Math.min(grad.length-1,i+1)],a,.1);for(var xx=0;xx<W;xx++){var c=t*16>WWBY[(yy&3)*4+(xx&3)]+.5?c1:c0,o=(yy*W+xx)*4;D[o]=c[0];D[o+1]=c[1];D[o+2]=c[2];D[o+3]=255}}}
+  U.forEach(function(z,k){paint(z,gu,k/U.length,(k+1)/U.length,WWACC[z.ci%WWACC.length])});
+  S.forEach(function(z,k){paint(z,gs,k/S.length,(k+1)/S.length,WWACC[z.ci%WWACC.length])});
+  x.putImageData(img,0,0);
+  var skyAt=function(z){var k=S.indexOf(z);return k<0?-1:(k+.5)/S.length};
+  /* 2 · Szenen */
+  var vari={};Z.forEach(function(z){var r=wwRand(31+z.ci*17),v=vari[z.L]=(vari[z.L]||0)+1,y0=z.y0,y1=z.y1,hh=y1-y0,R=function(){return y0+r()*hh};
+    /* Zonengrenze: funkelnde Linie */
+    for(var xb=(z.ci%2);xb<W;xb+=3)px(xb,y0,z.L==='samen'||z.L==='wurzeln'?'rgba(255,220,240,.35)':'rgba(255,255,255,.45)');
+    if(z.L==='samen'){for(var c=0;c<7;c++){var cx=8+r()*184,cy=R(),cc=['#c8b3f2','#f7b8d2','#a6e3d0'][c%3];for(var k=0;k<5;k++){px(cx+k,cy-k*1.4,cc,2,Math.round(3+k*1.4))}px(cx+1,cy-3,'#fff')}
+      for(var s2=0;s2<14;s2++){var sx=6+r()*188,sy=R();px(sx,sy,'#fff3c8',3,2);px(sx+1,sy-1,'#ffe08a');px(sx+3,sy,'#f4a7c4')}
+      for(var g=0;g<30;g++)px(r()*W,R(),r()<.5?'#5b4a7a':'#d8c6f0')}
+    else if(z.L==='wurzeln'){for(var sp=0;sp<70;sp++){var rr=r();px(r()*W,R(),rr<.5?'#c99a92':rr<.8?'#5f4456':'#e0bcbc',rr<.9?1:2,1)}
+      var kind=(v-1)%6;
+      if(kind===0)for(var st=0;st<9;st++){var px0=r()*188,py0=R();px(px0,py0,'#9a8a9e',5,3);px(px0+1,py0-1,'#b7a8bb',3,1);px(px0+1,py0,'#c9bdcc',1,1)}
+      if(kind===1)for(var kr=0;kr<8;kr++){var kx=r()*190,ky=R(),kc=['#c8b3f2','#a6e3d0','#f7b8d2'][kr%3];px(kx,ky,kc,1,4);px(kx-1,ky+1,kc,3,2);px(kx,ky,'#fff')}
+      if(kind===2)for(var mu=0;mu<8;mu++){var mx=r()*190,my=R();px(mx+1,my+2,'#f3e6e0',1,3);px(mx-1,my,'#f48fb4',5,2);px(mx,my-1,'#f7b8cf',3,1);px(mx,my,'#fff')}
+      if(kind===3){var wy=y0+hh*.45;for(var wx=0;wx<W;wx++){var yy2=wy+Math.sin(wx/9)*4+Math.sin(wx/23)*3;px(wx,yy2,'#8fc9e8',1,2);if(wx%7===0)px(wx,yy2-1,'#d6f0fb')}}
+      if(kind===4)for(var fo=0;fo<3;fo++){var fx=20+r()*160,fy=R();for(var a=0;a<14;a+=.35){var rad=a*.45;px(fx+Math.cos(a)*rad,fy+Math.sin(a)*rad,'#e7cfb8')}}
+      if(kind===5)for(var gw=0;gw<18;gw++){var gx=r()*W,gy=R();px(gx,gy,'rgba(255,240,170,.35)',3,3);px(gx+1,gy+1,'#fff6c9')}}
+    else{var sa=skyAt(z);
+      /* Sterne mit der Höhe dichter */
+      var ns=Math.max(0,Math.round((sa-.38)*90));for(var s3=0;s3<ns;s3++){var tx=r()*W,ty=R(),b=r();px(tx,ty,b<.2?'#fffbe6':b<.6?'#fde8f4':'#c9c3ee');if(b<.07){px(tx-1,ty,'#f7c6e0');px(tx+1,ty,'#f7c6e0');px(tx,ty-1,'#f7c6e0');px(tx,ty+1,'#f7c6e0')}}
+      /* Wolken in mittlerer Höhe */
+      if(sa>.25&&sa<.8){var nc=2+Math.floor(r()*2);for(var cl=0;cl<nc;cl++){var cx2=r()*180,cy2=R(),cw=18+r()*22,ccol=sa>.55?'rgba(230,215,250,.55)':'rgba(255,245,250,.75)';for(var q=0;q<cw;q+=3){var hh2=3+Math.round(Math.sin(q/cw*Math.PI)*5);px(cx2+q,cy2-hh2,ccol,3,hh2)}px(cx2,cy2,ccol,cw,2)}}
+      if(z.L==='stamm'){var k2=(v-1)%4;
+        if(k2===0){var hc=['#e9b8c9','#d9a6c4'];for(var h2=0;h2<2;h2++)for(var hx=0;hx<W;hx++){var hy=y1-8-h2*7-Math.abs(Math.sin(hx/(30+h2*14)+h2))*12;px(hx,hy,hc[h2],1,y1-hy)}}
+        if(k2===1)for(var tr=0;tr<9;tr++){var trx=r()*196,trh=10+r()*14;px(trx+2,y1-trh*.4,'#b996b4',1,trh*.4);for(var l=0;l<trh*.7;l++)px(trx+2-l*.35,y1-trh+l,'#caa8c8',Math.max(1,l*.7),1)}
+        if(k2===2)for(var fl=0;fl<16;fl++){var flx=r()*W,fly=y1-2-r()*10;px(flx,fly,'#a6d8b0',1,4);px(flx-1,fly-1,['#f7b8cf','#fff1c2','#c8b3f2'][fl%3],3,2)}
+        if(k2===3){for(var rb=0;rb<5;rb++){var rc=['rgba(244,167,196,.45)','rgba(255,224,138,.45)','rgba(166,227,208,.45)','rgba(168,220,245,.45)','rgba(200,179,242,.45)'][rb];for(var ra=0;ra<=Math.PI;ra+=.02)px(100+Math.cos(ra)*(70-rb*3),y1-6-Math.sin(ra)*(46-rb*3),rc,2,1)}}
+        for(var bf=0;bf<3;bf++){var bx=r()*190,by=R(),bc=['#f48fb4','#ffe08a','#a8dcf5'][bf];px(bx,by,bc,2,2);px(bx+3,by,bc,2,2);px(bx+2,by+1,'#6b4f72',1,2)}}
+      if(z.L==='aeste'){for(var lv=0;lv<14;lv++){var lx=r()*W,ly=R();px(lx,ly,['#a6e3c0','#bfe8c8','#f7c6da'][lv%3],2,2);px(lx+2,ly+1,'#86c79c')}
+        for(var bd=0;bd<3;bd++){var bdx=20+r()*160,bdy=R();px(bdx,bdy,'#6b4f72');px(bdx+1,bdy+1,'#6b4f72');px(bdx+2,bdy,'#6b4f72');px(bdx+3,bdy-1,'#6b4f72')}}
+      if(z.L==='krone'){var r3=wwRand(77+z.ci);for(var n2=0;n2<220;n2++){var ang=r3()*Math.PI*2,rd=Math.sqrt(r3()),side=n2%2?1:-1,ccx=100+side*62,ccy=y0+hh*.5;px(ccx+Math.cos(ang)*rd*40,ccy+Math.sin(ang)*rd*hh*.42,['#9fd8b0','#bfe8c8','#86c79c'][n2%3],2,2)}
+        for(var pb=0;pb<30;pb++){var pbx=r()*W,pby=R();px(pbx,pby,pb%2?'#f7b8cf':'#fde3ee',2,1)}}
+      if(z.L==='sterne'){var mx2=170,my2=y0+20;for(var a2=-8;a2<=8;a2++)for(var b2=-8;b2<=8;b2++){if(a2*a2+b2*b2<=64&&!((a2+3)*(a2+3)+(b2-2)*(b2-2)<=42))px(mx2+a2,my2+b2,'#fff3c8')}px(mx2+4,my2+1,'#f4a7c4');px(mx2+5,my2+1,'#f4a7c4');px(mx2+3,my2-2,'#6b5a7a');
+        var done=z.m&&wwModState(p,T,z.m).s==='bluete',cs=[[-60,30],[-36,18],[-8,14],[20,20],[46,30],[34,50],[-40,48]];x.strokeStyle=done?'rgba(255,236,160,.95)':'rgba(255,240,250,.35)';x.lineWidth=1;x.beginPath();cs.forEach(function(q,i){var X=100+q[0]+.5,Y=y0+q[1]+.5;if(i)x.lineTo(X,Y);else x.moveTo(X,Y)});x.stroke();cs.forEach(function(q){px(100+q[0],y0+q[1],done?'#fffbe0':'#e4dcf6')})}}
+  });
+  /* 3 · Erdoberfläche */
+  var gH=G.ground;if(gH<H){for(var gx2=0;gx2<W;gx2++){var hg=2+((gx2*7)%5===0?2:(gx2*3)%4===0?1:0);px(gx2,gH-hg,'#9fd8ae',1,hg+1)}px(0,gH+1,'#7a5866',W,1);var rf=wwRand(5);for(var f2=0;f2<22;f2++){var ffx=rf()*W;px(ffx,gH-5,['#f7b8cf','#fff1c2','#c8b3f2','#f48fb4'][f2%4],2,2);px(ffx,gH-3,'#86c79c',1,2)}}
+  /* 4 · Baum: Pfahlwurzel unten, Stamm oben, Lichtfaden zu den Sternen */
+  var top=G.nodes.length?Math.min.apply(null,G.nodes.map(function(n){return n.y}))-8:0,zAt=function(yy){for(var i=0;i<Z.length;i++)if(yy>=Z[i].y0&&yy<Z[i].y1)return Z[i];return Z[0]};
+  var zst={};Z.forEach(function(z){zst[z.ci]=z.m?wwModState(p,T,z.m).s:'leer'});
+  for(var y4=H-4;y4>=top;y4--){var z4=zAt(y4),s4=zst[z4.ci],tx4=wwTx(y4),warm=s4==='bluete'||s4==='durst',awake=warm||s4==='wach';
+    if(y4>gH){var w=3;px(tx4-1,y4,warm?'#ffe08a':awake?'#f6b98c':'#6e4f60',w,1);if(awake)px(tx4-2,y4,'rgba(255,220,190,.25)',w+2,1)}
+    else if(z4.L==='sterne'){if(y4%3===0)px(tx4,y4,warm?'#ffe08a':'#e4dcf6')}
+    else{var f4=(gH-y4)/Math.max(1,gH-top),hw=Math.max(1,Math.round(7-f4*6)),bc=warm?['#d9a38c','#b8806f','#f1c4a6']:awake?['#c4927c','#a8786a','#dcae96']:['#a2899a','#8d7588','#b49cad'];px(tx4-hw,y4,bc[0],hw*2,1);px(tx4-hw,y4,bc[1]);px(tx4+hw-1,y4,bc[1]);if((y4*7)%11<2)px(tx4-hw+1+((y4*3)%Math.max(1,hw*2-2)),y4,bc[2],2,1)}}
+  /* 5 · Jede Wurzel: Ranke vom Stamm zum Knoten */
+  G.nodes.forEach(function(n){var col={bluete:'#ffe08a',durst:'#a8dcf5',wach:'#f6b98c',geuebt:'#f6b98c',schlaf:'#b49cad',leer:'#9d8aa3',plus:'#a6e3c0',aus:'#9d8aa3',knospe:'#a6e3c0'}[n.s]||'#b49cad',glow=n.s==='bluete'?'rgba(255,240,170,.4)':n.s==='wach'||n.s==='geuebt'?'rgba(255,214,180,.3)':null;
+    var sx=wwTx(n.y+6),sy=n.y+6,ex=n.x,ey=n.y,below=n.y>gH,mid=below?[sx+(ex-sx)*.5,sy+8]:[sx+(ex-sx)*.5,sy-8];
+    for(var t=0;t<=1;t+=.025){var u=1-t,X=u*u*sx+2*u*t*mid[0]+t*t*ex,Y=u*u*sy+2*u*t*mid[1]+t*t*ey;if(n.s==='leer'&&Math.floor(t*40)%3===2)continue;if(glow)px(X-1,Y-1,glow,3,3);px(X,Y,col,2,1)}
+    if(below){for(var f5=0;f5<3;f5++)for(var l5=1;l5<6;l5++)px(ex+(f5-1)*(2+l5*.6),ey+3+l5,col)}
+    else if(n.z.L!=='sterne'){px(ex-n.side*6,ey-3,'#a6e3c0',3,2);px(ex-n.side*6+1,ey-4,'#c8f0d4')}});
+  /* 6 · Nebel über fernen Ebenen */
+  Z.forEach(function(z){var li=WWORD.indexOf(z.L);if(li<=G.clear)return;var fog=Math.min(.8,.3+(li-G.clear)*.15);
+    for(var y5=Math.floor(z.y0);y5<z.y1;y5++)for(var x5=0;x5<W;x5++){var n4=(Math.sin(x5*.07+y5*.13)+Math.sin(x5*.031-y5*.05))*.25+.5;if(WWBY[(y5&3)*4+(x5&3)]/16<fog*.5*(.55+n4*.6)){x.fillStyle=n4>.55?'rgba(255,250,255,.5)':'rgba(240,228,250,.42)';x.fillRect(x5,y5,1,1)}}});
 }
 
 /* ---------- Ansicht ---------- */
+
+/* Süße Wurzel-Wesen (Pixel-Sprites je Zustand) */
+function wwSpr(st){ww.spr=ww.spr||{};if(ww.spr[st])return ww.spr[st];var c=document.createElement('canvas');c.width=16;c.height=17;var x=c.getContext('2d'),P=function(a,b,col){x.fillStyle=col;x.fillRect(a,b,1,1)};
+  var body={schlaf:'#e3cfe0',wach:'#ffd6b8',geuebt:'#ffc8a2',bluete:'#fff0b3',durst:'#c6e8f8',leer:'#f3ecf5'}[st]||'#e3cfe0',ol=st==='leer'?'#b8a6bf':'#6b4f72',ink='#5a4466',pink='#f48fb4',lf='#86c79c',lf2='#bfe8c8',mute='#a9c2b0';
+  var cx=8,cy=11,rx=6.2,ry=5,ins=function(a,b){var u=(a+.5-cx)/rx,v=(b+.5-cy)/ry;return u*u+v*v<=1};
+  for(var b=0;b<17;b++)for(var a=0;a<16;a++){if(!ins(a,b))continue;var edge=!ins(a-1,b)||!ins(a+1,b)||!ins(a,b-1)||!ins(a,b+1);if(edge){if(st!=='leer'||(a+b)%2===0)P(a,b,ol)}else P(a,b,body)}
+  if(st!=='leer'){P(4,8,'#ffffff');P(5,8,'#ffffff');P(4,9,'#ffffff');P(8,16,ol);P(9,16,ol);P(3,15,ol)}
+  /* Spross */
+  if(st==='leer'){P(8,5,'#c9bdcc');P(8,4,'#c9bdcc')}
+  else if(st==='schlaf'){P(8,5,mute);P(8,4,mute);P(9,3,mute);P(10,3,mute)}
+  else if(st==='durst'){P(8,5,mute);P(8,4,mute);P(7,4,mute);P(6,5,mute);P(9,4,mute);P(10,5,mute);P(14,8,'#5fb0e0');P(14,9,'#5fb0e0');P(13,9,'#a8dcf5')}
+  else{P(8,5,lf);P(8,4,lf);P(8,3,lf);P(6,2,lf);P(7,3,lf);P(5,2,lf2);P(9,3,lf);P(10,2,lf);P(11,2,lf2);if(st!=='wach'){P(4,1,lf2);P(12,1,lf2);P(5,1,lf)}
+    if(st==='bluete'){P(8,1,'#ffe08a');P(7,1,'#f7b8cf');P(9,1,'#f7b8cf');P(8,0,'#f7b8cf');P(8,2,'#f7b8cf')}}
+  /* Gesicht */
+  if(st==='schlaf'){P(4,11,ink);P(5,11,ink);P(10,11,ink);P(11,11,ink);P(8,13,ink)}
+  else if(st==='bluete'){P(4,11,ink);P(5,10,ink);P(6,11,ink);P(9,11,ink);P(10,10,ink);P(11,11,ink);P(7,13,'#e0607e');P(8,13,'#e0607e');P(3,12,pink);P(12,12,pink)}
+  else if(st==='wach'||st==='geuebt'){P(5,10,ink);P(5,11,ink);P(10,10,ink);P(10,11,ink);P(7,13,ink);P(8,13,ink);P(3,12,pink);P(4,12,pink);P(11,12,pink);P(12,12,pink)}
+  else if(st==='durst'){P(5,11,ink);P(10,11,ink);P(7,13,ink);P(8,13,ink);P(9,13,ink)}
+  return ww.spr[st]=c.toDataURL()}
+var WWRANK={leer:0,schlaf:1,wach:2,geuebt:3,durst:3,bluete:4};
+function wwWake(){var k=ww.wakeKey,from=ww.wakeFrom;ww.wakeKey=null;if(!k)return;var n=$$('.ww-node[data-wwt]').filter(function(b){return b.dataset.wwt===k})[0];if(!n)return;var to=(n.className.match(/s-(\w+)/)||[])[1];
+  if(!(WWRANK[to]>WWRANK[from]||(from==='durst'&&to==='bluete')))return;
+  var msg={wach:'aufgewacht!',geuebt:'gestreckt!',bluete:from==='durst'?'gegossen!':'erblüht!'}[to]||'yay!';
+  var r=n.getBoundingClientRect();if(r.top<60||r.bottom>window.innerHeight-60)window.scrollTo({top:Math.max(0,r.top+window.scrollY-window.innerHeight*.5),behavior:'auto'});
+  n.classList.add('wake');var pop=document.createElement('span');pop.className='ww-pop';pop.textContent=msg;n.appendChild(pop);
+  setTimeout(function(){wwSnd(to==='bluete'?'bloom':'wake')},380);setTimeout(function(){n.classList.remove('wake');if(pop.parentNode)pop.remove()},2600)}
+function wwNodeMode(P,n){var ts=wwTS(P,n.key);return n.s==='durst'?'rep':!ts.l?'learn':!ts.p?'prac':!ts.ok?'test':'menu'}
+function wwNodeTxt(P,n){var ts=wwTS(P,n.key);return n.s==='leer'?'folgt':n.s==='schlaf'?'wecken':n.s==='wach'?'üben':n.s==='geuebt'?'Test':n.s==='durst'?'gießen':'erblüht'+(ts.x!=null?' '+ts.x+' %':'')}
 function wwRender(p){var R=$('#ww');if(!R)return;ww.pid=p.id;var T=wwTree(p),P=wwP(p.id),G=wwLayout(p,T),stg=wwStage(P.lp||0);
   var due=0,ready=0,all=0,done=0;T.mods.forEach(function(m){if(m.skip||(m.wahl&&!m.pick))return;var s=wwModState(p,T,m);due+=s.th;ready+=s.r;all+=s.n;done+=s.d});
   var pct=stg.nx?Math.round(((P.lp||0)-stg.s[0])/(stg.nx[0]-stg.s[0])*100):100;
   var h='<div class="ww-hud"><div class="ww-hud-l"><span class="ww-k" lang="ja" aria-hidden="true">星</span><div><span class="label">'+'Sternenbaum 星の木 · '+(T.pack?esc(T.pack.uni)+' · '+esc(T.pack.title):'Grundgerüst aus deinen Kursen')+'</span><b class="ww-stage">'+stg.s[1]+' <i>'+stg.s[2]+'</i></b>'+
     '<div class="ww-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'" aria-label="Fortschritt zur nächsten Wachstumsstufe"><i style="width:'+pct+'%"></i></div><small class="ww-num">'+(P.lp||0)+' Lernpunkte'+(stg.nx?' · noch '+(stg.nx[0]-(P.lp||0))+' bis '+stg.nx[1]:'')+'</small></div></div>'+
-    '<div class="ww-hud-r"><span class="ww-pill"><b>'+done+'</b> von '+all+' Themen erblüht</span><span class="ww-pill"><b>'+ready+'</b> Themen spielbar</span>'+(due?'<button class="btn small" type="button" data-ww="giessen">'+due+' durstig · gießen</button>':'')+
-    '<button class="btn ghost small" type="button" data-ww="wahl">Module wählen</button><button class="btn ghost small" type="button" data-ww="snd" aria-pressed="'+!!wwData().snd+'">'+(wwData().snd?'Ton an':'Ton aus')+'</button></div></div>';
+    '<div class="ww-hud-r"><span class="ww-pill"><b>'+done+'</b> von '+all+' Wurzeln erblüht</span><span class="ww-pill"><b>'+ready+'</b> spielbar</span>'+(due?'<button class="btn small" type="button" data-ww="giessen">'+due+' durstig · gießen</button>':'')+
+    '<button class="btn ghost small" type="button" data-ww="here">Zu Pip</button><button class="btn ghost small" type="button" data-ww="wahl">Module wählen</button><button class="btn ghost small" type="button" data-ww="snd" aria-pressed="'+!!wwData().snd+'">'+(wwData().snd?'Ton an':'Ton aus')+'</button></div></div>';
   h+='<div class="ww-world" id="ww-world"><canvas id="ww-cv" aria-hidden="true"></canvas>';
-  WWL.forEach(function(l){var b=G.bands[l.id];if(!b)return;h+='<span class="ww-band" style="top:'+(b[0]/G.H*100)+'%"><i lang="ja">'+l.k+'</i>'+l.n+'<small>'+(T.pack||l.id!=='aeste'?l.sub:'aufbauend')+'</small></span>'});
-  var pipAt=null;
-  T.mods.forEach(function(m){var q=G.pos[m.id];if(!q)return;var s=wwModState(p,T,m);if(!pipAt&&(s.s==='wach'||s.s==='durst'))pipAt=q;
-    h+='<button type="button" class="ww-node s-'+s.s+(ww.sel===m.id?' on':'')+'" data-wwm="'+esc(m.id)+'" style="left:'+(q[0]/G.W*100)+'%;top:'+(q[1]/G.H*100)+'%"><span class="ww-dot" aria-hidden="true">'+(s.s==='durst'?'💧':'')+'</span><span class="ww-lbl">'+esc(m.s)+'<small>'+(m.group&&(wwP(p.id).m[m.id]||{}).opt?esc(String((wwP(p.id).m[m.id]||{}).opt).replace(/^\d+ /,''))+' · ':'')+(s.n?s.d+'/'+s.n:s.manual?'bestanden':'leer')+'</small></span><span class="sr">'+wwStateTxt(s.s)+'</span></button>'});
-  if(G.pos._wahl){var q2=G.pos._wahl;h+='<button type="button" class="ww-node s-plus" data-ww="wahl" style="left:'+(q2[0]/G.W*100)+'%;top:'+(q2[1]/G.H*100)+'%"><span class="ww-dot" aria-hidden="true">+</span><span class="ww-lbl">Wahlmodul<small>Ast wachsen lassen</small></span></button>'}
-  if(!pipAt){var firstR=T.mods.filter(function(m){return m.L==='wurzeln'&&!m.skip&&wwModState(p,T,m).r})[0];pipAt=firstR?G.pos[firstR.id]:[100,G.ground]}
-  h+='<span class="ww-pip" style="left:'+((pipAt[0]+11)/G.W*100)+'%;top:'+((pipAt[1]-9)/G.H*100)+'%" aria-hidden="true"><canvas width="10" height="12" id="ww-pipcv"></canvas></span>';
-  for(var i=0;i<8;i++)h+='<span class="ww-fly" style="left:'+(8+i*11.5)%96+'%;animation-delay:'+(-i*1.7)+'s"></span>';
-  h+='</div><p class="note ww-foot">'+(T.pack?'Stand: '+esc(T.pack.stand)+'. Module, die du nicht belegst, blendest du unter „Module wählen“ aus. Neue Lerninhalte kommen per Update.':'Für diesen Studiengang gibt es noch kein Inhaltspaket. Die Module kommen aus deinen Kursen, die Lerninhalte folgen per Update.')+'</p>';
+  var pct2=function(v,M){return (v/M*100).toFixed(3)+'%'};
+  G.zones.forEach(function(z){var l=WWL.filter(function(q){return q.id===z.L})[0],m=z.m;if(z.wahl){return}var s=wwModState(p,T,m);
+    h+='<button type="button" class="ww-zone z-'+z.L+(ww.sel===m.id?' on':'')+'" data-wwm="'+esc(m.id)+'" style="top:'+pct2(z.ban,G.H)+'"><i lang="ja" aria-hidden="true">'+l.k+'</i><span>'+esc(m.s)+'</span><small>'+(s.n?s.d+'/'+s.n:s.manual?'bestanden':'leer')+'</small><span class="sr">'+l.n+', '+wwStateTxt(s.s)+'. Modul-Infos öffnen</span></button>'});
+  var pipN=null,firstC=null;
+  G.nodes.forEach(function(n){var at='style="left:'+pct2(n.x,G.W)+';top:'+pct2(n.y,G.H)+'"';
+    if(!pipN&&(n.s==='wach'||n.s==='geuebt'||n.s==='durst'))pipN=n;if(!firstC&&n.s==='schlaf')firstC=n;
+    if(n.z.wahl){h+='<button type="button" class="ww-node s-plus" data-ww="wahl" '+at+'><span class="ww-dot" aria-hidden="true">+</span><span class="ww-lbl">Wahlmodul<small>Ast wachsen lassen</small></span></button>';return}
+    if(!n.t||!n.c){h+='<button type="button" class="ww-node s-'+(n.t?'leer':n.s)+'" data-wwm="'+esc(n.m.id)+'" '+at+'><span class="ww-dot spr" style="background-image:url('+wwSpr('leer')+')" aria-hidden="true"></span><span class="ww-lbl">'+esc(n.t?n.t.t:'Themen folgen')+'<small>folgt</small></span></button>';return}
+    h+='<button type="button" class="ww-node s-'+n.s+'" data-wwt="'+esc(n.key)+'" data-wwmode="'+wwNodeMode(P,n)+'" '+at+'><span class="ww-dot spr" style="background-image:url('+wwSpr(n.s)+')" aria-hidden="true"></span><span class="ww-lbl">'+esc(n.t.t)+'<small>'+wwNodeTxt(P,n)+'</small></span><span class="sr">Wurzel im Modul '+esc(n.m.s)+'</span></button>'});
+  var pip=pipN||firstC||G.nodes[0]||{x:100,y:G.H-20};ww.pipY=pip.y/G.H;
+  h+='<span class="ww-pip" style="left:'+pct2(pip.x+(pip.x>100?-22:12),G.W)+';top:'+pct2(pip.y-10,G.H)+'" aria-hidden="true"><canvas width="10" height="12" id="ww-pipcv"></canvas></span>';
+  for(var i=0;i<7;i++)h+='<span class="ww-fly" style="left:'+(10+i*12.5)%92+'%;top:'+pct2(Math.max(0,pip.y-30+(i*17)%60),G.H)+';animation-delay:'+(-i*1.3)+'s"></span>';
+  h+='</div><p class="note ww-foot">'+(T.pack?'Stand: '+esc(T.pack.stand)+'. Jedes Thema ist eine Wurzel, jedes Modul ein eigener Abschnitt auf dem Weg nach oben. Module, die du nicht belegst, blendest du unter „Module wählen“ aus.':'Für diesen Studiengang gibt es noch kein Inhaltspaket. Die Module kommen aus deinen Kursen, die Lerninhalte folgen per Update.')+'</p>';
   R.innerHTML=h;
   var cv=$('#ww-cv');wwDraw(cv,p,T,G);wwPip();
   var world=$('#ww-world');world.style.aspectRatio=G.W+' / '+G.H;
-  if(!ww.scrolled||ww.scrolled!==p.id){ww.scrolled=p.id;setTimeout(function(){var r=world.getBoundingClientRect(),target=pipAt[1]/G.H*r.height+r.top+window.scrollY-window.innerHeight*.55;window.scrollTo({top:Math.max(0,target),behavior:'auto'})},30)}
+  if(ww.wakeKey){ww.scrolled=p.id;setTimeout(wwWake,60)}else if(!ww.scrolled||ww.scrolled!==p.id){ww.scrolled=p.id;setTimeout(wwToPip,30)}
   if(ww.sel)wwSheet(p,ww.sel)}
+function wwToPip(){var world=$('#ww-world');if(!world||ww.pipY==null)return;var r=world.getBoundingClientRect(),target=ww.pipY*r.height+r.top+window.scrollY-window.innerHeight*.55;window.scrollTo({top:Math.max(0,target),behavior:'auto'})}
 function wwStateTxt(s){return {schlaf:'schläft',wach:'erwacht',bluete:'erblüht',durst:'durstig – Wiederholung fällig',leer:'Inhalte folgen per Update',aus:'nicht belegt',knospe:'noch nicht gewählt'}[s]||s}
 function wwPip(){var c=$('#ww-pipcv');if(!c)return;var x=c.getContext('2d'),m=['..YYYY....','.YyyyyY...','YyWyWyyY..','YyKyKyyY..','YyyyyyyY..','.YyMMyY...','..YYYY....','.G.GG.G...','G..GG..G..','...GG.....','..G..G....','..........'],col={Y:'#f2b8cf',y:'#fff1c2',W:'#fff',K:'#5a4466',M:'#f48fb4',G:'#a6e3c0'};m.forEach(function(r,j){r.split('').forEach(function(ch,i){if(col[ch]){x.fillStyle=col[ch];x.fillRect(i,j,1,1)}})})}
 
 /* Modul-Blatt */
 function wwSheet(p,mid){var T=wwTree(p),m=T.mods.filter(function(z){return z.id===mid})[0];var S=$('#ww-sheet');if(!m||!S){if(S)S.hidden=true;return}ww.sel=mid;
   var P=wwP(p.id),st=P.m[m.id]||{},ms=wwModState(p,T,m);
-  var h='<div class="ww-sh-head"><div><span class="label">'+(m.L==='wurzeln'?'Wurzel':m.L==='stamm'?'Stamm':m.L==='aeste'?'Ast'+(m.wahl?' · Katalog '+m.wahl:''):m.L==='krone'?'Krone':'Sterne')+(m.ects?' · '+m.ects+' ECTS':'')+(T.pack&&/^\d+$/.test(m.id)?' · Modul '+m.id:'')+'</span><h3>'+esc(m.n)+'</h3></div><button class="x" type="button" data-ww="close" aria-label="Schließen">×</button></div>';
+  var h='<div class="ww-sh-head"><div><span class="label">'+(m.L==='samen'?'Samen · Vorkurs':m.L==='wurzeln'?'Wurzel':m.L==='stamm'?'Stamm':m.L==='aeste'?'Ast'+(m.wahl?' · Katalog '+m.wahl:''):m.L==='krone'?'Krone':'Sterne')+(m.ects?' · '+m.ects+' ECTS':'')+(T.pack&&/^\d+$/.test(m.id)?' · Modul '+m.id:'')+'</span><h3>'+esc(m.n)+'</h3></div><button class="x" type="button" data-ww="close" aria-label="Schließen">×</button></div>';
   if(m.info)h+='<p class="ww-info">'+esc(m.info)+'</p>';
   if(m.vor)h+='<p class="note"><b>Voraussetzung:</b> '+esc(m.vor)+'</p>';
   if(m.alt)h+='<p class="note ww-alt">'+esc(m.alt)+'</p>';
@@ -2662,7 +3525,7 @@ function wwSheet(p,mid){var T=wwTree(p),m=T.mods.filter(function(z){return z.id=
 /* Wahl-Dialog */
 function wwPicker(p){var T=wwTree(p),P=wwP(p.id),S=$('#ww-sheet');ww.sel=null;
   var h='<div class="ww-sh-head"><div><span class="label">Dein Baum</span><h3>Module wählen</h3></div><button class="x" type="button" data-ww="close" aria-label="Schließen">×</button></div><p class="note">Hake an, was du belegst. Wahlmodule wachsen als Äste, alte Varianten kannst du ausblenden.</p>';
-  ['wurzeln','stamm','aeste','krone','sterne'].forEach(function(L){var ms=T.mods.filter(function(m){return m.L===L});if(!ms.length)return;var l=WWL.filter(function(z){return z.id===L})[0];
+  ['samen','wurzeln','stamm','aeste','krone','sterne'].forEach(function(L){var ms=T.mods.filter(function(m){return m.L===L});if(!ms.length)return;var l=WWL.filter(function(z){return z.id===L})[0];
     h+='<fieldset class="ww-pick"><legend><i lang="ja">'+l.k+'</i> '+l.n+' · '+l.sub+'</legend>';
     var groups=L==='aeste'&&T.pack?[['B','Katalog B'],['N','Katalog N']]:[[null,'']];
     groups.forEach(function(g){if(g[1])h+='<span class="label">'+g[1]+'</span>';ms.filter(function(m){return g[0]==null||m.wahl===g[0]}).forEach(function(m){var on=m.wahl?m.pick:!m.skip;h+='<label class="ww-chk"><input type="checkbox" data-wwpick="'+esc(m.id)+'"'+(on?' checked':'')+'><span>'+(T.pack&&/^\d+$/.test(m.id)?'<b class="ww-num">'+m.id+'</b> ':'')+esc(m.n)+(m.alt?'<small>'+esc(m.alt)+'</small>':'')+'</span></label>'})});
@@ -2683,7 +3546,7 @@ function wwMd(s){var out=[],lines=String(s).split('\n'),i=0,inl=function(t){retu
     var para=[];while(i<lines.length&&lines[i].trim()&&!/^(```|\| |- |> )/.test(lines[i])){para.push(lines[i]);i++}out.push('<p>'+inl(para.join(' '))+'</p>')}
   return out.join('')}
 function wwFind(p,key){var T=wwTree(p),hit=null;T.mods.forEach(function(m){m.topics.forEach(function(t){if(!hit&&wwTopicKey(T.pack,m,t)===key)hit={m:m,t:t}})});return hit?{T:T,m:hit.m,t:hit.t,c:wwContent(T.pack,key)}:null}
-function wwOpen(key,mode){var p=prog(ww.pid);if(!p)return;var F=wwFind(p,key);if(!F||!F.c)return;var P=wwP(p.id),ts=wwTS(P,key);
+function wwOpen(key,mode){var p=prog(ww.pid);if(!p)return;var F=wwFind(p,key);if(!F||!F.c)return;var P=wwP(p.id),ts=wwTS(P,key);ww.wakeKey=key;ww.wakeFrom=wwTopicState(P,key,F.c);
   if(mode==='menu'){mode=ts.ok&&ts.due&&ts.due<=today()?'rep':'menu'}
   ww.play={key:key,F:F,mode:mode,i:0,q:[],res:[],lastFocus:document.activeElement};
   var O=$('#ww-play');O.hidden=false;document.body.classList.add('ww-lock');wwStart(mode)}
@@ -2772,6 +3635,7 @@ document.addEventListener('click',function(ev){var b=ev.target.closest('[data-ww
   if(a==='close'){ww.sel=null;$('#ww-sheet').hidden=true;$$('.ww-node').forEach(function(n){n.classList.remove('on')});return}
   if(a==='snd'){wwData().snd=wwData().snd?0:1;save();wwRender(p);return}
   if(a==='wahl'){wwPicker(p);return}
+  if(a==='here'){wwToPip();return}
   if(a==='giessen'){var k=wwNextThirsty(p);if(k)wwOpen(k,'rep');return}
   var id=b.dataset.id,m=P.m[id]||(P.m[id]={});m.u=new Date().toISOString();
   if(a==='manual'){if(m.done)delete m.done;else{m.done=today();wwSnd('bloom');toast('Als bestanden markiert. Die Pflanze leuchtet.')}save();wwRender(p);return}
