@@ -476,6 +476,8 @@ dialog::backdrop{background:rgba(10,10,10,.42)}
 .mzroll{position:relative;max-height:330px;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);padding:2px 2px 0 0;background:var(--paper)}
 .mzroll .mzrow{margin-bottom:1px;gap:2px}
 .mzroll .mzc{aspect-ratio:auto;height:15px;min-height:0}
+.mzroll .mzc.off{cursor:default;border-color:transparent;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink) 9%,var(--paper)) 0 3px,color-mix(in srgb,var(--ink) 4%,var(--paper)) 3px 6px)}
+.mzroll .mzr.bkr .mzc.off{background:color-mix(in srgb,var(--ink) 13%,var(--paper))}
 .mzroll .mzc.out{background:color-mix(in srgb,var(--ink) 7%,var(--paper))}
 .mzroll .mzc.tail{background:color-mix(in srgb,var(--c) 55%,var(--paper));border-color:transparent}
 .mzroll .mzr.oc{border-bottom:1px solid color-mix(in srgb,var(--ink) 35%,transparent);padding-bottom:1px}
@@ -2112,9 +2114,9 @@ function mzRange(t){return t==='b'?[28,64]:[36,96]}
 /* Klavierrolle: links echte Tasten, alle Oktaven, scrollbar */
 function mzRoll(keep){var S=mzSong(),p=mzCur(),el=$('#mz-roll');if(!el)return;var L=mzLen(S),bs=mzBS(S),R=mzRange(mzTrk),list=p[mzTrk],h='',occ={},used={};
   list.forEach(function(nt){used[nt.m]=1;for(var k=0;k<nt.l&&nt.s+k<L;k++)occ[nt.m+'|'+(nt.s+k)]=k?2:1});
-  for(var m=R[1];m>=R[0];m--){var ins=mzInSc(S,m),bl=[1,3,6,8,10].indexOf(m%12)>-1;if(S.only&&!ins&&!used[m])continue;var col=mzTrk==='b'?'#5A4A6E':MZ_COL[(m%12)%10];
-    h+='<div class="mzrow mzr'+(m%12===0?' oc':'')+(bl?' bkr':'')+'" style="--n:'+L+'"><button type="button" class="mzk'+(bl?' bk':'')+(ins?' in':'')+'" data-mzk="'+m+'" aria-label="'+mzNote(m)+' anhören">'+(m%12===0||S.only?mzNote(m):'')+'</button>';
-    for(var i=0;i<L;i++){var o=occ[m+'|'+i];h+='<button type="button" class="mzc'+(bs.indexOf(i)>0?' b4':'')+(o===2?' tail':'')+(ins?'':' out')+'" data-s="'+i+'" data-mc="'+mzTrk+'|'+m+'|'+i+'" aria-pressed="'+!!o+'" style="--c:'+col+'" aria-label="'+mzNote(m)+', Schritt '+(i+1)+'"></button>'}h+='</div>'}
+  for(var m=R[1];m>=R[0];m--){var ins=mzInSc(S,m),bl=[1,3,6,8,10].indexOf(m%12)>-1;var lock=S.only&&!ins;var col=mzTrk==='b'?'#5A4A6E':MZ_COL[(m%12)%10];
+    h+='<div class="mzrow mzr'+(m%12===0?' oc':'')+(bl?' bkr':'')+'" style="--n:'+L+'"><button type="button" class="mzk'+(bl?' bk':'')+(ins?' in':'')+'" data-mzk="'+m+'" aria-label="'+mzNote(m)+' anhören">'+(m%12===0||(S.only&&ins)?mzNote(m):'')+'</button>';
+    for(var i=0;i<L;i++){var o=occ[m+'|'+i];if(lock&&!o){h+='<span class="mzc off'+(bs.indexOf(i)>0?' b4':'')+'" data-s="'+i+'" aria-hidden="true"></span>';continue}h+='<button type="button" class="mzc'+(bs.indexOf(i)>0?' b4':'')+(o===2?' tail':'')+(ins?'':' out')+'" data-s="'+i+'" data-mc="'+mzTrk+'|'+m+'|'+i+'" aria-pressed="'+!!o+'" style="--c:'+col+'" aria-label="'+mzNote(m)+', Schritt '+(i+1)+'"></button>'}h+='</div>'}
   var st=el.scrollTop;el.innerHTML=h;
   if(keep)el.scrollTop=st;else{var ref=list.length?list.reduce(function(a,b){return a+b.m},0)/list.length:(mzTrk==='b'?43:64),best=null,bd=1e9;$$('#mz-roll .mzk').forEach(function(k){var d=Math.abs(+k.dataset.mzk-ref);if(d<bd){bd=d;best=k}});if(best)el.scrollTop=Math.max(0,best.parentNode.offsetTop-el.clientHeight/2)}}
 function mzNoteSet(sec,m,i,on){var S=mzSong(),p=mzCur(),L=mzLen(S),list=p[sec],cov=list.filter(function(nt){return nt.m===m&&i>=nt.s&&i<nt.s+nt.l});
