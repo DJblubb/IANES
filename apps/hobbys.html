@@ -2081,6 +2081,9 @@ function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.
 if(!s.hv2){CATALOG.forEach(function(c){if(!s.hobbies.some(function(x){return x.id===c[0]}))s.hobbies.push({id:c[0],name:c[1],icon:c[2],cat:c[3],tree:treeFor(c[0])})});s.hobbies.forEach(function(h){if(!h.cat)h.cat=catOf(h.id)});s.hv2=true;try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}if(!s.cycle){s.cycle=cdemo();try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}if(!s.hv3){CATALOG.forEach(function(c){if(!s.hobbies.some(function(x){return x.id===c[0]}))s.hobbies.push({id:c[0],name:c[1],icon:c[2],cat:c[3],tree:treeFor(c[0])})});s.hobbies.forEach(function(h){if(h.id==='politik'&&h.cat==='kultur'){h.cat='ehrenamt';if(h.name==='Politik (Grüne)')h.name='Parteiarbeit (Grüne)'}});if(!s.books)s.books=seedBooks(false);s.hv3=true;try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}if(!s.body){s.body=bodySeed(false);try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}if(!s.inv){s.inv=invDemo();try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}return s}}catch(e){}var d=demo();d.hv2=true;return d}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
 db=load();try{if(!localStorage.getItem(KEY))localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}
+function inboxMerge(rr){try{var I=JSON.parse(localStorage.getItem('ianes-inbox-v1')||'null');if(!I||!I.cycle||db.demo||(db.cycle&&db.cycle.demo))return;var c=cyc();Object.keys(I.cycle).forEach(function(t){var x=I.cycle[t]||{},d=c.days[t]||{s:[]};d.s=d.s||[];(x.s||[]).forEach(function(k){if(d.s.indexOf(k)<0)d.s.push(k)});if(x.mood&&!d.mood)d.mood=x.mood;if(x.en&&!d.en)d.en=x.en;if(x.b&&!d.b)d.b=x.b;c.days[t]=d});delete I.cycle;if(Object.keys(I).length)localStorage.setItem('ianes-inbox-v1',JSON.stringify(I));else localStorage.removeItem('ianes-inbox-v1');save();if(rr)render()}catch(e){}}
+window.addEventListener('storage',function(e){if(e.key==='ianes-inbox-v1'&&e.newValue)inboxMerge(true)});
+inboxMerge(false);
 function hobby(id){return db.hobbies.filter(function(h){return h.id===id})[0]}
 function xpOf(hid){var x=0;db.entries.forEach(function(e){if(e.hobby===hid)x+=entryXP(e)});var h=hobby(hid);if(h)h.tree.forEach(function(n){if(n.done)x+=25});db.quests.forEach(function(q){if(q.hobby===hid&&q.done)x+=20});return x}
 function totalXP(){return db.hobbies.reduce(function(a,h){return a+xpOf(h.id)},0)}
@@ -2968,14 +2971,14 @@ document.addEventListener('click',function(ev){var t=ev.target.closest('[data-if
   if(a==='iclear'){inv().items=inv().items.filter(function(x){return !x.demo});save();render();toast('Beispiele gelöscht. Fang mit deiner Kleidung an ✨');return}
   if(a==='bnew'){$('#badd').scrollIntoView({behavior:'smooth',block:'center'});$('#b-t').focus();return}
   if(a==='badd'){var bt=$('#b-t').value.trim();if(!bt){$('#b-t').focus();return}books().unshift({id:uid(),t:bt,a:$('#b-a').value.trim(),h:$('#b-h').value,st:'liste'});st.bf='liste';save();render();toast('Ins Regal gestellt');return}
-  if(a==='cclear'){db.cycle={days:{}};save();render();toast('Beispielzyklen gelöscht. Trag den ersten Tag deiner Periode ein.');return}
+  if(a==='cclear'){db.cycle={days:{}};save();inboxMerge(false);render();toast('Beispielzyklen gelöscht. Trag den ersten Tag deiner Periode ein.');return}
   if(a==='newfor'){openEntry(null,st.hobby);return}
   if(a==='newhobby'){openHobby();return}
   if(a==='edithobby'){openHobby(hobby(st.hobby));return}
   if(a==='delentry'&&curE){db.entries=db.entries.filter(function(e){return e!==curE});save();$('#dlg-e').close();render();toast('Eintrag gelöscht');return}
   if(a==='delhobby'&&curH){if(t.dataset.sure){db.hobbies=db.hobbies.filter(function(h){return h!==curH});db.entries=db.entries.filter(function(e){return e.hobby!==curH.id});db.quests=db.quests.filter(function(q){return q.hobby!==curH.id});save();$('#dlg-h').close();location.hash='hobbys';render();toast('Hobby gelöscht')}else{t.dataset.sure='1';t.textContent='Wirklich löschen? Mit allen Einträgen'}return}
   if(a==='addnode'){var hh=hobby(st.hobby),nm=$('#n-name').value.trim();if(!nm){$('#n-name').focus();return}hh.tree.push({id:uid(),name:nm,parent:$('#n-parent').value});save();render();toast('Knoten hinzugefügt');return}
-  if(a==='cleardemo'){if(db.body){db.body.logs=(db.body.logs||[]).filter(function(l){return !l.demo});(db.body.food&&db.body.food.demo||[]).forEach(function(k){delete db.body.food.days[k]});if(db.body.food)delete db.body.food.demo;db.body.plans.forEach(function(p){if(p.id==='p-gk'||p.id==='p-5k')p.done=0})}books().forEach(function(b){if(b.demo){b.st='liste';delete b.r;delete b.rev;delete b.done;delete b.demo}});db.entries=[];db.quests=[];db.hobbies.forEach(function(h){h.tree.forEach(function(n){delete n.done});delete h.demo});db.demo=false;save();render();toast('Bereit für deine eigenen Einträge');return}
+  if(a==='cleardemo'){if(db.body){db.body.logs=(db.body.logs||[]).filter(function(l){return !l.demo});(db.body.food&&db.body.food.demo||[]).forEach(function(k){delete db.body.food.days[k]});if(db.body.food)delete db.body.food.demo;db.body.plans.forEach(function(p){if(p.id==='p-gk'||p.id==='p-5k')p.done=0})}books().forEach(function(b){if(b.demo){b.st='liste';delete b.r;delete b.rev;delete b.done;delete b.demo}});db.entries=[];db.quests=[];db.hobbies.forEach(function(h){h.tree.forEach(function(n){delete n.done});delete h.demo});db.demo=false;save();inboxMerge(false);render();toast('Bereit für deine eigenen Einträge');return}
 });
 var hPend=null;
 document.addEventListener('change',function(ev){var t=ev.target;if(t.id==='h-imp'){var f=t.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){var x;try{x=JSON.parse(rd.result)}catch(e){x=null}
@@ -3002,5 +3005,10 @@ render();
 </script>
 
 <script src="../web-app.js"></script>
+<script>/* Live: Änderungen aus der Übersicht sofort zeigen */(function(){var K='ianes-hobbys-v1',pend=false;function busy(){var a=document.activeElement;return (a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&document.hasFocus())||!!document.querySelector('dialog[open]')}
+function go(){if(busy()){pend=true;return}pend=false;location.reload()}
+window.addEventListener('storage',function(e){if(e.key===K&&e.newValue!==e.oldValue&&e.newValue)go()});
+document.addEventListener('focusout',function(){if(pend)setTimeout(function(){if(pend&&!busy())go()},400)});
+document.addEventListener('close',function(){if(pend)setTimeout(function(){if(pend&&!busy())go()},400)},true)})();</script>
 </body>
 </html>

@@ -3064,5 +3064,10 @@ idbOpen().then(function(){
 </script>
 
 <script src="../web-app.js"></script><script src="../scan.js"></script>
+<script>/* Live: Änderungen aus der Übersicht sofort zeigen */(function(){var K='ianes-buero-v1',pend=false;function busy(){var a=document.activeElement;return (a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&document.hasFocus())||!!document.querySelector('dialog[open]')}
+function go(){if(busy()){pend=true;return}pend=false;location.reload()}
+window.addEventListener('storage',function(e){if(e.key===K&&e.newValue!==e.oldValue&&e.newValue)go()});
+document.addEventListener('focusout',function(){if(pend)setTimeout(function(){if(pend&&!busy())go()},400)});
+document.addEventListener('close',function(){if(pend)setTimeout(function(){if(pend&&!busy())go()},400)},true)})();</script>
 </body>
 </html>

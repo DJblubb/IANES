@@ -418,6 +418,14 @@ input:focus,select:focus{outline:2px solid var(--ink);outline-offset:-1px}
 .shm-acts{display:flex;gap:4px;margin-top:auto;padding-top:6px}.shm-acts button{all:unset;cursor:pointer;flex:1;text-align:center;padding:5px 0;border:1px solid var(--line);font-size:.9rem}.shm-acts button span{font-family:var(--f-display);color:var(--shu)}.shm-acts button:hover{border-color:var(--ink)}
 body.fullfocus .rail{display:none!important}body.fullfocus{grid-template-columns:1fr!important}body.fullfocus main{width:100vw}
 .ckint.todo li{display:flex;align-items:center}.ckint.todo li>button:first-child{flex:1}.tdx{all:unset;cursor:pointer;opacity:0;padding:0 8px;color:var(--ink-soft);font-size:1rem}.ckint.todo li:hover .tdx{opacity:1}.late{color:var(--shu);font-size:.74rem}
+
+.geld .g-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.g-demo{font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);border:1px dashed var(--line);padding:2px 7px}
+.g-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.g-row>div{min-width:0}.g-row small{display:block;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}.g-row b{display:block;font-family:var(--f-display);font-size:1.45rem;font-weight:600;margin-top:2px;white-space:nowrap}.g-free b{color:var(--moss)}.g-free.neg b{color:var(--shu-2)}
+.g-bar{height:6px;background:var(--paper-2);margin:12px 0 4px;overflow:hidden}.g-bar i{display:block;height:100%;background:var(--ink)}.g-bar.gold i{background:var(--gold)}.g-sub{font-size:.78rem;color:var(--ink-soft);margin:2px 0 0}
+.g-add{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.g-add input{font:inherit;font-size:.9rem;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 10px;min-width:0}#g-amt{flex:0 0 110px}#g-what{flex:1 1 160px}.g-add .btn{margin-left:0}
+.g-last{list-style:none;margin:10px 0 0;padding:0;font-size:.85rem}.g-last li{display:flex;gap:10px;align-items:baseline;padding:5px 0;border-top:1px solid var(--line)}.g-last li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.g-last small{color:var(--ink-soft)}
+.g-save{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}.g-save p{margin:4px 0 0}.g-links{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.g-links .btn{margin-left:0}
+@media (max-width:520px){.g-row b{font-size:1.1rem}}
 </style>
 </head>
 <body>
@@ -444,6 +452,7 @@ body.fullfocus .rail{display:none!important}body.fullfocus{grid-template-columns
     <header class="hhead rise"><div><span class="label" id="h-date"></span><h1 id="h-hi">Willkommen</h1></div><div class="hside"><div class="sekki" id="sekki"></div><div id="seasonbox"></div></div></header>
     <div class="hvoice rise" style="animation-delay:.03s"><button type="button" class="hv-mic" id="hv-mic" title="Sprechen (Diktat)" aria-label="Spracheingabe starten"><span class="hv-btn"><svg class="hv-enso" viewBox="0 0 100 100" aria-hidden="true"><path d="M78 22C64 8 36 8 22 24 8 40 10 66 28 80c18 14 46 12 60-6 10-13 10-30 3-42" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg><svg class="hv-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span><span class="hv-lab"><b>Sprechen</b><small lang="ja">声</small></span></button><input id="hv-in" type="text" autocomplete="off" placeholder="Oder tippen: „Freitag 15 Uhr Zahnarzt“, „heute 30 Min. Yoga gemacht“ …" aria-label="Schnell eintragen"><kbd class="kb-quick"></kbd></div>
     <div class="dayrow rise" style="animation-delay:.06s"><div id="daybox"></div><div id="workbox"></div></div>
+    <div class="rise" id="geldbox" style="animation-delay:.1s;margin-bottom:34px"></div>
     <div class="rise" style="animation-delay:.14s"><button type="button" class="teaser" id="teaser"></button><div id="today" hidden></div></div>
     <div class="inspo rise" style="animation-delay:.2s"><div class="card streak" id="streak"></div><figure class="quote" id="quote" style="margin:0"></figure><div class="card kanji" id="kanji"></div></div>
     <p class="foot-zen" lang="ja" aria-hidden="true">一 期 一 会</p>
@@ -538,7 +547,7 @@ function renderStreak(){var s=streak(),t=iso(new Date()),dots='';for(var i=13;i>
 var ckActive=false,WCTX={mode:'bub',min:10};
 function ckToday(){var t=iso(new Date());return cfg.ck&&cfg.ck.date===t?cfg.ck:null}
 function ckStart(prev){var box=$('#daybox');ckActive=true;$('.dayrow').classList.add('solo');window.ianesCheckin.show(box,function(res){ckActive=false;$('.dayrow').classList.remove('solo');var t=iso(new Date());
-  if(!res){cfg.ckLater=t;saveCfg();renderCk();return}cfg.ck=Object.assign({date:t},res);cfg.ckHist=cfg.ckHist||{};cfg.ckHist[t]={mood:res.mood,en:res.en,sleep:res.sleep,areas:res.areas};saveCfg();mark('checkin');renderCk();toast(res.cycle?'Gespeichert. Stimmung und Körper stehen auch im Zyklus.':'Schöner Start in den Tag')},prev)}
+  if(!res){cfg.ckLater=t;saveCfg();renderCk();return}cfg.ck=Object.assign({date:t},res);cfg.ckHist=cfg.ckHist||{};cfg.ckHist[t]={mood:res.mood,en:res.en,sleep:res.sleep,areas:res.areas};saveCfg();mark('checkin');renderCk();toast(res.cycle==='later'?'Gespeichert. Sobald Hobbys mit deinen eigenen Daten läuft, steht es auch im Zyklus.':res.cycle?'Gespeichert. Stimmung und Körper stehen auch im Zyklus.':'Schöner Start in den Tag')},prev)}
 function termine(){var t=iso(new Date()),tm=addD(t,1),L=[],B=get('ianes-buero-v1'),F=get('ianes-bridge-v1');
   ((B&&B.events)||[]).filter(function(e){return !e.demo&&(e.date===t||e.date===tm)}).forEach(function(e){L.push([e.date,e.start||'',e.title])});
   ((F&&F.items)||[]).filter(function(x){return x.date===t||x.date===tm}).forEach(function(x){L.push([x.date,x.start||'',x.title])});
@@ -653,11 +662,41 @@ function go(id,hash){if(id!=='schrein'){$('#shrine').hidden=true;window.ianesShr
 function reloadCur(){if(cur&&frames[cur]){try{frames[cur].contentWindow.location.reload()}catch(e){frames[cur].src=frames[cur].src}}else home()}
 
 /* ---------- Übersicht ---------- */
+/* ---------- Geld · 金 (privat, aus IANES Büro) ---------- */
+var GKEY='ianes-buero-v1';function gIso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+var GCAT=[[/rewe|edeka|aldi|lidl|netto|penny|kaufland|dm\b|rossmann|einkauf|lebensmittel|bäcker|baecker|supermarkt/i,'essen'],[/bahn|ticket|tank|benzin|bus|taxi|uber|fahrrad|auto/i,'mobil'],[/kino|konzert|museum|bar|café|cafe|restaurant|essen gehen|pizza|döner|doener|bücher|buch|spiel|hobby/i,'freizeit'],[/apotheke|arzt|medik|friseur|pflege|kosmetik/i,'gesundheit'],[/kleid|schuh|hose|jacke|shirt|pulli|zara|h&m/i,'kleidung'],[/netflix|spotify|abo|disney|prime|mitglied/i,'abos'],[/miete|wohn|möbel|moebel|ikea/i,'wohnen'],[/strom|gas|heiz/i,'energie'],[/handy|internet|telefon/i,'kommunikation'],[/urlaub|reise|hotel|flug|airbnb/i,'reisen'],[/spar|etf|depot|tagesgeld/i,'sparen']];
+function gEur(n){return (Math.round(n)).toLocaleString('de-DE')+' €'}function gEur2(n){return (Math.round(n*100)/100).toLocaleString('de-DE',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+' €'}
+function gNum(v){v=String(v||'').replace(/[^\d,.\-]/g,'');if(v.indexOf(',')>=0)v=v.replace(/\./g,'').replace(',','.');var n=parseFloat(v);return isFinite(n)?Math.round(n*100)/100:0}
+function gMonth(B,ym){var P=B.priv||{},F=(P.fixed||[]).filter(function(f){return f.active!==false}),mo=function(f){return (+f.amount||0)/(+f.int||1)},sum=function(a,fn){return a.reduce(function(s,x){return s+fn(x)},0)};
+  var tx=(P.tx||[]).filter(function(x){return (x.date||'').slice(0,7)===ym});
+  var fIn=sum(F.filter(function(f){return f.kind==='in'}),mo),fOut=sum(F.filter(function(f){return f.kind==='out'}),mo),vIn=sum(tx.filter(function(x){return x.kind==='in'}),function(x){return +x.amount||0}),vOut=sum(tx.filter(function(x){return x.kind==='out'}),function(x){return +x.amount||0});
+  return {inc:fIn+vIn,fOut:fOut,vOut:vOut,free:fIn+vIn-fOut-vOut,tx:tx}}
+function renderGeld(){var box=$('#geldbox');if(!box)return;var B=get(GKEY);
+  if(!B||!B.priv){box.innerHTML='<div class="card geld"><span class="label">Geld · 金</span><p class="note">Öffne einmal <b>IANES Büro</b>, dann siehst du hier deine Ausgaben und deinen Sparplan.</p></div>';return}
+  var d=new Date(),ym=gIso(d).slice(0,7),M=gMonth(B,ym),W=B.priv.wealth||{},acc=W.acc||[],vNow=acc.reduce(function(s,a){return s+(+a.bal||0)},0),rate=acc.reduce(function(s,a){return s+(+a.rate||0)},0);
+  var out=M.fOut+M.vOut,pct=M.inc>0?Math.min(100,Math.round(out/M.inc*100)):0,mon=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'][d.getMonth()];
+  var last=M.tx.filter(function(x){return x.kind==='out'}).sort(function(a,b){return (b.date||'').localeCompare(a.date||'')}).slice(0,3);
+  var h='<div class="card geld"><div class="g-head"><span class="label">Geld · 金 · '+esc(mon)+'</span>'+(B.demo?'<span class="g-demo">Beispieldaten</span>':'')+'</div>'+
+   '<div class="g-row"><div><small>Ausgegeben</small><b>'+gEur(M.vOut)+'</b></div><div><small>Fixkosten</small><b>'+gEur(M.fOut)+'</b></div><div class="g-free'+(M.free<0?' neg':'')+'"><small>Bleibt übrig</small><b>'+gEur(M.free)+'</b></div></div>'+
+   (M.inc>0?'<div class="g-bar" role="img" aria-label="'+pct+' % des Einkommens ausgegeben"><i style="width:'+pct+'%"></i></div><p class="g-sub">'+pct+' % von '+gEur(M.inc)+' Einkommen verplant</p>':'<p class="g-sub">Trag im Büro dein Einkommen ein, dann siehst du, was übrig bleibt.</p>')+
+   '<form class="g-add" id="g-add" autocomplete="off"><input id="g-amt" inputmode="decimal" placeholder="Betrag €" aria-label="Betrag in Euro"><input id="g-what" placeholder="Wofür? z. B. Rewe" aria-label="Wofür"><button class="btn small" type="submit">+ Ausgabe</button></form>'+
+   (last.length?'<ul class="g-last">'+last.map(function(x){var dd=(x.date||'').split('-');return '<li><span>'+esc(x.title||'Ausgabe')+'</span><small>'+(+dd[2])+'.'+(+dd[1])+'.</small><b>'+gEur2(+x.amount||0)+'</b></li>'}).join('')+'</ul>':'')+
+   '<div class="g-save"><span class="label">Sparplan</span>'+(acc.length?'<p><b>'+gEur(vNow)+'</b> gespart'+(rate?' · <b>+'+gEur(rate)+'</b> pro Monat':'')+'</p>'+
+     (W.goal>0?'<div class="g-bar gold"><i style="width:'+Math.min(100,Math.round(vNow/W.goal*100))+'%"></i></div><p class="g-sub">'+Math.min(100,Math.round(vNow/W.goal*100))+' % von '+gEur(W.goal)+(W.goaln?' für '+esc(W.goaln):'')+(rate>0&&vNow<W.goal?' · noch etwa '+Math.ceil((W.goal-vNow)/rate)+' Monate':'')+'</p>':''):'<p class="g-sub">Noch kein Konto oder Depot eingetragen.</p>')+'</div>'+
+   '<div class="g-links"><button type="button" class="btn ghost small" data-ggo="privat">Ausgaben im Büro</button><button type="button" class="btn ghost small" data-ggo="vermoegen">Sparplan</button></div></div>';
+  box.innerHTML=h;
+  box.querySelectorAll('[data-ggo]').forEach(function(b){b.onclick=function(){go('buero',b.dataset.ggo)}});
+  $('#g-add').onsubmit=function(e){e.preventDefault();var a=gNum($('#g-amt').value),w=$('#g-what').value.trim();if(!(a>0)){$('#g-amt').focus();toast('Wie viel hast du ausgegeben?');return}
+    var B2=get(GKEY);if(!B2||!B2.priv){toast('Öffne einmal IANES Büro, dann klappt es.');return}
+    var cat='sonst_out';for(var i=0;i<GCAT.length;i++)if(GCAT[i][0].test(w)){cat=GCAT[i][1];break}
+    B2.priv.tx=B2.priv.tx||[];B2.priv.tx.push({id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:gIso(new Date()),kind:'out',amount:a,title:w||'Ausgabe',cat:cat});B2.updated=new Date().toISOString();
+    localStorage.setItem(GKEY,JSON.stringify(B2));try{if(frames.buero)frames.buero.contentWindow.location.reload()}catch(_){}
+    toast(gEur2(a)+' eingetragen');renderGeld()}}
 function home(){var d=new Date(),h=d.getHours();$('#sky').style.setProperty('--tint',tint());
   $('#h-date').textContent=WD[d.getDay()]+', '+d.getDate()+'. '+MON[d.getMonth()]+' '+d.getFullYear();
   $('#h-hi').innerHTML=(h<5?'Gute Nacht':h<11?'Guten Morgen':h<17?'Schönen Tag':h<22?'Guten Abend':'Gute Nacht')+'<em>.</em>';
   var sk=sekki();$('#sekki').innerHTML=sk?'<span class="k" lang="ja">'+sk[2]+'</span><span><span class="label">Jahreszeit · '+esc(sk[3])+'</span><b>'+esc(sk[4])+'</b></span>':'';
-  renderCk();if(window.ianesSeason&&!$('#seasonbox').firstChild)window.ianesSeason.figure($('#seasonbox'));renderQuote();renderKanji();renderStreak();
+  renderCk();try{renderGeld()}catch(e){}if(window.ianesSeason&&!$('#seasonbox').firstChild)window.ianesSeason.figure($('#seasonbox'));renderQuote();renderKanji();renderStreak();
   var T=[],t=iso(d),S=get('ianes-bridge-studium-v1'),F=get('ianes-bridge-v1'),Hb=get('ianes-hobbys-v1'),P=get('ianes-bridge-post-v1');
   function top(id,lab){var a=APPS.filter(function(x){return x.id===id})[0];return '<span class="top"><img src="'+a.img+'" alt=""><span class="label">'+lab+'</span></span>'}
   if(S)T.push('<button class="tcard" type="button" data-go="studium">'+top('studium','Studium')+'<span class="v">'+(S.due?S.due+(S.due===1?' Karte fällig':' Karten fällig'):'Nichts fällig')+'</span><span class="note">'+(S.streak?S.streak+(S.streak===1?' Tag':' Tage')+' Lernserie':'Heute schon gelernt?')+'</span></button>');
