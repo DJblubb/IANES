@@ -586,6 +586,28 @@ footer.foot .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:
 }
 .pill.fest,.blk.fest{border:1px dashed color-mix(in srgb,var(--shu) 55%,transparent);border-left:3px solid var(--shu);background:color-mix(in srgb,var(--shu) 7%,var(--paper));color:var(--ink)}
 .chip.fest{color:var(--shu)}.festtog{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:inherit;color:inherit;border-bottom:1px dotted transparent}.festtog:hover{border-color:var(--ink)}.festtog i{width:10px;height:10px;border:1px dashed var(--shu);border-left:3px solid var(--shu);display:inline-block}.festtog span{font-family:var(--f-display);color:var(--shu)}.festtog[aria-pressed="false"]{opacity:.45;text-decoration:line-through}
+
+/* Kredite */
+.lempty{text-align:center;padding:34px 24px}.lempty h3{font-family:var(--f-display);font-weight:500;font-size:1.4rem;margin:12px 0 6px}.lempty .note{max-width:60ch;margin:0 auto 16px}.lempty .seal.big{margin:0 auto}
+.lsum{margin-bottom:18px}.lsum-top{display:flex;justify-content:space-between;gap:18px;align-items:center}.lbig{font-family:var(--f-display);font-weight:500;font-size:clamp(1.5rem,4vw,2.2rem);margin:4px 0}
+.lring{--p:0;flex:0 0 auto;width:96px;height:96px;border-radius:50%;background:conic-gradient(var(--moss) calc(var(--p)*1%),var(--paper-2) 0);display:grid;place-content:center;text-align:center;position:relative}.lring::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--paper)}.lring b,.lring small{position:relative}.lring b{font-family:var(--f-display);font-size:1.3rem}.lring small{font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.lstones{display:flex;align-items:center;justify-content:space-between;gap:3px;margin:14px 0 6px}.lstones i{flex:1 1 0;max-width:13px;aspect-ratio:1;border-radius:50%;background:var(--paper-2);border:1px solid var(--line)}.lstones i.on{background:var(--moss);border-color:var(--moss)}.lstones i.cur{box-shadow:0 0 0 3px color-mix(in srgb,var(--moss) 30%,transparent)}.lgoal{font-family:var(--f-display);margin-left:6px;font-size:1.05rem;color:var(--shu)}
+.lzen{font-family:var(--f-display);font-style:italic;color:var(--ink-soft);margin:10px 0 0}
+.lcard{margin-bottom:14px}.lhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.lhead h3{font-family:var(--f-display);font-weight:500;font-size:1.25rem;margin:0 0 2px}
+.lkpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}.lkpis small{display:block;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}.lkpis b{font-family:var(--f-display);font-size:1.15rem;font-weight:600}
+.lmsg{margin:4px 0 6px}.lmsg b{color:var(--moss)}.lwarn{color:var(--shu-2);font-weight:600}.lwhat{margin:8px 0;padding-left:18px}.lwhat li{margin:4px 0}
+.lextra{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.lextra input{font:inherit;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:7px 10px;width:120px}
+.ldone li{display:flex;gap:10px;align-items:center}.ldone li span:nth-child(2){flex:1}
+.lprev{background:var(--paper-2);padding:10px 12px;margin:4px 0 12px}
+.ltab{width:100%;border-collapse:collapse;margin:10px 0;font-size:.9rem}.ltab th{text-align:left;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);font-weight:500;padding:4px 6px}.ltab td{padding:6px;border-top:1px solid var(--line)}.ltab tr.sum td{border-top:2px solid var(--ink)}
+@media (max-width:620px){.lkpis{grid-template-columns:repeat(2,minmax(0,1fr))}.lring{width:76px;height:76px}.lring b{font-size:1.05rem}.lstones{gap:2px}}
+
+/* Wer gehört wozu: Farbstreifen an der Seite */
+.ar-atelier{--arc:var(--shu)}.ar-journal{--arc:var(--ochre)}.ar-privat,.ar-job,.ar-uni,.ar-freunde{--arc:var(--moss)}
+#b-list li[class^="ar-"]>.rowbtn{box-shadow:inset 4px 0 0 var(--arc);padding-left:16px}
+#p-tx li>button,#p-fixed .fixlist li>button{box-shadow:inset 4px 0 0 var(--moss);padding-left:14px}
+.lcard.ar-privat,.lcard.ar-gewerbe{border-left:4px solid var(--arc)}.lcard.ar-gewerbe{--arc:var(--shu)}
+.arleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.78rem;color:var(--ink-soft);margin:0 0 10px}.arleg span{display:inline-flex;align-items:center;gap:6px}.arleg i{width:4px;height:14px;background:var(--arc)}
 </style>
 
 <link rel="stylesheet" href="../web-app.css">
@@ -597,7 +619,8 @@ footer.foot .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:
     <nav class="tabs" aria-label="Bereiche">
       <a href="#uebersicht" data-tab="uebersicht"><i lang="ja" aria-hidden="true">総</i>Übersicht</a>
       <a href="#kalender" data-tab="g-termine"><i lang="ja" aria-hidden="true">暦</i>Termine<span class="cnt" id="nav-req" hidden></span></a>
-      <a href="#buchungen" data-tab="g-finanzen"><i lang="ja" aria-hidden="true">金</i>Finanzen</a>
+      <a href="#buchungen" data-tab="g-gewerbe"><i lang="ja" aria-hidden="true">商</i>Gewerbe</a>
+      <a href="#privat" data-tab="g-privat"><i lang="ja" aria-hidden="true">家</i>Privat</a>
       <a href="#ziele" data-tab="ziele"><i lang="ja" aria-hidden="true">道</i>Ziele</a>
       <a href="#uni" data-tab="uni"><i lang="ja" aria-hidden="true">学</i>Uni</a>
       <a href="#einstellungen" data-tab="einstellungen"><i lang="ja" aria-hidden="true">設</i>Einstellungen</a>
@@ -654,7 +677,7 @@ footer.foot .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:
       <label class="check" style="padding-bottom:10px"><input type="checkbox" id="b-miss">Nur ohne Beleg</label>
     </div>
     <p class="sumline" id="b-sum"></p>
-    <ul class="ledger" id="b-list"></ul>
+    <p class="arleg" aria-hidden="true"><span class="ar-atelier"><i></i>Gewerbe · Atelier</span><span class="ar-journal"><i></i>Gewerbe · Journal</span><span class="ar-privat"><i></i>Privat</span></p><ul class="ledger" id="b-list"></ul>
   </section>
 
   <!-- KALENDER -->
@@ -911,9 +934,33 @@ footer.foot .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:
   <!-- EINSTELLUNGEN -->
   <section data-view="steuer" hidden>
     <div class="view-head">
-      <div class="ttl"><span class="kanji" lang="ja" aria-hidden="true">税</span><div><span class="label">Steuer-Begleiter</span><h2>Steuer, einfach</h2></div></div>
+      <div class="ttl"><span class="kanji" lang="ja" aria-hidden="true">税</span><div><span class="label">Privat · Steuer-Begleiter</span><h2>Steuer privat</h2></div></div>
     </div>
     <div id="tax-view"></div>
+  </section>
+
+  <section data-view="gsteuer" hidden>
+    <div class="view-head">
+      <div class="ttl"><span class="kanji" lang="ja" aria-hidden="true">税</span><div><span class="label">Gewerbe · Atelier &amp; Journal</span><h2>Steuer fürs Gewerbe</h2></div></div>
+      <div class="row"><a class="btn ghost" href="#auswertung">Zur Auswertung</a></div>
+    </div>
+    <div id="gtax-view"></div>
+  </section>
+
+  <section data-view="gkredite" hidden>
+    <div class="view-head">
+      <div class="ttl"><span class="kanji" lang="ja" aria-hidden="true">借</span><div><span class="label">Gewerbe · Atelier &amp; Journal</span><h2>Kredite</h2></div></div>
+      <div class="row"><button class="btn" type="button" data-loan-new="gewerbe">+ Kredit</button></div>
+    </div>
+    <div id="gk-view"></div>
+  </section>
+
+  <section data-view="kredite" hidden>
+    <div class="view-head">
+      <div class="ttl"><span class="kanji" lang="ja" aria-hidden="true">借</span><div><span class="label">Privat</span><h2>Kredite</h2></div></div>
+      <div class="row"><button class="btn" type="button" data-loan-new="privat">+ Kredit</button></div>
+    </div>
+    <div id="pk-view"></div>
   </section>
 
   <section data-view="einstellungen" hidden>
@@ -1100,6 +1147,39 @@ footer.foot .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:
 </dialog>
 
 <!-- Dialog: Privat -->
+<dialog id="dlg-loan" aria-labelledby="ln-ttl">
+  <form id="f-loan" method="dialog" novalidate>
+    <div class="dlg-head"><h3><span class="kanji" lang="ja" aria-hidden="true">借</span><span id="ln-ttl">Kredit</span></h3><button class="x" type="button" data-close aria-label="Schließen">×</button></div>
+    <div class="dlg-body">
+      <div class="seg big" role="radiogroup" aria-label="Bereich">
+        <label><input type="radio" name="ln-area" value="privat" id="ln-a-p"><span>Privat</span></label>
+        <label><input type="radio" name="ln-area" value="gewerbe" id="ln-a-g"><span>Gewerbe</span></label>
+      </div>
+      <div class="f2">
+        <label class="field"><span>Name</span><input type="text" id="ln-name" placeholder="z. B. Laptop-Ratenkauf, BAföG" autocomplete="off" required></label>
+        <label class="field"><span>Bei wem? (optional)</span><input type="text" id="ln-lender" placeholder="Bank, Händler, Familie" autocomplete="off"></label>
+      </div>
+      <div class="f2">
+        <label class="field"><span>Ursprünglich geliehen</span><input type="text" inputmode="decimal" class="amount-input" id="ln-total" placeholder="0,00" autocomplete="off"><small>Für deinen Fortschritt. Leer lassen = Restschuld.</small></label>
+        <label class="field"><span>Noch offen, Stand heute</span><input type="text" inputmode="decimal" class="amount-input" id="ln-rest" placeholder="0,00" autocomplete="off"><small>Steht im Online-Banking oder Kontoauszug.</small></label>
+      </div>
+      <div class="f2">
+        <label class="field"><span>Rate pro Monat</span><input type="text" inputmode="decimal" class="amount-input" id="ln-rate" placeholder="0,00" autocomplete="off"></label>
+        <label class="field"><span>Zins pro Jahr in %</span><input type="text" inputmode="decimal" id="ln-zins" placeholder="z. B. 5,9 · 0 bei zinsfrei" autocomplete="off"></label>
+      </div>
+      <div class="f2">
+        <label class="field"><span>Abbuchung am (Tag im Monat)</span><input type="number" min="1" max="28" id="ln-day" placeholder="z. B. 1"></label>
+        <label class="check" id="ln-inwrap" style="align-self:end;padding-bottom:10px"><input type="checkbox" id="ln-in" checked>Rate zu den privaten Fixkosten zählen</label>
+      </div>
+      <p class="note lprev" id="ln-prev"></p>
+      <label class="field"><span>Notiz (optional)</span><textarea id="ln-note" rows="2"></textarea></label>
+    </div>
+    <div class="dlg-foot">
+      <div id="ln-delwrap"><span></span></div>
+      <div class="row"><button class="btn ghost" type="button" data-close>Abbrechen</button><button class="btn" type="submit">Speichern</button></div>
+    </div>
+  </form>
+</dialog>
 <dialog id="dlg-pf" aria-labelledby="dlg-pf-title">
   <form id="f-pf" method="dialog" novalidate>
     <div class="dlg-head"><h3 id="dlg-pf-title"><span class="kanji" lang="ja" aria-hidden="true">家</span><span id="dlg-pf-ttl">Privat</span></h3><button class="x" type="button" data-close aria-label="Schließen">×</button></div>
@@ -1661,8 +1741,8 @@ function fixPriv(d){d.priv=d.priv||{};d.priv.fixed=d.priv.fixed||[];d.priv.tx=d.
 function fixJobs(d){d.jobs=d.jobs||{};d.jobs.emps=d.jobs.emps||[];d.jobs.slips=d.jobs.slips||[];d.jobs.wk=d.jobs.wk||[];d.jobs.days=d.jobs.days||{};d.jobs.ho=d.jobs.ho||{};d.jobs.rate=d.jobs.rate||0.38}
 /* Änderungsstempel: merkt sich pro Eintrag, wann er zuletzt geändert wurde, und was gelöscht wurde */
 var snap={},snapInit=false;
-function colls(d){return [['bookings',d.bookings],['events',d.events],['plan',d.plan],['pfixed',d.priv.fixed],['ptx',d.priv.tx],['jemps',d.jobs.emps],['jslips',d.jobs.slips],['jwk',d.jobs.wk],['todos',d.goals.todos],['goals',d.goals.list],['xp',d.goals.xp],['mods',d.uni.mods],['progs',d.uni.programs],['reqs',d.reqs]]}
-function setColl(d,k,a){if(k==='bookings')d.bookings=a;else if(k==='events')d.events=a;else if(k==='plan')d.plan=a;else if(k==='pfixed')d.priv.fixed=a;else if(k==='ptx')d.priv.tx=a;else if(k==='jemps')d.jobs.emps=a;else if(k==='jslips')d.jobs.slips=a;else if(k==='jwk')d.jobs.wk=a;else if(k==='todos')d.goals.todos=a;else if(k==='goals')d.goals.list=a;else if(k==='xp')d.goals.xp=a;else if(k==='mods')d.uni.mods=a;else if(k==='reqs')d.reqs=a;else d.uni.programs=a}
+function colls(d){return [['bookings',d.bookings],['events',d.events],['plan',d.plan],['pfixed',d.priv.fixed],['ptx',d.priv.tx],['jemps',d.jobs.emps],['jslips',d.jobs.slips],['jwk',d.jobs.wk],['todos',d.goals.todos],['goals',d.goals.list],['xp',d.goals.xp],['mods',d.uni.mods],['progs',d.uni.programs],['reqs',d.reqs],['loans',d.loans||(d.loans=[])]]}
+function setColl(d,k,a){if(k==='bookings')d.bookings=a;else if(k==='events')d.events=a;else if(k==='plan')d.plan=a;else if(k==='pfixed')d.priv.fixed=a;else if(k==='ptx')d.priv.tx=a;else if(k==='jemps')d.jobs.emps=a;else if(k==='jslips')d.jobs.slips=a;else if(k==='jwk')d.jobs.wk=a;else if(k==='todos')d.goals.todos=a;else if(k==='goals')d.goals.list=a;else if(k==='xp')d.goals.xp=a;else if(k==='mods')d.uni.mods=a;else if(k==='reqs')d.reqs=a;else if(k==='loans')d.loans=a;else d.uni.programs=a}
 function sig(x){var c=Object.assign({},x);delete c.u;return JSON.stringify(c)}
 function setSig(){return JSON.stringify([db.settings,db.priv.set,db.priv.wealth||null,db.jobs.days,db.jobs.ho,db.jobs.rate,db.sec||null,db.reqSet||null])}
 function initSnap(){snap={};colls(db).forEach(function(c){(c[1]||[]).forEach(function(x){snap[x.id]=sig(x)})});snap.__s=setSig();snapInit=true}
@@ -1675,7 +1755,7 @@ function stamp(){
   if(changed)db.updated=ts;
 }
 function fixGoals(d){d.goals=d.goals||{};['todos','list','xp'].forEach(function(k){d.goals[k]=d.goals[k]||[]});var U=d.uni=d.uni||{};U.mods=U.mods||[];U.programs=U.programs||[];if(!U.programs.length&&(U.mods.length||(U.sem&&U.sem.name)))U.programs.push({id:'prog-main',name:'Mein Studium',degree:'Bachelor',school:'',target:U.target||180,status:'aktiv',sem:U.sem||{name:'',start:'',end:''},note:''});U.programs.forEach(function(p){p.sem=p.sem||{name:'',start:'',end:''}});if(U.programs.length)U.mods.forEach(function(m){if(!m.prog)m.prog=U.programs[0].id});if(!U.active||(U.active!=='alle'&&!U.programs.some(function(p){return p.id===U.active}))||(U.active==='alle'&&U.programs.length<2))U.active=U.programs.length?U.programs[0].id:'alle';delete U.sem;delete U.target}
-function fixAll(d){d.plan=d.plan||[];d.reqs=d.reqs||[];fixPriv(d);fixJobs(d);fixGoals(d);d.deleted=d.deleted||{};return d}
+function fixAll(d){d.plan=d.plan||[];d.loans=d.loans||[];d.reqs=d.reqs||[];fixPriv(d);fixJobs(d);fixGoals(d);d.deleted=d.deleted||{};return d}
 function deDT(s){var d=new Date(s);return isNaN(d)?'unbekannt':pad(d.getDate())+'.'+pad(d.getMonth()+1)+'.'+d.getFullYear()+', '+pad(d.getHours())+':'+pad(d.getMinutes())+' Uhr'}
 function save(){setTimeout(function(){if(typeof lwQueuePut==='function')lwQueuePut()},0);stamp();try{localStorage.setItem(KEY,JSON.stringify(db));storageOK=true}catch(e){storageOK=false}renderBanners();clearTimeout(uniT);uniT=setTimeout(function(){if(db&&!db.demo)writeUniBridge()},500);if(typeof renderNav==='function'){var hh=location.hash.slice(1);renderNav(VIEWS.indexOf(hh)<0?'uebersicht':hh)}}
 
@@ -1800,6 +1880,7 @@ function demo(){
   d.goals={todos:TD,list:GL,xp:XP};
   d.reqs=[{id:'A-DEMO1',typ:'tattoo',created:addDays(t,-1)+'T19:12:00',name:'Mira Schulz',email:'mira@beispiel.de',phone:'0170 1112223',slots:[{date:addDays(t,111),time:'vormittags'},{date:addDays(t,113),time:'ganztags'},{date:addDays(t,118),time:'nachmittags'}],details:{idea:'Abstraktes Pinselstrich-Motiv, passend zu meinem Unterarm',place:'Unterarm innen',size:'15 × 6 cm',style:'Abstrakt',first:'nein',refs:'instagram.com/p/beispiel'},msg:'Ich liebe deine Grunge-Arbeiten!',status:'offen',demo:true},
     {id:'A-DEMO2',typ:'workshop',created:addDays(t,-2)+'T08:40:00',name:'Paul Weber',email:'paul@beispiel.de',phone:'',workshop:{title:'Tusche & Zufall',date:addDays(t,29),time:'14:00–18:00'},persons:2,details:{},msg:'Wir kommen zu zweit, bringen eigene Pinsel mit.',status:'offen',demo:true}];
+  d.loans=[{id:'L-DEMO1',name:'Laptop-Ratenkauf',lender:'Elektronikmarkt',area:'privat',total:1200,rest:700,asOf:addDays(t,-20),rate:50,zins:0,day:1,inMonth:true,note:'',demo:true},{id:'L-DEMO2',name:'Tätowiermaschine & Einrichtung',lender:'Hausbank',area:'gewerbe',total:6000,rest:4300,asOf:addDays(t,-20),rate:160,zins:6.5,day:15,inMonth:false,note:'',demo:true}];
   return d;
 }
 
@@ -1828,13 +1909,13 @@ function renderBanners(){
 }
 
 /* ---------- Routing ---------- */
-var VIEWS=['uebersicht','buchungen','kalender','woche','anfragen','ziele','uni','jobs','privat','vermoegen','auswertung','steuer','einstellungen'];
-var GROUPS={termine:{views:['kalender','woche','anfragen'],tab:'g-termine'},finanzen:{views:['buchungen','auswertung','steuer','jobs','privat','vermoegen'],tab:'g-finanzen'}};
-var SUBLBL={kalender:['暦','Kalender'],woche:['週','Woche'],anfragen:['受','Anfragen'],buchungen:['帳','Buchungen'],auswertung:['計','Auswertung'],jobs:['職','Jobs'],privat:['家','Privat'],vermoegen:['財','Vermögen'],steuer:['税','Steuer']};
-var lastIn={termine:'kalender',finanzen:'buchungen'};
+var VIEWS=['uebersicht','buchungen','kalender','woche','anfragen','ziele','uni','jobs','privat','vermoegen','auswertung','steuer','gsteuer','kredite','gkredite','einstellungen'];
+var GROUPS={termine:{views:['kalender','woche','anfragen'],tab:'g-termine'},gewerbe:{views:['buchungen','auswertung','gsteuer','gkredite'],tab:'g-gewerbe'},priv:{views:['privat','vermoegen','jobs','steuer','kredite'],tab:'g-privat'}};
+var SUBLBL={kalender:['暦','Kalender'],woche:['週','Woche'],anfragen:['受','Anfragen'],buchungen:['帳','Buchungen'],auswertung:['計','Auswertung'],jobs:['職','Jobs'],privat:['家','Monat'],vermoegen:['財','Sparplan'],steuer:['税','Steuer'],gsteuer:['税','Steuer'],kredite:['借','Kredite'],gkredite:['借','Kredite']};
+var lastIn={termine:'kalender',gewerbe:'buchungen',priv:'privat'};
 function groupOf(v){for(var g in GROUPS)if(GROUPS[g].views.indexOf(v)>-1)return g;return null}
 function renderNav(h){var g=groupOf(h),sn=$('#subnav');if(g)lastIn[g]=h;
-  $$('.tabs a').forEach(function(a){var on=a.dataset.tab===h||(g&&a.dataset.tab===GROUPS[g].tab);if(a.dataset.tab==='g-termine')a.setAttribute('href','#'+lastIn.termine);if(a.dataset.tab==='g-finanzen')a.setAttribute('href','#'+lastIn.finanzen);if(on){a.setAttribute('aria-current','page');var tb=a.parentNode;if(a.offsetLeft+a.offsetWidth>tb.scrollLeft+tb.clientWidth||a.offsetLeft<tb.scrollLeft)tb.scrollLeft=a.offsetLeft-12}else a.removeAttribute('aria-current')});
+  $$('.tabs a').forEach(function(a){var on=a.dataset.tab===h||(g&&a.dataset.tab===GROUPS[g].tab);for(var gg in GROUPS)if(a.dataset.tab===GROUPS[gg].tab)a.setAttribute('href','#'+lastIn[gg]);if(on){a.setAttribute('aria-current','page');var tb=a.parentNode;if(a.offsetLeft+a.offsetWidth>tb.scrollLeft+tb.clientWidth||a.offsetLeft<tb.scrollLeft)tb.scrollLeft=a.offsetLeft-12}else a.removeAttribute('aria-current')});
   var nr=(db.reqs||[]).filter(function(r){return r.status==='offen'}).length,cn=$('#nav-req');cn.hidden=!nr;cn.textContent=nr;
   if(!g){sn.hidden=true;return}sn.hidden=false;sn.style.setProperty('--hh',$('header.top').offsetHeight+'px');
   sn.innerHTML='<div class="wrap">'+GROUPS[g].views.map(function(v){return '<a href="#'+v+'"'+(v===h?' aria-current="page"':'')+'><i lang="ja" aria-hidden="true">'+SUBLBL[v][0]+'</i>'+SUBLBL[v][1]+(v==='anfragen'&&nr?' <span class="cnt">'+nr+'</span>':'')+'</a>'}).join('')+'</div>'}
@@ -1870,7 +1951,7 @@ function agendaHTML(ds){
   return it.map(function(x){var lab=x.k==='ev'?AREAS[x.cls]:x.k==='mod'?'Uni':'Plan',cc=x.k==='ev'?x.cls:x.k==='mod'?'uni':'privat';
     return '<li><button type="button" '+blkAttr(x)+'><span class="when">'+(x.allday?'ganztags':esc(x.start)+(x.end?'<br>bis '+esc(x.end):''))+'</span><span><b>'+(x.cont?'↳ ':'')+esc(x.title)+'</b><small>'+esc(x.sub||'')+'</small></span><span class="chip '+cc+'">'+lab+'</span></button></li>'}).join('');
 }
-function privMonth(ym){var P=db.priv,S=P.set,act=P.fixed.filter(function(f){return f.active}),fIn=sumBy(act.filter(function(f){return f.kind==='in'}),monthly),fOut=sumBy(act.filter(function(f){return f.kind==='out'}),monthly),tx=P.tx.filter(function(x){return x.date.slice(0,7)===ym}),vIn=sumBy(tx.filter(function(x){return x.kind==='in'}),function(x){return x.amount}),vOut=sumBy(tx.filter(function(x){return x.kind==='out'}),function(x){return x.amount}),ba=bizAvg(ym),bz=S.biz?(ba.profit>0?ba.profit*(1-S.tax/100):ba.profit):0;return {free:fIn+vIn-fOut-vOut+bz,fOut:fOut,fIn:fIn,vOut:vOut}}
+function privMonth(ym){var P=db.priv,S=P.set,act=P.fixed.filter(function(f){return f.active}),fIn=sumBy(act.filter(function(f){return f.kind==='in'}),monthly),fOut=sumBy(act.filter(function(f){return f.kind==='out'}),monthly)+loanMonthly(),tx=P.tx.filter(function(x){return x.date.slice(0,7)===ym}),vIn=sumBy(tx.filter(function(x){return x.kind==='in'}),function(x){return x.amount}),vOut=sumBy(tx.filter(function(x){return x.kind==='out'}),function(x){return x.amount}),ba=bizAvg(ym),bz=S.biz?(ba.profit>0?ba.profit*(1-S.tax/100):ba.profit):0;return {free:fIn+vIn-fOut-vOut+bz,fOut:fOut,fIn:fIn,vOut:vOut}}
 function renderOverview(){
   var t=today(),d0=new Date(),y=d0.getFullYear(),ym=t.slice(0,7);
   $('#hello').textContent=db.settings.name?'Hallo '+db.settings.name:'Dein Tag';
@@ -1950,7 +2031,7 @@ function renderBookings(){
   $('#b-sum').innerHTML='<span><b>'+list.length+'</b> Buchungen</span><span>Einnahmen <b>'+eur(T.inc)+'</b></span><span>Ausgaben <b>'+eur(T.out)+'</b></span>'+(ku()?'':'<span>Beträge netto</span>');
   if(!db.bookings.length){$('#b-list').innerHTML='<li><div class="empty"><span class="kanji" lang="ja">帳</span><b style="color:var(--ink)">Noch keine Buchungen</b><span>Trag deine erste Einnahme oder Ausgabe ein. Am besten gleich mit Foto vom Beleg.</span><div class="row" style="justify-content:center"><button class="btn" type="button" data-new="einnahme">+ Einnahme</button><button class="btn" type="button" data-new="ausgabe">+ Ausgabe</button></div></div></li>';return}
   if(!list.length){$('#b-list').innerHTML='<li><div class="empty"><span>Keine Buchungen passen zu diesem Filter.</span></div></li>';return}
-  $('#b-list').innerHTML=list.map(function(b){var out=b.type==='ausgabe';return '<li><button class="rowbtn" type="button" data-bk="'+b.id+'"><span class="d">'+deDate(b.date)+'</span><span><span class="chip '+b.area+'">'+AREAS[b.area]+'</span></span><span class="t"><b>'+esc(b.desc||CAT[b.cat].l)+'</b><small>'+esc(CAT[b.cat].l)+' · '+esc(b.pay)+' · Nr. '+esc(b.no)+'</small></span><span class="r'+(hasReceipt(b)?'':' miss')+'">'+(b.receiptId?'Beleg als Datei':b.paper?'Beleg auf Papier':'Beleg fehlt')+'</span><span class="amt'+(out?' out':'')+'">'+(out?'− ':'+ ')+eur(b.amount)+'</span></button></li>'}).join('');
+  $('#b-list').innerHTML=list.map(function(b){var out=b.type==='ausgabe';return '<li class="ar-'+b.area+'"><button class="rowbtn" type="button" data-bk="'+b.id+'"><span class="d">'+deDate(b.date)+'</span><span><span class="chip '+b.area+'">'+AREAS[b.area]+'</span></span><span class="t"><b>'+esc(b.desc||CAT[b.cat].l)+'</b><small>'+esc(CAT[b.cat].l)+' · '+esc(b.pay)+' · Nr. '+esc(b.no)+'</small></span><span class="r'+(hasReceipt(b)?'':' miss')+'">'+(b.receiptId?'Beleg als Datei':b.paper?'Beleg auf Papier':'Beleg fehlt')+'</span><span class="amt'+(out?' out':'')+'">'+(out?'− ':'+ ')+eur(b.amount)+'</span></button></li>'}).join('');
 }
 
 /* ---------- Kalender ---------- */
@@ -2013,7 +2094,7 @@ function renderSettings(){
   $('#s-name').value=db.settings.name||'';$('#s-ku').checked=ku();$('#s-prev').value=db.settings.prev?amtStr(db.settings.prev):'';$('#s-va').value=db.settings.va||'monat';
   $('#s-prevwrap').hidden=!ku();$('#s-vawrap').hidden=ku();
   $('#s-last').textContent=(db.lastBackup?'Letztes Backup: '+deDT(db.lastBackup):'Du hast noch kein Backup heruntergeladen.')+(db.updated?' · Zuletzt geändert in diesem Browser: '+deDT(db.updated):'');
-  var nd=db.bookings.filter(function(b){return b.demo}).length+db.events.filter(function(e){return e.demo}).length+db.plan.filter(function(p){return p.demo}).length+db.priv.fixed.filter(function(x){return x.demo}).length+db.priv.tx.filter(function(x){return x.demo}).length+db.jobs.emps.filter(function(x){return x.demo}).length+db.jobs.slips.filter(function(x){return x.demo}).length+db.goals.todos.filter(function(x){return x.demo}).length+db.goals.list.filter(function(x){return x.demo}).length+db.uni.mods.filter(function(x){return x.demo}).length+db.uni.programs.filter(function(x){return x.demo}).length;
+  var nd=db.bookings.filter(function(b){return b.demo}).length+db.events.filter(function(e){return e.demo}).length+db.plan.filter(function(p){return p.demo}).length+db.priv.fixed.filter(function(x){return x.demo}).length+db.priv.tx.filter(function(x){return x.demo}).length+db.jobs.emps.filter(function(x){return x.demo}).length+db.jobs.slips.filter(function(x){return x.demo}).length+db.goals.todos.filter(function(x){return x.demo}).length+db.goals.list.filter(function(x){return x.demo}).length+db.uni.mods.filter(function(x){return x.demo}).length+db.uni.programs.filter(function(x){return x.demo}).length+loans().filter(function(x){return x.demo}).length;
   $('#s-demoinfo').textContent=nd?'Es sind noch '+nd+' Beispieleinträge vorhanden.':'Zum Ausprobieren kannst du Beispieldaten laden. Deine eigenen Einträge bleiben erhalten.';
   $('#s-demorow').innerHTML=nd?'<button class="btn ghost" type="button" data-act="cleardemo">Beispieldaten löschen</button>':'<button class="btn ghost" type="button" data-act="loaddemo">Beispieldaten laden</button>';
   $('#f-store').textContent=storageOK?'Gespeichert in diesem Browser':'Speichern nicht möglich';
@@ -2042,10 +2123,9 @@ function renderTax(){var T=tax(),y=txYear(),t=today(),I=T.items.filter(function(
    '<button type="button" class="txb" data-tx="fahrt"><span class="seal" lang="ja" aria-hidden="true">車</span><span><b>Fahrt</b><small>Uni, Job oder beruflich unterwegs</small></span></button></div>'+
    (asked?'':'<button class="btn ghost small" type="button" data-tx="nein" style="margin-top:12px">Heute nichts</button>')+'<div id="tx-form"></div></div>';
   var sum=function(L){return L.reduce(function(a,x){return a+(+x.amount||0)},0)};
-  var checks=[['auto',noRec?noRec+' Ausgaben im Büro ohne Beleg':'Alle Ausgaben im Büro haben einen Beleg',!noRec,noRec?'#buchungen':''],
-   ['lstb','Lohnsteuerbescheinigung(en) für deine Jobs liegen vor (kommen im Februar)'],['kv','Bescheinigung der Krankenkasse über die gezahlten Beiträge (kommt im Januar)'],
+  var checks=[['lstb','Lohnsteuerbescheinigung(en) für deine Jobs liegen vor (kommen im Februar)'],['kv','Bescheinigung der Krankenkasse über die gezahlten Beiträge (kommt im Januar)'],
    ['auto',TR.length?TR.length+' Fahrten eingetragen':'Fahrten zur Uni und zum Job eintragen',!!TR.length],['spenden','Spendenquittungen gesammelt (über 300 €)'],
-   ['euer','EÜR für Atelier und Journal geprüft (Büro → Auswertung)',null,'#auswertung'],['elster','ELSTER-Konto eingerichtet (elster.de, der Brief mit dem Code dauert ca. 2 Wochen)'],['abgabe','Steuererklärung abgeschickt 🎉']];
+   ['elster','ELSTER-Konto eingerichtet (elster.de, der Brief mit dem Code dauert ca. 2 Wochen)'],['abgabe','Steuererklärung abgeschickt 🎉']];
   var done=checks.filter(function(c){return c[0]==='auto'?c[2]:T.checks[y+'-'+c[0]]}).length;
   var check='<div class="panel"><div class="ph" style="display:flex;justify-content:space-between"><span class="label">Fortschritt '+y+' · '+done+' von '+checks.length+'</span><span class="note">Abgabe bis '+deDate(dl)+(days>0?' · noch '+days+' Tage':'')+'</span></div><div class="txbar"><i style="width:'+Math.round(done/checks.length*100)+'%"></i></div><ul class="txcheck">'+checks.map(function(c){var on=c[0]==='auto'?c[2]:T.checks[y+'-'+c[0]];return '<li class="'+(on?'on':'')+'">'+(c[0]==='auto'?'<span class="txdot" aria-hidden="true">'+(on?'✓':'·')+'</span>':'<input type="checkbox" data-txc="'+c[0]+'"'+(on?' checked':'')+' aria-label="'+esc(c[1])+'">')+'<span>'+esc(c[1])+(c[3]?' <a href="'+c[3]+'" class="btn link" style="font-size:.82rem">öffnen</a>':'')+'</span></li>'}).join('')+'</ul><p class="note" style="margin-top:10px">Weil du selbstständig bist, musst du jedes Jahr eine Steuererklärung abgeben. Mit Steuerberatung gilt eine längere Frist.</p></div>';
   var groups=Object.keys(TXC).map(function(k){var L=I.filter(function(x){return x.cat===k});return L.length?'<div class="txgrp"><div class="ph" style="display:flex;justify-content:space-between"><b>'+TXC[k][0]+' '+TXC[k][1]+'</b><b>'+eur(sum(L))+'</b></div><ul class="list">'+L.sort(function(a,b){return b.date.localeCompare(a.date)}).map(function(x){return '<li class="txrow"><span class="note">'+deDate(x.date)+'</span><span>'+esc(x.desc||'')+(x.rec?'':' <span class="chip warn">Beleg fehlt</span>')+'</span><b>'+eur(+x.amount||0)+'</b><button class="btn link" type="button" data-txdel="'+x.id+'" style="font-size:.78rem">Löschen</button></li>'}).join('')+'</ul></div>':''}).join('');
@@ -2054,7 +2134,7 @@ function renderTax(){var T=tax(),y=txYear(),t=today(),I=T.items.filter(function(
   var fahrten='<div class="panel"><div class="ph" style="display:flex;justify-content:space-between"><span class="label">Fahrtenbuch '+y+'</span><b>'+eur(tripsum)+'</b></div>'+(TR.length?'<ul class="list">'+TR.sort(function(a,b){return b.date.localeCompare(a.date)}).map(function(tr){return '<li class="txrow"><span class="note">'+deDate(tr.date)+'</span><span>'+esc(tr.to||'')+' · '+esc(TXT[tr.kind][0])+(tr.days>1?' · '+tr.days+' Tage':'')+(tr.km?' · '+String(tr.km).replace('.',',')+' km':'')+'</span><b>'+eur(tripVal(tr))+'</b><button class="btn link" type="button" data-trdel="'+tr.id+'" style="font-size:.78rem">Löschen</button></li>'}).join('')+'</ul>':'<p class="note">Trag hier ein, wie weit es zur Uni oder zum Job ist und an wie vielen Tagen du hingefahren bist. Fahrten für Atelier und Journal einzeln.</p>')+
    '<details class="txinfo"><summary>Wie wird das gerechnet?</summary><p><b>Weg zur Uni oder zum Job:</b> Entfernungspauschale pro Tag für die einfache Strecke, egal ob Auto, Rad, Bahn oder zu Fuß. Bis 2025: 0,30 € für die ersten 20 km, ab dem 21. km 0,38 €. Für 2026 ist 0,38 € ab dem ersten Kilometer vorgesehen. Prüf vor der Abgabe kurz den aktuellen Stand.</p><p><b>Beruflich unterwegs mit dem eigenen Auto:</b> 0,30 € pro gefahrenem Kilometer. Mit Bahn oder Bus: die echten Ticketkosten.</p><p class="note">IANES rechnet nur grob mit, damit du ein Gefühl bekommst. Verbindlich ist, was das Finanzamt anerkennt.</p></details></div>';
   var wissen='<div class="panel"><span class="label">Was gehört wohin? In einfach</span><div class="stack" style="gap:6px;margin-top:10px">'+[
-   ['EÜR · Atelier und Journal','Alle beruflichen Einnahmen minus Ausgaben. Das macht IANES Büro unter Auswertung für dich. Material, Software, Miete, Fahrten zu Kund*innen gehören hierhin, nicht in die Sammelmappe.'],
+   ['Atelier und Journal','Alles Berufliche, also EÜR, Umsatzsteuer, Rücklage und Künstlersozialkasse, findest du jetzt unter Gewerbe → Steuer. Material, Software und Fahrten zu Kund*innen buchst du dort, nicht in der Sammelmappe hier.'],
    ['Anlage N · deine Jobs','Lohn und Lohnsteuer stehen auf der Lohnsteuerbescheinigung, die überträgst du nur. Dazu kommen Werbungskosten wie Arbeitsweg und Arbeitsmittel. Bis 1.230 € im Jahr bekommst du ohne Nachweis, alles darüber musst du belegen.'],
    ['Studium','Erststudium (z. B. Bachelor): Sonderausgaben bis 6.000 € im Jahr. Wirkt nur, wenn du im selben Jahr Einkommen hast. Masterstudium oder Zweitstudium: Werbungskosten, die du als Verlust ins nächste Jahr mitnehmen kannst.'],
    ['Sonderausgaben','Kranken- und Pflegeversicherung, Rentenbeiträge, Spenden, Kirchensteuer.'],
@@ -2088,10 +2168,105 @@ document.addEventListener('click',function(ev){var t=ev.target.closest('[data-tx
 });
 document.addEventListener('change',function(ev){var t=ev.target;if(t.dataset&&t.dataset.txc){var T=tax();T.checks[txYear()+'-'+t.dataset.txc]=t.checked;save();renderTax();if(t.dataset.txc==='abgabe'&&t.checked)toast('Geschafft! Steuererklärung '+txYear()+' ist raus 🎉')}});
 
+/* ---------- Kredite (privat und Gewerbe) ---------- */
+function loans(){if(!db.loans)db.loans=[];return db.loans}
+var LMSG=[[0,'Jeder Anfang zählt. Die erste Rate ist der schwerste Schritt.'],[10,'Der Weg hat begonnen. Rate für Rate wird es leichter.'],[25,'Ein Viertel geschafft. Bleib dran, du bist auf Kurs.'],[40,'Fast die Hälfte. Das ist echte Ausdauer.'],[50,'Halbzeit! Ab jetzt ist mehr geschafft, als noch vor dir liegt.'],[66,'Zwei Drittel liegen hinter dir.'],[75,'Drei Viertel geschafft. Das Ende ist in Sicht.'],[90,'Fast frei. Nur noch ein paar Schritte.'],[100,'Geschafft! Dieser Kredit ist abbezahlt. 自由']];
+var LZEN=['Ein Weg von tausend Meilen beginnt mit dem ersten Schritt.','Steter Tropfen höhlt den Stein.','Fall siebenmal hin, steh achtmal auf. 七転び八起き','Langsam gehen ist nicht schlimm, nur stehen bleiben.','Auch der höchste Berg wird Schritt für Schritt bestiegen.'];
+function lPayDates(L,from,to){/* Zahltage nach from bis einschließlich to */var day=Math.min(28,+L.day||+(L.asOf||today()).slice(8,10)||1),out=[],d=parseISO(from),y=d.getFullYear(),m=d.getMonth();for(var i=0;i<1200;i++){var p=iso(new Date(y,m+i,day));if(p>to)break;if(p>from)out.push(p)}return out}
+function lNow(L){var r=+L.rest||0,z=(+L.zins||0)/1200,rate=+L.rate||0,t=today(),paid=0;if(!L.asOf||L.asOf>=t)return {rest:Math.max(0,r),n:0};
+  lPayDates(L,L.asOf,t).forEach(function(){if(r<=0)return;r=r+r*z-rate;paid++});return {rest:Math.max(0,r2(r)),n:paid}}
+function lFuture(L,extra,restOverride){var r=restOverride!=null?restOverride:lNow(L).rest,z=(+L.zins||0)/1200,rate=(+L.rate||0)+(extra||0),n=0,int=0,last=null,d=parseISO(today()),day=Math.min(28,+L.day||+(L.asOf||today()).slice(8,10)||1);
+  if(r<=0)return {n:0,int:0,end:null,ok:true};if(rate<=r*z+0.005)return {n:Infinity,int:Infinity,end:null,ok:false};
+  var first=new Date(d.getFullYear(),d.getMonth(),day);if(iso(first)<=today())first=new Date(d.getFullYear(),d.getMonth()+1,day);
+  while(r>0.005&&n<1200){var i=r*z;int+=i;r=r+i-rate;last=new Date(first.getFullYear(),first.getMonth()+n,day);n++}
+  return {n:n,int:r2(int),end:last?iso(last):null,ok:true}}
+function lInfo(L){var now=lNow(L),tot=+L.total||+L.rest||0,f=lFuture(L,0,now.rest),pct=tot>0?Math.max(0,Math.min(100,Math.round((tot-now.rest)/tot*100))):0;if(now.rest<=0)pct=100;return {rest:now.rest,total:tot,paid:Math.max(0,tot-now.rest),pct:pct,f:f}}
+function lMsg(p){var m=LMSG[0][1];LMSG.forEach(function(x){if(p>=x[0])m=x[1]});return m}
+function lMonthLbl(s){if(!s)return '';var d=parseISO(s);return MONTHS[d.getMonth()]+' '+d.getFullYear()}
+function lDur(n){if(!isFinite(n))return 'nie';var y=Math.floor(n/12),m=n%12;return (y?y+(y===1?' Jahr':' Jahre'):'')+(y&&m?' und ':'')+(m||!y?m+(m===1?' Monat':' Monate'):'')}
+function loanMonthly(){return loans().filter(function(L){return L.area!=='gewerbe'&&L.inMonth!==false&&lNow(L).rest>0}).reduce(function(a,L){return a+(+L.rate||0)},0)}
+function lStones(p,n){n=n||20;var on=Math.round(p/100*n),h='';for(var i=0;i<n;i++)h+='<i class="'+(i<on?'on':'')+(i===on-1&&p<100?' cur':'')+'"></i>';return '<div class="lstones" role="img" aria-label="'+p+' % abbezahlt">'+h+'<span class="lgoal" lang="ja" aria-hidden="true">'+(p>=100?'自由':'門')+'</span></div>'}
+function renderLoans(area){var el=$('#'+(area==='gewerbe'?'gk':'pk')+'-view');if(!el)return;
+  var L=loans().filter(function(x){return (x.area||'privat')===area}),info=L.map(function(x){return {L:x,I:lInfo(x)}}),open=info.filter(function(o){return o.I.rest>0}),done=info.filter(function(o){return o.I.rest<=0});
+  var h='';
+  if(!L.length){h='<div class="panel lempty"><span class="seal big" lang="ja" aria-hidden="true">借</span><h3>Noch kein Kredit eingetragen</h3><p class="note">Trag hier '+(area==='gewerbe'?'Kredite für Atelier oder Journal ein, zum Beispiel einen Gründungskredit oder die Finanzierung einer Maschine.':'Ratenkäufe, Dispo-Umschuldung, ein Autokredit, Geld von Familie oder Freund*innen oder das BAföG-Darlehen ein.')+' Du brauchst nur die Restschuld, die monatliche Rate und den Zins. IANES rechnet aus, wann du frei bist, und zeigt dir, wie du schneller ans Ziel kommst.</p><button class="btn" type="button" data-loan-new="'+area+'">+ Kredit eintragen</button></div>'}
+  else{
+    var rest=open.reduce(function(a,o){return a+o.I.rest},0),rate=open.reduce(function(a,o){return a+(+o.L.rate||0)},0),tot=info.reduce(function(a,o){return a+o.I.total},0),paid=info.reduce(function(a,o){return a+o.I.paid},0),pct=tot>0?Math.round(paid/tot*100):0,
+      ends=open.map(function(o){return o.I.f.end}).filter(Boolean).sort(),never=open.some(function(o){return !o.I.f.ok}),end=ends[ends.length-1];
+    h+='<div class="panel lsum"><div class="lsum-top"><div><span class="label">'+(open.length?'Schuldenfrei '+(never?'erst, wenn die Rate steigt':'im '+lMonthLbl(end)):'Alles abbezahlt')+'</span><h3 class="lbig">'+(open.length?'Noch '+eur(rest):'Du bist schuldenfrei 🎉')+'</h3><p class="note">'+(open.length?eur(rate)+' im Monat · '+open.length+(open.length===1?' offener Kredit':' offene Kredite')+(end&&!never?' · noch '+lDur(Math.max.apply(null,open.map(function(o){return o.I.f.n}))):''):'Alle '+info.length+' Kredite sind erledigt. Das hast du dir hart erarbeitet.')+'</p></div>'+
+      '<div class="lring" style="--p:'+pct+'"><b>'+pct+' %</b><small>geschafft</small></div></div>'+lStones(pct,30)+
+      '<p class="lzen">„'+esc(LZEN[(new Date().getDate()+L.length)%LZEN.length])+'“</p></div>';
+    h+=open.map(function(o){var x=o.L,I=o.I,f=I.f,z=+x.zins||0,next=lPayDates(x,today(),addDays(today(),40))[0];
+      var wi=[25,50,100].map(function(e){var g=lFuture(x,e,I.rest);if(!g.ok||!f.ok)return '';var mo=f.n-g.n,sv=f.int-g.int;return mo>0?'<li><b>+'+eur(e)+'</b> im Monat: '+lDur(mo)+' früher frei'+(sv>=1?', '+eur(sv)+' weniger Zinsen':'')+'</li>':''}).join('');
+      return '<div class="panel lcard ar-'+(x.area||'privat')+'"><div class="lhead"><div><h3>'+esc(x.name||'Kredit')+'</h3><span class="note">'+esc(x.lender||'')+(x.lender?' · ':'')+(z?String(z).replace('.',',')+' % Zins':'zinsfrei')+(next?' · nächste Rate am '+deDate(next).slice(0,6):'')+'</span></div><button class="btn ghost small" type="button" data-loan="'+x.id+'">Bearbeiten</button></div>'+
+        '<div class="lkpis"><div><small>Noch offen</small><b>'+eur(I.rest)+'</b></div><div><small>Schon zurück</small><b>'+eur(I.paid)+'</b></div><div><small>Rate</small><b>'+eur(+x.rate||0)+'</b></div><div><small>Frei im</small><b>'+(f.ok?lMonthLbl(f.end):'–')+'</b></div></div>'+
+        lStones(I.pct)+'<p class="lmsg"><b>'+I.pct+' %</b> · '+esc(lMsg(I.pct))+'</p>'+
+        (f.ok?'<p class="note">Noch '+f.n+(f.n===1?' Rate':' Raten')+' ('+lDur(f.n)+')'+(f.int>=1?', davon etwa '+eur(f.int)+' Zinsen':'')+'.</p>':'<p class="lwarn">Die Rate deckt gerade nicht einmal die Zinsen. So wird der Kredit nie kleiner. Sprich mit der Bank über eine höhere Rate oder eine Umschuldung.</p>')+
+        (wi?'<details class="txinfo"><summary>Schneller frei werden</summary><ul class="lwhat">'+wi+'</ul><p class="note">Vorher prüfen, ob dein Vertrag Sondertilgungen ohne Gebühr erlaubt.</p></details>':'')+
+        '<form class="lextra" data-lextra="'+x.id+'" autocomplete="off"><input inputmode="decimal" placeholder="Betrag" aria-label="Sondertilgung in Euro"><button class="btn ghost small" type="submit">Sondertilgung eintragen</button></form>'+
+        (x.extras&&x.extras.length?'<p class="note">Sondertilgungen bisher: '+eur(x.extras.reduce(function(a,e){return a+(+e.amount||0)},0))+' ✦</p>':'')+'</div>'}).join('');
+    if(done.length)h+='<div class="panel"><span class="label">Abbezahlt · 自由</span><ul class="list ldone">'+done.map(function(o){return '<li><span class="seal" lang="ja" aria-hidden="true">済</span><span>'+esc(o.L.name||'Kredit')+'</span><b>'+eur(o.I.total)+'</b><button class="btn link" type="button" data-loan="'+o.L.id+'">ansehen</button></li>'}).join('')+'</ul></div>';
+  }
+  h+='<details class="txinfo"><summary>'+(area==='gewerbe'?'Kredite und Steuer':'Gut zu wissen')+'</summary>'+(area==='gewerbe'?'<p>Die <b>Zinsen</b> eines Geschäftskredits sind Betriebsausgaben. Trag sie unter Buchungen als Ausgabe ein, die Bank weist sie im Kontoauszug oder in einer Jahresübersicht aus. Die <b>Tilgung</b>, also das Zurückzahlen selbst, zählt nicht als Ausgabe.</p>':'<p><b>Privat</b> lassen sich Kreditzinsen meist nicht von der Steuer absetzen. Ausnahmen gibt es zum Beispiel bei vermieteten Wohnungen.</p><p><b>BAföG-Darlehen</b> ist zinsfrei. Die Rückzahlung beginnt fünf Jahre nach Ende der Förderhöchstdauer. Wer früher alles auf einmal zahlt, bekommt einen Nachlass.</p><p>Die Raten zählen in der Monatsrechnung unter Privat automatisch zu deinen Fixkosten. Trag sie dort also nicht noch einmal als festen Posten ein.</p>')+'</details>';
+  el.innerHTML=h}
+/* Dialog */
+var curLoan=null;
+function openLoan(x,area){curLoan=x||null;x=x||{name:'',lender:'',area:area||'privat',total:'',rest:'',asOf:today(),rate:'',zins:'',day:'',inMonth:true,note:''};
+  $('#ln-ttl').textContent=curLoan?'Kredit bearbeiten':'Neuer Kredit';$('#ln-name').value=x.name||'';$('#ln-lender').value=x.lender||'';
+  $('#ln-a-p').checked=(x.area||'privat')!=='gewerbe';$('#ln-a-g').checked=x.area==='gewerbe';
+  var I=curLoan?lInfo(curLoan):null;
+  $('#ln-total').value=x.total?amtStr(+x.total):'';$('#ln-rest').value=I?amtStr(I.rest):(x.rest?amtStr(+x.rest):'');$('#ln-rate').value=x.rate?amtStr(+x.rate):'';$('#ln-zins').value=x.zins?String(x.zins).replace('.',','):'';$('#ln-day').value=x.day||'';
+  $('#ln-in').checked=x.inMonth!==false;$('#ln-note').value=x.note||'';$('#ln-delwrap').innerHTML=curLoan?'<button class="btn danger" type="button" id="ln-del">Löschen</button>':'<span></span>';lnArea();lnPreview();$('#dlg-loan').showModal()}
+function lnArea(){$('#ln-inwrap').hidden=$('#ln-a-g').checked}
+function lnPreview(){var rest=parseAmt($('#ln-rest').value),rate=parseAmt($('#ln-rate').value),z=parseFloat(String($('#ln-zins').value||'0').replace(',','.'))||0,el=$('#ln-prev');
+  if(!(rest>0)||!(rate>0)){el.textContent='Trag Restschuld und Rate ein, dann siehst du hier, wann du frei bist.';return}
+  var f=lFuture({rest:rest,asOf:today(),rate:rate,zins:z,day:+$('#ln-day').value||0},0,rest);el.textContent=f.ok?'So bist du im '+lMonthLbl(f.end)+' frei: noch '+f.n+' Raten'+(f.int>=1?', etwa '+eur(f.int)+' Zinsen':'')+'.':'Achtung: Diese Rate deckt nicht einmal die Zinsen.'}
+document.addEventListener('click',function(ev){var t=ev.target.closest('[data-loan-new],[data-loan]');if(!t)return;if(t.dataset.loanNew){openLoan(null,t.dataset.loanNew);return}var x=loans().find(function(l){return l.id===t.dataset.loan});if(x)openLoan(x)});
+document.addEventListener('submit',function(ev){var f=ev.target.closest('[data-lextra]');if(!f)return;ev.preventDefault();var x=loans().find(function(l){return l.id===f.dataset.lextra}),a=parseAmt(f.querySelector('input').value);if(!x||!(a>0)){toast('Wie viel zahlst du extra zurück?');return}
+  var I=lInfo(x),before=I.f;x.rest=r2(Math.max(0,I.rest-a));x.asOf=today();x.extras=x.extras||[];x.extras.push({date:today(),amount:a});var after=lFuture(x,0,x.rest);save();
+  toast(x.rest<=0?'Abbezahlt! Herzlichen Glückwunsch 🎉':before.ok&&after.ok&&before.n>after.n?'Stark! Damit bist du '+lDur(before.n-after.n)+' früher frei.':'Sondertilgung eingetragen ✦');render()});
+(function(){var d=$('#dlg-loan');if(!d)return;
+  ['#ln-rest','#ln-rate','#ln-zins','#ln-day'].forEach(function(s){$(s).addEventListener('input',lnPreview)});$('#ln-a-p').addEventListener('change',lnArea);$('#ln-a-g').addEventListener('change',lnArea);
+  d.addEventListener('click',function(ev){var id=ev.target.id;if(ev.target.closest('[data-close]')){d.close();return}
+    if(id==='ln-del')$('#ln-delwrap').innerHTML='<span class="row" style="font-size:.9rem">Wirklich löschen? <button class="btn danger small" type="button" id="ln-delyes">Ja</button><button class="btn ghost small" type="button" id="ln-delno">Nein</button></span>';
+    else if(id==='ln-delno')$('#ln-delwrap').innerHTML='<button class="btn danger" type="button" id="ln-del">Löschen</button>';
+    else if(id==='ln-delyes'&&curLoan){db.loans=loans().filter(function(l){return l!==curLoan});save();d.close();toast('Gelöscht');render()}});
+  $('#f-loan').addEventListener('submit',function(ev){ev.preventDefault();var rest=parseAmt($('#ln-rest').value),rate=parseAmt($('#ln-rate').value),tot=parseAmt($('#ln-total').value),name=$('#ln-name').value.trim();
+    if(!name){$('#ln-name').focus();toast('Gib dem Kredit einen Namen');return}if(!(rest>=0)){$('#ln-rest').focus();toast('Wie viel ist noch offen?');return}if(!(rate>0)){$('#ln-rate').focus();toast('Wie hoch ist die monatliche Rate?');return}
+    var x=curLoan||{id:uid()},isNew=!curLoan,old=curLoan?lInfo(curLoan).rest:null;
+    x.name=name;x.lender=$('#ln-lender').value.trim();x.area=$('#ln-a-g').checked?'gewerbe':'privat';x.rate=rate;x.zins=parseFloat(String($('#ln-zins').value||'0').replace(',','.'))||0;x.day=+$('#ln-day').value||0;x.inMonth=$('#ln-in').checked;x.note=$('#ln-note').value.trim();
+    if(isNew||Math.abs(old-rest)>0.009){x.rest=rest;x.asOf=today()}x.total=tot>0?Math.max(tot,isNew?rest:0):(x.total||rest);
+    if(isNew)loans().push(x);save();d.close();toast(isNew?'Eingetragen. Schritt für Schritt.':'Änderungen gespeichert');if(location.hash!=='#'+(x.area==='gewerbe'?'gkredite':'kredite'))location.hash=x.area==='gewerbe'?'gkredite':'kredite';else render()})})();
+
+/* ---------- Steuer fürs Gewerbe ---------- */
+function renderGTax(){var el=$('#gtax-view');if(!el)return;var T=tax(),y=st.gtY||String(new Date().getFullYear()),t=today(),S=db.priv.set,dl=txDeadline(y),days=Math.round((new Date(dl)-new Date(t))/864e5);
+  var B=(db.bookings||[]).filter(function(b){return b.date&&b.date.slice(0,4)===y}),Tt=totals(B),profit=Tt.inc-Tt.out,res=profit>0?profit*S.tax/100:0,noRec=B.filter(function(b){return b.type==='ausgabe'&&!hasReceipt(b)}).length;
+  var years=[];for(var yy=new Date().getFullYear();yy>=new Date().getFullYear()-3;yy--)years.push(String(yy));
+  var kp='<div class="kpis four"><div class="kpi"><span class="label">Einnahmen '+y+'</span><span class="v">'+eur(Tt.inc)+'</span><small>'+(ku()?'Kleinunternehmerregelung, ohne Umsatzsteuer':'netto, ohne Umsatzsteuer')+'</small></div><div class="kpi"><span class="label">Ausgaben '+y+'</span><span class="v">'+eur(Tt.out)+'</span><small>was steuerlich zählt</small></div><div class="kpi profit'+(profit<0?' neg':'')+'"><span class="label">Gewinn '+y+'</span><span class="v">'+eur(profit)+'</span><small>darauf fällt Einkommensteuer an</small></div><div class="kpi"><span class="label">Rücklage ('+S.tax+' %)</span><span class="v">'+eur(res)+'</span><small>so viel besser zur Seite legen</small></div></div>';
+  var ust;
+  if(ku()){var gross=Tt.gross,pc=Math.min(100,Math.round(gross/25000*100));ust='<div class="panel"><span class="label">Umsatzsteuer · Kleinunternehmerregelung</span><p style="margin:8px 0 4px">Du stellst keine Umsatzsteuer in Rechnung und gibst keine Voranmeldungen ab.</p><div class="txbar"><i style="width:'+pc+'%"></i></div><p class="note">'+eur(gross)+' Umsatz '+y+(pc>=80?' · <b>Achtung, du näherst dich der Grenze.</b>':'')+'</p><p class="note">Grenze seit 2025: höchstens 25.000 € Umsatz im Vorjahr und 100.000 € im laufenden Jahr. Wird es mehr, gilt ab dem Folgejahr die normale Umsatzsteuer. Wer im laufenden Jahr über 100.000 € kommt, fällt sofort aus der Regelung.</p></div>'}
+  else{var Q=[0,0,0,0].map(function(){return {u:0,v:0}});B.forEach(function(b){var q=Math.floor((+b.date.slice(5,7)-1)/3);if(b.type==='einnahme')Q[q].u+=vatOf(b);else Q[q].v+=vatOf(b)});var su=Q.reduce(function(a,q){return a+q.u},0),sv=Q.reduce(function(a,q){return a+q.v},0);
+    ust='<div class="panel"><span class="label">Umsatzsteuer '+y+'</span><table class="ltab"><thead><tr><th>Quartal</th><th>eingenommen</th><th>Vorsteuer</th><th>ans Finanzamt</th></tr></thead><tbody>'+Q.map(function(q,i){return '<tr><td>Q'+(i+1)+'</td><td>'+eur(q.u)+'</td><td>− '+eur(q.v)+'</td><td><b>'+eur(q.u-q.v)+'</b></td></tr>'}).join('')+'<tr class="sum"><td>Jahr</td><td>'+eur(su)+'</td><td>− '+eur(sv)+'</td><td><b>'+eur(su-sv)+'</b></td></tr></tbody></table><p class="note">Die Umsatzsteuer gehört nicht dir, sondern dem Finanzamt. Voranmeldung jeweils bis zum 10. des Folgemonats nach dem Quartal (bzw. Monat, je nach Vorgabe des Finanzamts), über ELSTER.</p></div>'}
+  var checks=[['auto',noRec?noRec+' Ausgaben ohne Beleg':'Alle Ausgaben haben einen Beleg',!noRec,noRec?'#buchungen':''],['euer','EÜR geprüft (Auswertung)',null,'#auswertung']];
+  if(!ku())checks.push(['ustva','Alle Umsatzsteuer-Voranmeldungen abgegeben'],['ust','Umsatzsteuer-Jahreserklärung abgegeben']);
+  checks.push(['zins','Zinsen von Geschäftskrediten als Ausgabe gebucht',null,'#gkredite'],['vz','Steuer-Vorauszahlungen im Blick (10.3., 10.6., 10.9., 10.12.)'],['ksk','Falls in der KSK: Einkommensschätzung fürs nächste Jahr gemeldet (bis 1. Dezember)'],['anlage','Anlage EÜR in ELSTER übertragen'],['abgabe','Steuererklärung mit Gewinn abgeschickt 🎉']);
+  var done=checks.filter(function(c){return c[0]==='auto'?c[2]:T.checks[y+'-g-'+c[0]]}).length;
+  var ck='<div class="panel"><div class="ph" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="label">Fortschritt '+y+' · '+done+' von '+checks.length+'</span><span class="note">Abgabe bis '+deDate(dl)+(days>0?' · noch '+days+' Tage':'')+'</span></div><div class="txbar"><i style="width:'+Math.round(done/checks.length*100)+'%"></i></div><ul class="txcheck">'+checks.map(function(c){var on=c[0]==='auto'?c[2]:T.checks[y+'-g-'+c[0]];return '<li class="'+(on?'on':'')+'">'+(c[0]==='auto'?'<span class="txdot" aria-hidden="true">'+(on?'✓':'·')+'</span>':'<input type="checkbox" data-gtc="'+c[0]+'"'+(on?' checked':'')+' aria-label="'+esc(c[1])+'">')+'<span>'+esc(c[1])+(c[3]?' <a href="'+c[3]+'" class="btn link" style="font-size:.82rem">öffnen</a>':'')+'</span></li>'}).join('')+'</ul></div>';
+  var wissen='<div class="panel"><span class="label">Was gilt fürs Gewerbe? In einfach</span><div class="stack" style="gap:6px;margin-top:10px">'+[
+   ['EÜR','Einnahmen minus Ausgaben ergibt deinen Gewinn. IANES rechnet das unter Auswertung. In ELSTER heißt das Formular „Anlage EÜR“.'],
+   ['Einkommensteuer auf den Gewinn','Der Gewinn kommt zu deinem übrigen Einkommen dazu, zum Beispiel aus Jobs. Bis zum Grundfreibetrag (2026 voraussichtlich 12.348 €) fällt keine Einkommensteuer an. Darum lohnt die Rücklage oben.'],
+   ['Gewerbe oder freiberuflich?','Künstlerische und journalistische Arbeit gilt meist als freiberuflich. Dann brauchst du keinen Gewerbeschein und zahlst keine Gewerbesteuer. Für echte Gewerbe gilt ein Freibetrag von 24.500 € Gewinn im Jahr.'],
+   ['Vorauszahlungen','Nach der ersten Steuererklärung mit Gewinn setzt das Finanzamt oft Vorauszahlungen fest: am 10.3., 10.6., 10.9. und 10.12. Die Rücklage hilft, dass das nicht weh tut.'],
+   ['Künstlersozialkasse (KSK)','Selbstständige Künstler*innen und Publizist*innen können über die KSK kranken-, pflege- und rentenversichert werden. Die KSK übernimmt etwa die Hälfte der Beiträge. Bis 1. Dezember meldest du dein voraussichtliches Einkommen fürs nächste Jahr.'],
+   ['Geschäftskredite','Zinsen sind Betriebsausgaben, die Tilgung nicht. Mehr dazu unter Kredite.']].map(function(x){return '<details class="txinfo"><summary>'+x[0]+'</summary><p>'+x[1]+'</p></details>'}).join('')+'</div><p class="note" style="margin-top:12px">Orientierung, keine Steuerberatung. Bei Unsicherheit lohnt sich eine Steuerberatung.</p></div>';
+  el.innerHTML='<div class="toolbar" style="display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:18px"><label class="field"><span>Steuerjahr</span><select id="gt-year">'+years.map(function(v){return '<option'+(v===y?' selected':'')+'>'+v+'</option>'}).join('')+'</select></label></div>'+kp+'<div class="grid2" style="margin-top:20px"><div class="stack">'+ust+ck+'</div><div class="stack">'+wissen+'</div></div>';
+  $('#gt-year').addEventListener('change',function(){st.gtY=this.value;renderGTax()});
+  el.querySelectorAll('[data-gtc]').forEach(function(c){c.addEventListener('change',function(){T.checks[y+'-g-'+c.dataset.gtc]=c.checked;save();renderGTax()})})}
+
 function render(){
   renderBanners();
   var v=location.hash.slice(1)||'uebersicht';
-  if(v==='buchungen')renderBookings();else if(v==='kalender')renderCalendar();else if(v==='woche')renderWeek();else if(v==='privat')renderPrivate();else if(v==='vermoegen')renderWealth();else if(v==='jobs')renderJobs();else if(v==='anfragen')renderReqs();else if(v==='ziele')renderGoals();else if(v==='uni')renderUni();else if(v==='auswertung')renderReport();else if(v==='steuer')renderTax();else if(v==='einstellungen')renderSettings();else renderOverview();
+  if(v==='buchungen')renderBookings();else if(v==='kalender')renderCalendar();else if(v==='woche')renderWeek();else if(v==='privat')renderPrivate();else if(v==='vermoegen')renderWealth();else if(v==='jobs')renderJobs();else if(v==='anfragen')renderReqs();else if(v==='ziele')renderGoals();else if(v==='uni')renderUni();else if(v==='auswertung')renderReport();else if(v==='steuer')renderTax();else if(v==='gsteuer')renderGTax();else if(v==='kredite')renderLoans('privat');else if(v==='gkredite')renderLoans('gewerbe');else if(v==='einstellungen')renderSettings();else renderOverview();
 }
 
 /* ---------- Dialog: Buchung ---------- */
@@ -2392,14 +2567,14 @@ function renderPrivate(){
   var ms={};for(var i=0;i<12;i++)ms[addMonths(t.slice(0,7),-i)]=1;P.tx.forEach(function(x){ms[x.date.slice(0,7)]=1});ms[ym]=1;
   $('#p-month').innerHTML=Object.keys(ms).sort().reverse().map(function(k){return '<option value="'+k+'"'+(k===ym?' selected':'')+'>'+ymLabel(k)+'</option>'}).join('');
   $('#p-biz').checked=!!S.biz;$('#p-save').value=S.save?amtStr(S.save):'';$('#p-tax').value=String(S.tax);$('#p-price').value=S.price?amtStr(S.price):'';
-  var act=P.fixed.filter(function(f){return f.active}),fIn=sumBy(act.filter(function(f){return f.kind==='in'}),monthly),fOut=sumBy(act.filter(function(f){return f.kind==='out'}),monthly);
+  var act=P.fixed.filter(function(f){return f.active}),fIn=sumBy(act.filter(function(f){return f.kind==='in'}),monthly),fOut=sumBy(act.filter(function(f){return f.kind==='out'}),monthly)+loanMonthly();
   var txm=P.tx.filter(function(x){return x.date.slice(0,7)===ym}),vIn=sumBy(txm.filter(function(x){return x.kind==='in'}),function(x){return x.amount}),vOut=sumBy(txm.filter(function(x){return x.kind==='out'}),function(x){return x.amount});
   var prev=[1,2,3].map(function(n){var k=addMonths(ym,-n);return P.tx.filter(function(x){return x.kind==='out'&&x.date.slice(0,7)===k})}).filter(function(l){return l.length}),avgVar=prev.length?sumBy(prev,function(l){return sumBy(l,function(x){return x.amount})})/prev.length:vOut;
   var bm=bizMonth(ym),ba=bizAvg(ym),taxR=S.tax/100,bizNet=S.biz?(ba.profit>0?ba.profit*(1-taxR):ba.profit):0;
   var free=fIn+vIn-fOut-vOut+bizNet;
   $('#p-kpis').innerHTML=
     '<div class="kpi"><span class="label">Feste Einnahmen</span><span class="v">'+eur(fIn)+'</span><small>pro Monat aus deinen Jobs</small></div>'+
-    '<div class="kpi"><span class="label">Fixkosten</span><span class="v">'+eur(fOut)+'</span><small>pro Monat, Jahresbeiträge umgerechnet</small></div>'+
+    '<div class="kpi"><span class="label">Fixkosten</span><span class="v">'+eur(fOut)+'</span><small>pro Monat, Jahresbeiträge umgerechnet'+(loanMonthly()?', inkl. '+eur(loanMonthly())+' Kreditraten':'')+'</small></div>'+
     '<div class="kpi"><span class="label">Einmalige Ausgaben '+MONTHS[+ym.slice(5,7)-1]+'</span><span class="v">'+eur(vOut)+'</span><small>'+(prev.length?'Ø der Vormonate '+eur(avgVar):'Einkäufe, Freizeit und Co.')+'</small></div>'+
     '<div class="kpi profit'+(free<0?' neg':'')+'"><span class="label">Bleibt übrig</span><span class="v">'+eur(free)+'</span><small>'+(S.biz?'inklusive Geschäftsgewinn nach Steuerrücklage':'ohne Atelier und Journal')+'</small></div>';
   var eq='<div><span>Feste Einnahmen aus Jobs</span><span>+ '+eur(fIn)+'</span></div>'+(vIn?'<div><span>Einmalige Einnahmen im Monat</span><span>+ '+eur(vIn)+'</span></div>':'')+
@@ -2424,7 +2599,7 @@ function renderPrivate(){
   var ck=Object.keys(cats).sort(function(a,b){return cats[b]-cats[a]}),mx=ck.length?cats[ck[0]]:1;
   $('#p-cats').innerHTML=ck.length?ck.map(function(k){return '<div class="cb"><span>'+esc(POUT[k]||k)+'</span><span class="tr"><i style="width:'+(cats[k]/mx*100)+'%"></i></span><span class="v">'+eur(cats[k])+'</span></div>'}).join(''):'<p class="muted" style="font-size:.9rem">In diesem Monat noch keine Ausgaben eingetragen. Einkäufe, Freizeit, Kleidung: Alles, was nicht fest jeden Monat gleich ist, kommt hierhin.</p>';
   var sl=txm.slice().sort(function(a,b){return b.date.localeCompare(a.date)});
-  $('#p-tx').innerHTML=sl.map(function(x){return '<li><button type="button" data-ptx="'+x.id+'"><span class="when">'+deShort(x.date)+'</span><span><b>'+esc(x.title)+'</b><small>'+esc((x.kind==='in'?PIN:POUT)[x.cat]||'')+'</small></span><span class="num" style="font-family:var(--f-mono);font-size:.88rem;white-space:nowrap'+(x.kind==='out'?';color:var(--moss)':'')+'">'+(x.kind==='out'?'− ':'+ ')+eur(x.amount)+'</span></button></li>'}).join('');
+  $('#p-tx').innerHTML=sl.map(function(x){return '<li><button type="button" data-ptx="'+x.id+'"><span class="when">'+deShort(x.date)+'</span><span><b>'+esc(x.title)+'</b><small>Privat · '+esc((x.kind==='in'?PIN:POUT)[x.cat]||'')+'</small></span><span class="num" style="font-family:var(--f-mono);font-size:.88rem;white-space:nowrap'+(x.kind==='out'?';color:var(--moss)':'')+'">'+(x.kind==='out'?'− ':'+ ')+eur(x.amount)+'</span></button></li>'}).join('');
 }
 $('#p-month').addEventListener('change',function(){st.pMonth=this.value;renderPrivate()});
 $('#p-biz').addEventListener('change',function(){db.priv.set.biz=this.checked;save();renderPrivate()});
@@ -3024,8 +3199,8 @@ document.addEventListener('click',function(ev){
   if(t.dataset.ev){var e=db.events.find(function(x){return x.id===t.dataset.ev});if(e)openEvent(e);return}
   if(t.dataset.day){st.cSel=t.dataset.day;var d=parseISO(st.cSel);if(d.getMonth()!==st.cM){st.cM=d.getMonth();st.cY=d.getFullYear()}renderCalendar();return}
   var a=t.dataset.act;
-  if(a==='cleardemo'){db.bookings=db.bookings.filter(function(b){return !b.demo});db.events=db.events.filter(function(e){return !e.demo});db.plan=db.plan.filter(function(p){return !p.demo});db.priv.fixed=db.priv.fixed.filter(function(x){return !x.demo});db.priv.tx=db.priv.tx.filter(function(x){return !x.demo});db.jobs.emps=db.jobs.emps.filter(function(x){return !x.demo});db.jobs.slips=db.jobs.slips.filter(function(x){return !x.demo});db.jobs.wk=db.jobs.wk.filter(function(x){return !x.demo});db.jobs.days={};db.jobs.ho={};db.goals.todos=db.goals.todos.filter(function(x){return !x.demo});db.goals.list=db.goals.list.filter(function(x){return !x.demo});db.goals.xp=db.goals.xp.filter(function(x){return !x.demo});db.reqs=db.reqs.filter(function(x){return !x.demo});db.uni.mods=db.uni.mods.filter(function(x){return !x.demo});db.uni.programs=db.uni.programs.filter(function(x){return !x.demo});fixGoals(db);db.demo=false;save();toast('Beispieldaten gelöscht. Viel Erfolg mit deinen eigenen Büchern!');render()}
-  else if(a==='loaddemo'){var dm=demo();db.bookings=db.bookings.concat(dm.bookings);db.events=db.events.concat(dm.events);db.plan=db.plan.concat(dm.plan);db.priv.fixed=db.priv.fixed.concat(dm.priv.fixed);db.priv.tx=db.priv.tx.concat(dm.priv.tx);db.jobs.emps=db.jobs.emps.concat(dm.jobs.emps);db.jobs.slips=db.jobs.slips.concat(dm.jobs.slips);db.jobs.wk=db.jobs.wk.concat(dm.jobs.wk);Object.assign(db.jobs.days,dm.jobs.days);db.goals.todos=db.goals.todos.concat(dm.goals.todos);db.goals.list=db.goals.list.concat(dm.goals.list);db.goals.xp=db.goals.xp.concat(dm.goals.xp);db.uni.mods=db.uni.mods.concat(dm.uni.mods);db.reqs=db.reqs.concat(dm.reqs);db.uni.programs=db.uni.programs.concat(dm.uni.programs);if(!db.uni.active||db.uni.active==='alle')db.uni.active=db.uni.programs[0].id;db.demo=true;save();toast('Beispieldaten geladen');render()}
+  if(a==='cleardemo'){db.bookings=db.bookings.filter(function(b){return !b.demo});db.events=db.events.filter(function(e){return !e.demo});db.plan=db.plan.filter(function(p){return !p.demo});db.priv.fixed=db.priv.fixed.filter(function(x){return !x.demo});db.priv.tx=db.priv.tx.filter(function(x){return !x.demo});db.jobs.emps=db.jobs.emps.filter(function(x){return !x.demo});db.jobs.slips=db.jobs.slips.filter(function(x){return !x.demo});db.jobs.wk=db.jobs.wk.filter(function(x){return !x.demo});db.jobs.days={};db.jobs.ho={};db.goals.todos=db.goals.todos.filter(function(x){return !x.demo});db.goals.list=db.goals.list.filter(function(x){return !x.demo});db.goals.xp=db.goals.xp.filter(function(x){return !x.demo});db.reqs=db.reqs.filter(function(x){return !x.demo});db.uni.mods=db.uni.mods.filter(function(x){return !x.demo});db.uni.programs=db.uni.programs.filter(function(x){return !x.demo});db.loans=loans().filter(function(x){return !x.demo});fixGoals(db);db.demo=false;save();toast('Beispieldaten gelöscht. Viel Erfolg mit deinen eigenen Büchern!');render()}
+  else if(a==='loaddemo'){var dm=demo();db.bookings=db.bookings.concat(dm.bookings);db.events=db.events.concat(dm.events);db.plan=db.plan.concat(dm.plan);db.priv.fixed=db.priv.fixed.concat(dm.priv.fixed);db.priv.tx=db.priv.tx.concat(dm.priv.tx);db.jobs.emps=db.jobs.emps.concat(dm.jobs.emps);db.jobs.slips=db.jobs.slips.concat(dm.jobs.slips);db.jobs.wk=db.jobs.wk.concat(dm.jobs.wk);Object.assign(db.jobs.days,dm.jobs.days);db.goals.todos=db.goals.todos.concat(dm.goals.todos);db.goals.list=db.goals.list.concat(dm.goals.list);db.goals.xp=db.goals.xp.concat(dm.goals.xp);db.uni.mods=db.uni.mods.concat(dm.uni.mods);db.reqs=db.reqs.concat(dm.reqs);db.uni.programs=db.uni.programs.concat(dm.uni.programs);db.loans=loans().concat(dm.loans||[]);if(!db.uni.active||db.uni.active==='alle')db.uni.active=db.uni.programs[0].id;db.demo=true;save();toast('Beispieldaten geladen');render()}
   else if(a==='showmissing'){st.bMiss=true;st.bYear=location.hash==='#auswertung'?st.rYear:st.oYear;st.bMonth='alle';location.hash='buchungen'}
   else if(a==='backup')exportBackup();
   else if(a==='importmerge')mergeImport();
