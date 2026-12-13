@@ -599,7 +599,7 @@ function bell(){try{var ac=new (window.AudioContext||window.webkitAudioContext)(
 function drawStarter(finished){var el=$('#starter');if(!el){el=document.createElement('div');el.id='starter';document.body.appendChild(el)}
   if(!STR.on&&!finished){el.remove();return}var mm=String(Math.floor(STR.left/60)).padStart(2,'0')+':'+String(STR.left%60).padStart(2,'0'),pc=STR.total?(1-STR.left/STR.total)*100:100;
   el.innerHTML=finished?'<span class="seal" lang="ja" aria-hidden="true">了</span><span class="sttask"><b>Geschafft: '+esc(STR.task)+'</b><small>Du bist drin. Weitermachen?</small></span><button type="button" data-st="more25">25 Min. weiter</button><button type="button" data-st="pause">Kurze Pause</button><button type="button" data-st="done">Fertig</button>'
-    :'<span class="stbar"><i style="width:'+pc+'%"></i></span><span class="sttask"><b>'+esc(STR.task)+'</b><small>Starter läuft</small></span><b class="sttime">'+mm+'</b><button type="button" data-st="plus">+5</button><button type="button" data-st="fokus">Fokus-Raum</button><button type="button" data-st="stop" aria-label="Beenden">×</button>';
+    :'<span class="stbar"><i style="width:'+pc+'%"></i></span><span class="sttask"><b>'+esc(STR.task)+'</b><small>Starter läuft</small></span><b class="sttime">'+mm+'</b><button type="button" data-st="plus">+5</button><button type="button" data-st="stop" aria-label="Beenden">×</button>';
   el.onclick=function(ev){var b=ev.target.closest('[data-st]');if(!b)return;var a=b.dataset.st;
     if(a==='plus'){STR.left+=300;STR.total+=300;drawStarter()}
     else if(a==='fokus'){go('studium','fokus')}
