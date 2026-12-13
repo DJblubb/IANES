@@ -419,13 +419,19 @@ input:focus,select:focus{outline:2px solid var(--ink);outline-offset:-1px}
 body.fullfocus .rail{display:none!important}body.fullfocus{grid-template-columns:1fr!important}body.fullfocus main{width:100vw}
 .ckint.todo li{display:flex;align-items:center}.ckint.todo li>button:first-child{flex:1}.tdx{all:unset;cursor:pointer;opacity:0;padding:0 8px;color:var(--ink-soft);font-size:1rem}.ckint.todo li:hover .tdx{opacity:1}.late{color:var(--shu);font-size:.74rem}
 
-.geld .g-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.g-demo{font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);border:1px dashed var(--line);padding:2px 7px}
+.geld .g-head,.ziele .g-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.g-demo{font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);border:1px dashed var(--line);padding:2px 7px}
 .g-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.g-row>div{min-width:0}.g-row small{display:block;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}.g-row b{display:block;font-family:var(--f-display);font-size:1.45rem;font-weight:600;margin-top:2px;white-space:nowrap}.g-free b{color:var(--moss)}.g-free.neg b{color:var(--shu-2)}
 .g-bar{height:6px;background:var(--paper-2);margin:12px 0 4px;overflow:hidden}.g-bar i{display:block;height:100%;background:var(--ink)}.g-bar.gold i{background:var(--gold)}.g-sub{font-size:.78rem;color:var(--ink-soft);margin:2px 0 0}
 .g-add{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.g-add input{font:inherit;font-size:.9rem;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 10px;min-width:0}#g-amt{flex:0 0 110px}#g-what{flex:1 1 160px}.g-add .btn{margin-left:0}
 .g-last{list-style:none;margin:10px 0 0;padding:0;font-size:.85rem}.g-last li{display:flex;gap:10px;align-items:baseline;padding:5px 0 5px 10px;border-top:1px solid var(--line);box-shadow:inset 3px 0 0 var(--moss)}.g-last li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.g-last small{color:var(--ink-soft)}
 .g-save{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}.g-save p{margin:4px 0 0}.g-links{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.g-links .btn{margin-left:0}
 @media (max-width:520px){.g-row b{font-size:1.1rem}}
+
+.ziele .z-empty{font-family:var(--f-display);font-weight:500;font-size:1.4rem;margin:8px 0 4px}
+.z-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 22px}.z-list li{display:flex;gap:12px;min-width:0;padding-top:12px;border-top:1px solid var(--line)}
+.z-k{font-family:var(--f-display);font-size:1.6rem;line-height:1;color:var(--shu)}.z-b{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.z-b b{font-family:var(--f-display);font-size:1.15rem;font-weight:600}.z-b em{font-family:var(--f-display);font-size:.92rem;color:var(--ink-soft)}.z-b small{font-size:.76rem;color:var(--ink-soft)}.z-b .g-bar{margin:6px 0 2px}
+.z-wk{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:.82rem;flex-wrap:wrap}.z-wk span:nth-child(2){flex:1;min-width:0}.z-wk .btn{margin-left:0}.z-d{display:flex;gap:3px}.z-d i{width:9px;height:9px;border-radius:50%;border:1px solid var(--ink-soft)}.z-d i.on{background:var(--moss);border-color:var(--moss)}
+.z-rev{all:unset;cursor:pointer;align-self:flex-start;margin-top:6px;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--shu);border:1px solid var(--shu);padding:3px 8px}
 </style>
 </head>
 <body>
@@ -452,6 +458,7 @@ body.fullfocus .rail{display:none!important}body.fullfocus{grid-template-columns
     <header class="hhead rise"><div><span class="label" id="h-date"></span><h1 id="h-hi">Willkommen</h1></div><div class="hside"><div class="sekki" id="sekki"></div><div id="seasonbox"></div></div></header>
     <div class="hvoice rise" style="animation-delay:.03s"><button type="button" class="hv-mic" id="hv-mic" title="Sprechen (Diktat)" aria-label="Spracheingabe starten"><span class="hv-btn"><svg class="hv-enso" viewBox="0 0 100 100" aria-hidden="true"><path d="M78 22C64 8 36 8 22 24 8 40 10 66 28 80c18 14 46 12 60-6 10-13 10-30 3-42" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg><svg class="hv-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span><span class="hv-lab"><b>Sprechen</b><small lang="ja">声</small></span></button><input id="hv-in" type="text" autocomplete="off" placeholder="Oder tippen: „Freitag 15 Uhr Zahnarzt“, „heute 30 Min. Yoga gemacht“ …" aria-label="Schnell eintragen"><kbd class="kb-quick"></kbd></div>
     <div class="dayrow rise" style="animation-delay:.06s"><div id="daybox"></div><div id="workbox"></div></div>
+    <div class="rise" id="zielbox" style="animation-delay:.08s;margin-bottom:22px"></div>
     <div class="rise" id="geldbox" style="animation-delay:.1s;margin-bottom:34px"></div>
     <div class="rise" style="animation-delay:.14s"><button type="button" class="teaser" id="teaser"></button><div id="today" hidden></div></div>
     <div class="inspo rise" style="animation-delay:.2s"><div class="card streak" id="streak"></div><figure class="quote" id="quote" style="margin:0"></figure><div class="card kanji" id="kanji"></div></div>
@@ -695,11 +702,32 @@ function renderGeld(){var box=$('#geldbox');if(!box)return;var B=get(GKEY);
     B2.priv.tx=B2.priv.tx||[];B2.priv.tx.push({id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:gIso(new Date()),kind:'out',amount:a,title:w||'Ausgabe',cat:cat});B2.updated=new Date().toISOString();
     localStorage.setItem(GKEY,JSON.stringify(B2));try{if(frames.buero)frames.buero.contentWindow.location.reload()}catch(_){}
     toast(gEur2(a)+' eingetragen');renderGeld()}}
+/* ---------- Ziele · 道 (aus IANES Büro) ---------- */
+function zMon(){var d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return gIso(d)}
+function zDue(g){if(g.doneAt)return false;var last=(g.reviews||[]).slice(-1)[0],from=last?last.date:(g.created||'');if(!from)return true;return (new Date(gIso(new Date()))-new Date(from))/864e5>=(+g.rev||7)}
+var ZK={atelier:'芸',journal:'記',job:'職',uni:'学',privat:'心'};
+function renderZiele(){var box=$('#zielbox');if(!box)return;var B=get(GKEY);
+  var G=B&&B.goals&&B.goals.list||[],open=G.filter(function(g){return !g.doneAt}).sort(function(a,b){return (+a.prio||2)-(+b.prio||2)||String(b.created||'').localeCompare(String(a.created||''))}),done=G.length-open.length,mon=zMon();
+  if(!B){box.innerHTML='';return}
+  if(!open.length){box.innerHTML='<div class="card ziele"><span class="label">Deine Ziele · 道</span><h3 class="z-empty">Was willst du '+(new Date().getMonth()>=9?new Date().getFullYear()+1:new Date().getFullYear())+' erreichen?</h3><p class="note">Ein paar Fragen, und dein Ziel steht hier jeden Tag vor dir.'+(done?' '+done+(done===1?' Ziel hast du schon erreicht.':' Ziele hast du schon erreicht.'):'')+'</p><button type="button" class="btn small" data-zgo="1">Ziel anlegen</button></div>';box.querySelector('[data-zgo]').onclick=function(){go('buero','ziele')};return}
+  var h='<div class="card ziele"><div class="g-head"><span class="label">Deine Ziele · 道</span>'+(B.demo?'<span class="g-demo">Beispieldaten</span>':'')+'</div><ul class="z-list">'+open.slice(0,6).map(function(g){var ms=g.ms||[],p=ms.length?Math.round(ms.filter(function(m){return m.done}).length/ms.length*100):0,n=((g.log||{})[mon])||0,N=+g.wkn||1,nx=ms.find(function(m){return !m.done&&(!m.parent||(ms.find(function(z){return z.id===m.parent})||{done:true}).done)}),dots='';
+      if(g.wk)for(var i=0;i<Math.max(N,n);i++)dots+='<i class="'+(i<n?'on':'')+'"></i>';
+      return '<li><span class="z-k" lang="ja" aria-hidden="true">'+(ZK[g.area]||'道')+'</span><div class="z-b"><b>'+esc(g.title)+'</b>'+(g.why?'<em>'+esc(g.why.length>110?g.why.slice(0,108)+'…':g.why)+'</em>':'')+
+        '<div class="g-bar"><i style="width:'+p+'%"></i></div><small>'+p+' % der Etappen'+(nx?' · nächster Schritt: '+esc(nx.title):'')+(g.due&&/^\d{4}-\d{2}$/.test(g.due)?' · bis '+['Jan.','Feb.','März','Apr.','Mai','Juni','Juli','Aug.','Sep.','Okt.','Nov.','Dez.'][+g.due.slice(5,7)-1]+' '+g.due.slice(0,4):'')+'</small>'+
+        (g.wk?'<div class="z-wk'+(n>=N?' full':'')+'"><span class="z-d" aria-hidden="true">'+dots+'</span><span>'+esc(g.wk)+' · '+n+'/'+N+' diese Woche</span><button type="button" class="btn small'+(n>=N?' ghost':'')+'" data-zwk="'+esc(g.id)+'">+1</button></div>':'')+
+        (zDue(g)?'<button type="button" class="z-rev" data-zrev="1">Rückblick fällig</button>':'')+'</div></li>'}).join('')+'</ul>'+
+    (open.length>6?'<p class="g-sub">und '+(open.length-6)+' weitere</p>':'')+'<div class="g-links"><button type="button" class="btn ghost small" data-zgo="1">Alle Ziele</button>'+(done?'<span class="g-sub" style="align-self:center">達成 '+done+' erreicht</span>':'')+'</div></div>';
+  box.innerHTML=h;
+  box.querySelectorAll('[data-zgo],[data-zrev]').forEach(function(b){b.onclick=function(){go('buero','ziele')}});
+  box.querySelectorAll('[data-zwk]').forEach(function(b){b.onclick=function(){var B2=get(GKEY);if(!B2||!B2.goals)return;var g=B2.goals.list.find(function(x){return x.id===b.dataset.zwk});if(!g)return;
+    var k=zMon();g.log=g.log||{};g.log[k]=(g.log[k]||0)+1;B2.goals.xp=B2.goals.xp||[];B2.goals.xp.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),ref:g.id+'|wk|'+Date.now(),area:g.area,xp:10,what:'Wochenschritt: '+g.title,t:new Date().toISOString()});B2.updated=new Date().toISOString();
+    localStorage.setItem(GKEY,JSON.stringify(B2));try{if(frames.buero)frames.buero.contentWindow.location.reload()}catch(_){}
+    var N=+g.wkn||1;toast(g.log[k]===N?'Wochenziel geschafft! '+N+' von '+N+' ✦':'+1 · '+g.log[k]+' von '+N+' diese Woche');renderZiele()}})}
 function home(){var d=new Date(),h=d.getHours();$('#sky').style.setProperty('--tint',tint());
   $('#h-date').textContent=WD[d.getDay()]+', '+d.getDate()+'. '+MON[d.getMonth()]+' '+d.getFullYear();
   $('#h-hi').innerHTML=(h<5?'Gute Nacht':h<11?'Guten Morgen':h<17?'Schönen Tag':h<22?'Guten Abend':'Gute Nacht')+'<em>.</em>';
   var sk=sekki();$('#sekki').innerHTML=sk?'<span class="k" lang="ja">'+sk[2]+'</span><span><span class="label">Jahreszeit · '+esc(sk[3])+'</span><b>'+esc(sk[4])+'</b></span>':'';
-  renderCk();try{renderGeld()}catch(e){}if(window.ianesSeason&&!$('#seasonbox').firstChild)window.ianesSeason.figure($('#seasonbox'));renderQuote();renderKanji();renderStreak();
+  renderCk();try{renderZiele()}catch(e){}try{renderGeld()}catch(e){}if(window.ianesSeason&&!$('#seasonbox').firstChild)window.ianesSeason.figure($('#seasonbox'));renderQuote();renderKanji();renderStreak();
   var T=[],t=iso(d),S=get('ianes-bridge-studium-v1'),F=get('ianes-bridge-v1'),Hb=get('ianes-hobbys-v1'),P=get('ianes-bridge-post-v1');
   function top(id,lab){var a=APPS.filter(function(x){return x.id===id})[0];return '<span class="top"><img src="'+a.img+'" alt=""><span class="label">'+lab+'</span></span>'}
   if(S)T.push('<button class="tcard" type="button" data-go="studium">'+top('studium','Studium')+'<span class="v">'+(S.due?S.due+(S.due===1?' Karte fällig':' Karten fällig'):'Nichts fällig')+'</span><span class="note">'+(S.streak?S.streak+(S.streak===1?' Tag':' Tage')+' Lernserie':'Heute schon gelernt?')+'</span></button>');

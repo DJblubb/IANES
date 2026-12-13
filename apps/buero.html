@@ -608,6 +608,15 @@ footer.foot .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:
 #p-tx li>button,#p-fixed .fixlist li>button{box-shadow:inset 4px 0 0 var(--moss);padding-left:14px}
 .lcard.ar-privat,.lcard.ar-gewerbe{border-left:4px solid var(--arc)}.lcard.ar-gewerbe{--arc:var(--shu)}
 .arleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.78rem;color:var(--ink-soft);margin:0 0 10px}.arleg span{display:inline-flex;align-items:center;gap:6px}.arleg i{width:4px;height:14px;background:var(--arc)}
+
+/* Ziel-Fragebogen */
+.gq-top{margin-bottom:6px}.gq-bar{height:3px;background:var(--paper-2);margin:8px 0}.gq-bar i{display:block;height:100%;background:var(--ink);transition:width .25s}
+.gq-dots{display:flex;gap:6px}.gq-dots button{all:unset;width:9px;height:9px;border-radius:50%;border:1px solid var(--ink-soft);cursor:pointer}.gq-dots button.past{background:var(--ink-soft)}.gq-dots button.on{background:var(--shu);border-color:var(--shu)}
+.gq-step{display:flex;flex-direction:column;gap:12px;min-height:240px}.gq-k{font-family:var(--f-display);font-size:2.2rem;line-height:1;color:var(--shu);margin-top:10px}.gq-step h4{font-family:var(--f-display);font-weight:500;font-size:clamp(1.3rem,3.5vw,1.7rem);margin:0;text-wrap:balance}.gq-step>.note{margin:0;max-width:60ch}
+.gq-sum{border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:8px}.gq-sum h5{font-family:var(--f-display);font-weight:500;font-size:1.25rem;margin:2px 0}.gq-sum div span{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}.gq-sum div p{margin:2px 0 0}
+.gmeta{margin:0;font-size:.9rem}.gmeta b{font-weight:600;margin-right:4px}
+.gwk{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);padding:10px 12px}.gwk>div{display:flex;flex-direction:column;gap:3px;min-width:0}.gwk.full{border-color:var(--moss)}.gwk-d{display:flex;gap:4px}.gwk-d i{width:10px;height:10px;border-radius:50%;border:1px solid var(--ink-soft)}.gwk-d i.on{background:var(--moss);border-color:var(--moss)}
+.grevf{border:1px dashed var(--ink-soft);padding:12px;display:flex;flex-direction:column;gap:10px}.grevf p{margin:0}.glast{margin:0}
 </style>
 
 <link rel="stylesheet" href="../web-app.css">
@@ -1301,21 +1310,39 @@ footer.foot .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:
 <dialog id="dlg-gl" aria-labelledby="dlg-gl-title">
   <form id="f-gl" method="dialog" novalidate>
     <div class="dlg-head"><h3 id="dlg-gl-title"><span class="kanji" lang="ja" aria-hidden="true">道</span><span id="dlg-gl-ttl">Ziel</span></h3><button class="x" type="button" data-close aria-label="Schließen">×</button></div>
-    <div class="dlg-body">
-      <label class="field"><span>Dein Ziel</span><input type="text" id="gl-title" placeholder="z. B. Yoga-Lehrerin werden" autocomplete="off" required></label>
-      <div class="f3">
-        <label class="field"><span>Bereich</span><select id="gl-area"></select></label>
-        <label class="field"><span>Priorität</span><select id="gl-prio"><option value="1">Hoch</option><option value="2">Mittel</option><option value="3">Niedrig</option></select></label>
-        <label class="field"><span>Bis wann? (optional)</span><input type="month" id="gl-due"></label>
-      </div>
-      <label class="field"><span>Warum ist dir das wichtig? (optional)</span><textarea id="gl-why" rows="2" placeholder="Hilft an Tagen, an denen die Motivation fehlt."></textarea></label>
+    <div class="dlg-body gq">
+      <div class="gq-top"><span class="label" id="gq-count">Frage 1 von 8</span><div class="gq-bar"><i></i></div><div class="gq-dots" id="gq-dots"></div></div>
+      <div class="gq-step" data-step="0"><span class="gq-k" lang="ja" aria-hidden="true">目</span><h4>Was willst du erreichen?</h4><p class="note">Ein Satz, so klar, dass du es einer Freundin erklären könntest. Lieber wenige Ziele, die du wirklich willst, als viele halbe.</p>
+        <label class="field"><span>Dein Ziel</span><input type="text" id="gl-title" placeholder="z. B. Yoga-Lehrerin werden" autocomplete="off" required></label>
+        <div class="f3">
+          <label class="field"><span>Bereich</span><select id="gl-area"></select></label>
+          <label class="field"><span>Wie wichtig?</span><select id="gl-prio"><option value="1">Hoch</option><option value="2">Mittel</option><option value="3">Niedrig</option></select></label>
+          <label class="field"><span>Bis wann?</span><input type="month" id="gl-due"></label>
+        </div></div>
+      <div class="gq-step" data-step="1" hidden><span class="gq-k" lang="ja" aria-hidden="true">測</span><h4>Woran merkst du, dass du es geschafft hast?</h4><p class="note">Mach es überprüfbar. Nicht „fitter werden“, sondern „10 km am Stück laufen“. Nicht „mehr verkaufen“, sondern „jeden Monat 4 Termine“.</p>
+        <label class="field"><span>Geschafft, wenn …</span><textarea id="gl-measure" rows="2" placeholder="z. B. ich das Zertifikat in der Hand halte und meine erste eigene Stunde gebe"></textarea></label></div>
+      <div class="gq-step" data-step="2" hidden><span class="gq-k" lang="ja" aria-hidden="true">心</span><h4>Warum ist dir das wirklich wichtig?</h4><p class="note">Frag ruhig dreimal „und warum?“. Der tiefste Grund trägt dich durch die Tage ohne Motivation.</p>
+        <label class="field"><span>Weil …</span><textarea id="gl-why" rows="3" placeholder="Was ändert sich in deinem Leben, wenn du es erreicht hast?"></textarea></label>
+        <label class="field"><span>Wer bist du, wenn du es erreicht hast?</span><input type="text" id="gl-who" placeholder="Ich bin jemand, der … z. B. auf sich und den eigenen Körper hört" autocomplete="off"></label></div>
+      <div class="gq-step" data-step="3" hidden><span class="gq-k" lang="ja" aria-hidden="true">代</span><h4>Was ist es dir wert?</h4><p class="note">Jedes Ja ist ein Nein zu etwas anderem. Wenn du jetzt entscheidest, was weichen darf, musst du es nicht jeden Abend neu entscheiden.</p>
+        <label class="field"><span>Dafür lasse ich weg oder gebe weniger Zeit für …</span><textarea id="gl-cost" rows="2" placeholder="z. B. Serien unter der Woche, ein zweites Hobby für dieses Jahr"></textarea></label></div>
+      <div class="gq-step" data-step="4" hidden><span class="gq-k" lang="ja" aria-hidden="true">障</span><h4>Stell dir vor, es ist vorbei und es hat nicht geklappt.</h4><p class="note">Was war der Grund? Sei ehrlich mit dir. Wer Hindernisse vorher kennt, stolpert seltener darüber.</p>
+        <label class="field"><span>Was mich aufhalten könnte</span><textarea id="gl-obst" rows="2" placeholder="z. B. Prüfungsphase, ich verliere nach zwei Wochen die Lust, zu wenig Geld"></textarea></label>
+        <label class="field"><span>Mein Plan dafür: Wenn …, dann …</span><textarea id="gl-ifthen" rows="2" placeholder="z. B. Wenn ich keine Lust habe, dann mache ich nur 10 Minuten."></textarea></label></div>
+      <div class="gq-step" data-step="5" hidden><span class="gq-k" lang="ja" aria-hidden="true">習</span><h4>Was tust du jede Woche dafür?</h4><p class="note">Das Ergebnis kannst du nicht direkt steuern, dein Tun schon. Wähl etwas Kleines, das du auch in einer schlechten Woche schaffst.</p>
+        <div class="f2"><label class="field"><span>Jede Woche …</span><input type="text" id="gl-wk" placeholder="z. B. Yoga üben, 30 Minuten" autocomplete="off"></label>
+        <label class="field"><span>Wie oft pro Woche?</span><input type="number" id="gl-wkn" min="1" max="14" value="3"></label></div></div>
+      <div class="gq-step" data-step="6" hidden><span class="gq-k" lang="ja" aria-hidden="true">段</span><h4>Welche Etappen liegen auf dem Weg?</h4><p class="note">Zerleg das große Ziel in Schritte, bis der erste so klein ist, dass du heute anfangen kannst.</p>
       <div class="field"><span>Schritte auf dem Weg</span>
         <small>Bei „nach:“ wählst du, welcher Schritt vorher geschafft sein muss. So entsteht dein Skill-Baum.</small>
         <div class="stack" style="gap:8px;margin-top:6px" id="gl-ms"></div>
         <div><button class="btn ghost small" type="button" id="gl-addms">+ Schritt</button></div>
-      </div>
+      </div></div>
+      <div class="gq-step" data-step="7" hidden><span class="gq-k" lang="ja" aria-hidden="true">省</span><h4>Wie oft schaust du zurück?</h4><p class="note">Ziele scheitern selten an einem Tag, sondern an Wochen, in denen keiner hinschaut. Ein kurzer Check hält dich auf Kurs.</p>
+        <label class="field"><span>Rückblick</span><select id="gl-rev"><option value="7">jede Woche</option><option value="14">alle zwei Wochen</option><option value="30">einmal im Monat</option></select></label>
+        <div class="gq-sum" id="gq-sum"></div></div>
     </div>
-    <div class="dlg-foot"><div id="gl-delwrap"><span></span></div><div class="row"><button class="btn ghost" type="button" data-close>Abbrechen</button><button class="btn" type="submit">Speichern</button></div></div>
+    <div class="dlg-foot"><div id="gl-delwrap"><span></span></div><div class="row"><button class="btn ghost" type="button" id="gq-prev">Zurück</button><button class="btn ghost" type="button" id="gq-next">Weiter</button><button class="btn" type="submit" id="gq-save">Speichern</button></div></div>
   </form>
 </dialog>
 
@@ -2263,6 +2290,29 @@ function renderGTax(){var el=$('#gtax-view');if(!el)return;var T=tax(),y=st.gtY|
   $('#gt-year').addEventListener('change',function(){st.gtY=this.value;renderGTax()});
   el.querySelectorAll('[data-gtc]').forEach(function(c){c.addEventListener('change',function(){T.checks[y+'-g-'+c.dataset.gtc]=c.checked;save();renderGTax()})})}
 
+/* Ziel-Fragebogen */
+var GQ_N=8,gqStep=0;
+function gqSummary(){var v=function(id){return $(id).value.trim()},row=function(k,t){return t?'<div><span>'+k+'</span><p>'+esc(t)+'</p></div>':''};
+  $('#gq-sum').innerHTML='<span class="label">Dein Ziel auf einen Blick</span><h5>'+esc(v('#gl-title')||'…')+'</h5>'+row('Geschafft, wenn',v('#gl-measure'))+row('Warum',v('#gl-why'))+row('Ich bin jemand, der',v('#gl-who').replace(/^ich bin jemand,? der\s*/i,''))+row('Dafür lasse ich weg',v('#gl-cost'))+row('Wenn es schwierig wird',v('#gl-ifthen'))+row('Jede Woche',v('#gl-wk')?v('#gl-wk')+' · '+(+v('#gl-wkn')||1)+'× pro Woche':'')+'<p class="note">Speichern ist dein Versprechen an dich selbst. 約束</p>'}
+function gqShow(n){gqStep=Math.max(0,Math.min(GQ_N-1,n));$$('#f-gl .gq-step').forEach(function(s){s.hidden=+s.dataset.step!==gqStep});$('#f-gl .gq-bar i').style.width=((gqStep+1)/GQ_N*100)+'%';$('#gq-count').textContent='Frage '+(gqStep+1)+' von '+GQ_N;
+  $('#gq-dots').innerHTML=Array.apply(null,Array(GQ_N)).map(function(_,i){return '<button type="button" data-gqd="'+i+'" class="'+(i===gqStep?'on':i<gqStep?'past':'')+'" aria-label="Zu Frage '+(i+1)+'"></button>'}).join('');
+  $('#gq-prev').hidden=gqStep===0;$('#gq-next').hidden=gqStep===GQ_N-1;if(gqStep===GQ_N-1)gqSummary();var f=$('#f-gl .gq-step:not([hidden]) input[type=text], #f-gl .gq-step:not([hidden]) textarea');if(f)setTimeout(function(){f.focus()},40)}
+function gqGo(d){if(d>0&&gqStep===0&&!$('#gl-title').value.trim()){$('#gl-title').focus();toast('Bitte gib deinem Ziel einen Namen');return}gqShow(gqStep+d)}
+$('#gq-next').addEventListener('click',function(){gqGo(1)});$('#gq-prev').addEventListener('click',function(){gqGo(-1)});
+$('#gq-dots').addEventListener('click',function(ev){var b=ev.target.closest('[data-gqd]');if(!b)return;if(!$('#gl-title').value.trim()&&+b.dataset.gqd>0){toast('Bitte gib deinem Ziel zuerst einen Namen');return}gqShow(+b.dataset.gqd)});
+$('#f-gl').addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target.tagName==='INPUT'&&!ev.target.closest('#gl-ms')&&gqStep<GQ_N-1){ev.preventDefault();gqGo(1)}});
+/* Wochenschritt und Rückblick */
+function gWeek(g){return ((g.log||{})[monday(today())])||0}
+function gRevDue(g){if(g.doneAt)return false;var last=(g.reviews||[]).slice(-1)[0],from=last?last.date:(g.created||'');if(!from)return true;return (parseISO(today())-parseISO(from))/864e5>=(+g.rev||7)}
+var GREV={kurs:['順','auf Kurs'],wackel:['揺','wackelig'],weg:['迷','vom Weg abgekommen']};
+function gWkAdd(g){g.log=g.log||{};var k=monday(today());g.log[k]=(g.log[k]||0)+1;addXP(g.id+'|wk|'+Date.now(),g.area,10,'Wochenschritt: '+g.title);var N=+g.wkn||1;if(g.log[k]===N)setTimeout(function(){toast('Wochenziel geschafft! '+N+' von '+N+' ✦')},1400);save();render()}
+function gRevForm(g){var el=$('#grev-'+g.id);if(!el)return;if(el.innerHTML){el.innerHTML='';return}
+  el.innerHTML='<div class="grevf"><span class="label">Rückblick · '+deDate(today())+'</span><p>Wie läuft es mit diesem Ziel?</p><div class="seg">'+Object.keys(GREV).map(function(k,i){return '<label><input type="radio" name="grev-'+g.id+'" value="'+k+'"'+(i===0?' checked':'')+'><span>'+GREV[k][0]+' '+GREV[k][1]+'</span></label>'}).join('')+'</div><label class="field"><span>Was lief gut, was änderst du nächste Woche?</span><textarea rows="2" data-grevt="'+g.id+'"></textarea></label><button class="btn small" type="button" data-grevsave="'+g.id+'">Rückblick speichern</button></div>'}
+function gRevSave(g){var r=$('input[name="grev-'+g.id+'"]:checked'),t=$('[data-grevt="'+g.id+'"]');g.reviews=g.reviews||[];g.reviews.push({date:today(),state:r?r.value:'kurs',note:t?t.value.trim():''});addXP(g.id+'|rev|'+today(),g.area,20,'Rückblick: '+g.title);save();
+  setTimeout(function(){toast(r&&r.value==='weg'?'Gut, dass du hinschaust. Neu anfangen ist Teil des Weges.':r&&r.value==='wackel'?'Ehrlich hinschauen ist der halbe Weg.':'Weiter so. Schritt für Schritt.')},1400);render()}
+document.addEventListener('click',function(ev){var t=ev.target.closest('[data-gwk],[data-grev],[data-grevsave]');if(!t)return;var id=t.dataset.gwk||t.dataset.grev||t.dataset.grevsave,g=db.goals.list.find(function(x){return x.id===id});if(!g)return;
+  if(t.dataset.gwk)gWkAdd(g);else if(t.dataset.grev)gRevForm(g);else gRevSave(g)});
+
 function render(){
   renderBanners();
   var v=location.hash.slice(1)||'uebersicht';
@@ -2864,10 +2914,13 @@ function goalCard(g){
   function tree(k){var l=ch[k];if(!l)return '';return '<ul>'+l.map(function(m){var s=m.done?'done':msUnlocked(g,m)?'open':'locked';return '<li><button type="button" class="ab node '+s+(m.id===nx?' next':'')+'" data-node="'+g.id+'|'+m.id+'" aria-label="'+esc(m.title)+(m.done?', geschafft':s==='locked'?', noch gesperrt':'')+'"><span class="c">'+(m.done?'✓':'')+'</span><span>'+esc(m.title)+(m.id===nx?'<small>nächster Schritt · +50 XP</small>':m.done&&m.doneAt?'<small style="color:var(--ink-soft)">geschafft am '+deDate(m.doneAt)+'</small>':'')+'</span></button>'+tree(m.id)+'</li>'}).join('')+'</ul>'}
   var tds=db.goals.todos.filter(function(x){return x.goalId===g.id&&!x.done});
   return '<article class="goal'+(g.doneAt?' achieved':'')+'"><header><span class="kanji" lang="ja" aria-hidden="true">'+GK[g.area]+'</span><div><b>'+esc(g.title)+'</b><small><span class="chip '+g.area+'">'+AREAS[g.area]+'</span><span class="prio p'+g.prio+'">'+PRIO[g.prio]+'</span>'+(g.due?'<span>bis '+dueLabel(g.due)+'</span>':'')+'</small></div><svg class="ring" viewBox="0 0 64 64" role="img" aria-label="'+pc+' Prozent geschafft"><circle cx="32" cy="32" r="26" class="bg"/><circle cx="32" cy="32" r="26" class="fg" stroke-dasharray="'+(C*p).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 32 32)"/><text x="32" y="36" text-anchor="middle">'+pc+'%</text></svg></header>'+
-    (g.why?'<p class="why">'+esc(g.why)+'</p>':'')+(g.doneAt?'<div class="tassei"><span class="seal big" lang="ja">達成</span><span><b style="color:var(--ink)">Erreicht</b><br>am '+deDate(g.doneAt)+'. Tassei heißt Vollendung.</span></div>':'')+
+    (g.why?'<p class="why">'+esc(g.why)+'</p>':'')+(g.measure?'<p class="gmeta"><b>Geschafft, wenn</b> '+esc(g.measure)+'</p>':'')+(g.who?'<p class="gmeta"><b>Ich bin jemand, der</b> '+esc(g.who.replace(/^ich bin jemand,? der\s*/i,''))+'</p>':'')+
+    (g.wk&&!g.doneAt?(function(){var n=gWeek(g),N=+g.wkn||1,d='';for(var i=0;i<Math.max(N,n);i++)d+='<i class="'+(i<n?'on':'')+'"></i>';return '<div class="gwk'+(n>=N?' full':'')+'"><div><span class="label">Diese Woche · '+n+' von '+N+'</span><b>'+esc(g.wk)+'</b><span class="gwk-d" aria-hidden="true">'+d+'</span></div><button class="btn small'+(n>=N?' ghost':'')+'" type="button" data-gwk="'+g.id+'">+1 geschafft</button></div>'})():'')+
+    (g.obst||g.ifthen||g.cost?'<details class="txinfo gplan"><summary>Dein Plan für schwierige Tage</summary>'+(g.obst?'<p><b>Was dich aufhalten könnte:</b> '+esc(g.obst)+'</p>':'')+(g.ifthen?'<p><b>Dann:</b> '+esc(g.ifthen)+'</p>':'')+(g.cost?'<p><b>Dafür lässt du weg:</b> '+esc(g.cost)+'</p>':'')+'</details>':'')+(g.doneAt?'<div class="tassei"><span class="seal big" lang="ja">達成</span><span><b style="color:var(--ink)">Erreicht</b><br>am '+deDate(g.doneAt)+'. Tassei heißt Vollendung.</span></div>':'')+
     '<div class="tree">'+(ms.length?tree('_'):'<p class="muted" style="font-size:.88rem">Noch keine Schritte. Bearbeite das Ziel und leg Meilensteine an.</p>')+'</div>'+
     (tds.length?'<div class="gtodos"><span class="label">Offene To-dos dazu</span><ul class="todos">'+tds.map(todoItem).join('')+'</ul></div>':'')+
-    '<footer><button class="btn small ghost" type="button" data-goal="'+g.id+'">Bearbeiten</button><button class="btn small ghost" type="button" data-new="todo" data-gid="'+g.id+'">+ To-do dazu</button></footer></article>';
+    ((g.reviews||[]).length?(function(){var r=g.reviews[g.reviews.length-1];return '<p class="glast note">Letzter Rückblick '+deDate(r.date)+': '+GREV[r.state][0]+' '+GREV[r.state][1]+(r.note?' · „'+esc(r.note)+'“':'')+'</p>'})():'')+'<div id="grev-'+g.id+'"></div>'+
+    '<footer>'+(g.doneAt?'':'<button class="btn small'+(gRevDue(g)?'':' ghost')+'" type="button" data-grev="'+g.id+'">Rückblick'+(gRevDue(g)?' · fällig':'')+'</button>')+'<button class="btn small ghost" type="button" data-goal="'+g.id+'">Bearbeiten</button><button class="btn small ghost" type="button" data-new="todo" data-gid="'+g.id+'">+ To-do dazu</button></footer></article>';
 }
 function toggleTodo(x){if(x.done){x.done=false;x.doneAt='';dropXP(x.id)}else{x.done=true;x.doneAt=today();var early=x.due&&today()<=x.due;addXP(x.id,x.area,(PXP[x.prio]||10)+(early?10:0),'„'+x.title+'“ erledigt'+(early?', pünktlich':''))}save();render()}
 function toggleMs(g,m){
@@ -2902,11 +2955,11 @@ $('#gl-ms').addEventListener('click',function(ev){var i=ev.target.dataset.msdel;
 $('#gl-addms').addEventListener('click',function(){var last=msWork[msWork.length-1];msWork.push({id:uid(),title:'',parent:last?last.id:'',done:false,doneAt:''});renderMsRows();var ins=$$('#gl-ms input');if(ins.length)ins[ins.length-1].focus()});
 function openGoal(g){curGL=g||null;var v=g||{title:'',area:st.gArea!=='alle'?st.gArea:'atelier',prio:2,due:'',why:'',ms:[]};
   msWork=JSON.parse(JSON.stringify(v.ms||[]));if(!g)msWork=[{id:uid(),title:'',parent:'',done:false,doneAt:''}];
-  $('#dlg-gl-ttl').textContent=g?'Ziel bearbeiten':'Neues Ziel';$('#gl-title').value=v.title;$('#gl-area').value=v.area;$('#gl-prio').value=String(v.prio);$('#gl-due').value=/^\d{4}-\d{2}$/.test(v.due||'')?v.due:'';$('#gl-why').value=v.why||'';renderMsRows();
+  $('#dlg-gl-ttl').textContent=g?'Ziel bearbeiten':'Neues Ziel';$('#gl-title').value=v.title;$('#gl-area').value=v.area;$('#gl-prio').value=String(v.prio);$('#gl-due').value=/^\d{4}-\d{2}$/.test(v.due||'')?v.due:'';$('#gl-why').value=v.why||'';if(!g)$('#gl-due').value=(new Date().getMonth()>=9?new Date().getFullYear()+1:new Date().getFullYear())+'-12';['measure','who','cost','obst','ifthen','wk'].forEach(function(k){$('#gl-'+k).value=v[k]||''});$('#gl-wkn').value=String(v.wkn||3);$('#gl-rev').value=String(v.rev||7);renderMsRows();gqShow(0);
   var w=$('#gl-delwrap');if(g)delBtn(w,'gl',function(){db.goals.list=db.goals.list.filter(function(z){return z!==g});db.goals.todos.forEach(function(x){if(x.goalId===g.id)x.goalId=''});save();$('#dlg-gl').close();toast('Ziel gelöscht. Deine Punkte bleiben.');render()});else w.innerHTML='<span></span>';
   $('#dlg-gl').showModal();setTimeout(function(){$('#gl-title').focus()},30)}
 $('#f-gl').addEventListener('submit',function(ev){ev.preventDefault();var tt=$('#gl-title').value.trim();if(!tt){$('#gl-title').focus();toast('Bitte gib deinem Ziel einen Namen');return}
-  var isNew=!curGL,g=curGL||{id:uid(),doneAt:''};g.title=tt;g.area=$('#gl-area').value;g.prio=+$('#gl-prio').value;g.due=$('#gl-due').value;g.why=$('#gl-why').value.trim();
+  var isNew=!curGL,g=curGL||{id:uid(),doneAt:''};g.title=tt;g.area=$('#gl-area').value;g.prio=+$('#gl-prio').value;g.due=$('#gl-due').value;g.why=$('#gl-why').value.trim();['measure','who','cost','obst','ifthen','wk'].forEach(function(k){g[k]=$('#gl-'+k).value.trim()});g.wkn=Math.max(1,Math.min(14,+$('#gl-wkn').value||1));g.rev=+$('#gl-rev').value||7;if(!g.created)g.created=today();
   var ms=msWork.filter(function(m){return m.title.trim()}),ids={};ms.forEach(function(m){m.title=m.title.trim();ids[m.id]=1});ms.forEach(function(m){if(m.parent&&!ids[m.parent])m.parent=''});
   g.ms=ms;delete g.demo;if(isNew)db.goals.list.push(g);
   var all=ms.length&&ms.every(function(m){return m.done});
