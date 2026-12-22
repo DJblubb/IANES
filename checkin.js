@@ -20,7 +20,7 @@ function suggestions(areas){var S=[],St=get('ianes-bridge-studium-v1'),H=get('ia
   if(H&&H.body&&H.body.plans){var wd=(new Date().getDay()+6)%7;H.body.plans.filter(function(p){return p.active&&(p.week||[]).indexOf(wd)>-1}).forEach(function(p){S.push(p.name)})}
   (areas.length?areas:['studium','orga','haushalt']).forEach(function(a){(IDEAS[a]||[]).forEach(function(x){if(S.indexOf(x)<0)S.push(x)})});return S.slice(0,12)}
 function planned(){var t=iso(new Date()),L=[],B=get('ianes-buero-v1'),F=get('ianes-freunde-v1');
-  ((B&&B.events)||[]).filter(function(e){return e.date===t&&!e.demo}).forEach(function(e){L.push([e.start||'',e.title])});
+  ((B&&B.events)||[]).filter(function(e){var r=(function(e,ds){if(!e.rep)return null;if(ds<e.date||(e.repUntil&&ds>e.repUntil)||(e.skip||[]).indexOf(ds)>-1)return false;var a=new Date(e.date+'T12:00'),b=new Date(ds+'T12:00'),n=Math.round((b-a)/864e5);return e.rep==='m'?a.getDate()===b.getDate():n%({w:7,'2w':14,'4w':28}[e.rep]||1)===0})(e,t);return (r===null?e.date===t:r)&&!e.demo}).forEach(function(e){L.push([e.start||'',e.title])});
   ((F&&F.plans)||[]).filter(function(p){return p.date===t&&!p.done&&!p.demo}).forEach(function(p){L.push([p.time||'',p.title])});
   return L.sort(function(a,b){return (a[0]||'99').localeCompare(b[0]||'99')})}
 function chip(attr,val,on,label,k){return '<button type="button" class="ckc'+(k?' big':'')+'" '+attr+'="'+esc(val)+'" aria-pressed="'+!!on+'">'+(k?'<span class="ckk" lang="ja">'+k+'</span>':'')+'<span>'+esc(label)+'</span></button>'}

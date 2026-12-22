@@ -1206,7 +1206,8 @@ body.railed .sn-home{display:flex!important;margin-right:auto}
         <label class="field"><span>Von (Uhrzeit)</span><input type="time" id="fe-start"></label>
         <label class="field"><span>Bis (Uhrzeit)</span><input type="time" id="fe-end"></label>
       </div>
-      <label class="field"><span>Letzter Tag (nur bei mehrtägigen Terminen)</span><input type="date" id="fe-enddate"><small>Für Fortbildungen, Messen, Reisen oder Urlaub über mehrere Tage. Ohne Uhrzeit gilt der Termin ganztags.</small></label>
+      <div class="f2 fe-repbox"><label class="field"><span>Wiederholen</span><select id="fe-rep"><option value="">Nicht wiederholen</option><option value="w">Jede Woche</option><option value="2w">Alle 2 Wochen</option><option value="4w">Alle 4 Wochen</option><option value="m">Jeden Monat (gleicher Tag)</option></select></label><label class="field" id="fe-untilw"><span>Wiederholen bis (leer = ohne Ende)</span><input type="date" id="fe-until"></label></div>
+      <label class="field" id="fe-endw"><span>Letzter Tag (nur bei mehrtägigen Terminen)</span><input type="date" id="fe-enddate"><small>Für Fortbildungen, Messen, Reisen oder Urlaub über mehrere Tage. Ohne Uhrzeit gilt der Termin ganztags.</small></label>
       <div class="f2">
         <div class="field"><span>Bereich</span>
           <div class="seg" role="radiogroup" aria-label="Bereich">
@@ -1870,9 +1871,16 @@ function daysBetween(a,b){return Math.round((parseISO(b)-parseISO(a))/864e5)}
 function monday(s){var d=parseISO(s);d.setDate(d.getDate()-((d.getDay()+6)%7));return iso(d)}
 function isoWeek(s){var d=parseISO(s),t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())),day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);var y0=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y0)/864e5+1)/7)}
 function toMin(t){if(!t)return null;var p=t.split(':');return (+p[0])*60+(+p[1])}
-function evEnd(e){return e.endDate&&e.endDate>e.date?e.endDate:e.date}
-function evOn(e,ds){return ds>=e.date&&ds<=evEnd(e)}
+function evEnd(e){return !e.rep&&e.endDate&&e.endDate>e.date?e.endDate:e.date}
+var REPS={w:'jede Woche','2w':'alle 2 Wochen','4w':'alle 4 Wochen',m:'jeden Monat'};
+function repOn(e,ds){if(ds<e.date||(e.repUntil&&ds>e.repUntil)||(e.skip&&e.skip.indexOf(ds)>-1))return false;var n=daysBetween(e.date,ds);if(e.rep==='w')return n%7===0;if(e.rep==='2w')return n%14===0;if(e.rep==='4w')return n%28===0;if(e.rep==='m')return parseISO(ds).getDate()===parseISO(e.date).getDate();return n===0}
+function evOn(e,ds){return e.rep?repOn(e,ds):ds>=e.date&&ds<=evEnd(e)}
 function multi(e){return evEnd(e)!==e.date}
+/* Alle Termine im Zeitraum; Serien werden zu einzelnen Terminen aufgefächert (Kopie mit dem Tag als date) */
+function occ(from,to,keep){var out=[];db.events.forEach(function(e){if(!e.rep){if(keep||(e.date<=to&&evEnd(e)>=from))out.push(e);return}
+  var d=e.date<from?from:e.date,lim=e.repUntil&&e.repUntil<to?e.repUntil:to,n=0;
+  if(e.rep!=='m'){var step=e.rep==='2w'?14:e.rep==='4w'?28:7,k=Math.ceil(daysBetween(e.date,d)/step);d=addDays(e.date,k*step);for(;d<=lim&&n<600;d=addDays(d,step),n++)if(repOn(e,d))out.push(Object.assign({},e,{date:d,endDate:'',_occ:1}))}
+  else for(;d<=lim&&n<1200;d=addDays(d,1),n++)if(repOn(e,d))out.push(Object.assign({},e,{date:d,endDate:'',_occ:1}))});return out}
 
 /* ---------- Speicher ---------- */
 var storageOK=true, db=null;
@@ -2107,7 +2115,7 @@ function renderOverview(){
   var todo=[],miss=db.bookings.filter(function(b){return inYear(b,y)&&!hasReceipt(b)});
   var nrq=(db.reqs||[]).filter(function(r){return r.status==='offen'});if(nrq.length)todo.push(['warn','<b>'+nrq.length+(nrq.length===1?' neue Terminanfrage':' neue Terminanfragen')+'</b><span class="muted">'+nrq.slice(0,3).map(function(r){return esc(r.name)+' ('+REQT[r.typ]+')'}).join(' · ')+'</span><a class="btn link" href="#anfragen">Zu den Anfragen</a>']);
   var od=open.filter(function(x){return x.due&&x.due<t});if(od.length)todo.push(['warn','<b>'+od.length+' To-do'+(od.length>1?'s':'')+' überfällig</b><span class="muted">'+od.slice(0,3).map(function(x){return esc(x.title)}).join(' · ')+'</span><a class="btn link" href="#ziele">Zu den To-dos</a>']);
-  db.events.filter(function(e){return e.area==='uni'&&(e.kind==='Prüfung'||e.kind==='Abgabe')&&e.date>=t&&daysBetween(t,e.date)<=14}).sort(byDate).forEach(function(e){var n=daysBetween(t,e.date);todo.push([n<=7?'warn':'','<b>'+esc(e.kind)+(n<=0?' heute':n===1?' morgen':' in '+n+' Tagen')+'</b><span class="muted">'+esc(e.title)+'</span><button class="btn link" type="button" data-ev="'+e.id+'">Öffnen</button>'])});
+  occ(t,addDays(t,14)).filter(function(e){return e.area==='uni'&&(e.kind==='Prüfung'||e.kind==='Abgabe')&&e.date>=t&&daysBetween(t,e.date)<=14}).sort(byDate).forEach(function(e){var n=daysBetween(t,e.date);todo.push([n<=7?'warn':'','<b>'+esc(e.kind)+(n<=0?' heute':n===1?' morgen':' in '+n+' Tagen')+'</b><span class="muted">'+esc(e.title)+'</span><button class="btn link" type="button" data-ev="'+e.id+'">Öffnen</button>'])});
   if(miss.length)todo.push(['warn','<b>'+miss.length+' Buchung'+(miss.length>1?'en':'')+' ohne Beleg</b><span class="muted">Ohne Beleg erkennt das Finanzamt Ausgaben oft nicht an.</span><button class="btn link" type="button" data-act="showmissing">Anzeigen</button>']);
   var lb=db.lastBackup,age=lb?daysBetween(lb.slice(0,10),t):null;
   if(!db.demo&&(age===null||age>14))todo.push(['warn','<b>'+(age===null?'Noch kein Backup gemacht':'Letztes Backup vor '+age+' Tagen')+'</b><span class="muted">Sichere deine Daten regelmäßig, am besten alle zwei Wochen.</span><button class="btn link" type="button" data-act="backup">Backup jetzt herunterladen</button>']);
@@ -2118,7 +2126,7 @@ function renderOverview(){
   if(db.jobs.emps.length&&now.getMonth()<=2)todo.push(['', '<b>Lohnsteuerbescheinigungen '+(cy-1)+' abheften</b><span class="muted">Kommen bis Ende Februar von deinen Arbeitgebern. Vergleich sie im Reiter Jobs.</span>']);
   if(!todo.some(function(x){return x[0]==='warn'}))todo.unshift(['ok','<b>Nichts Dringendes</b><span class="muted">Alles im grünen Bereich.</span>']);
   $('#o-todo').innerHTML=todo.map(function(x){return '<li><span class="dot '+x[0]+'"></span><div>'+x[1]+'</div></li>'}).join('');
-  var up=db.events.filter(function(e){return evEnd(e)>=t}).sort(byDate).slice(0,5);
+  var up=occ(t,addDays(t,400),true).filter(function(e){return evEnd(e)>=t}).sort(byDate).slice(0,5);
   $('#o-events').innerHTML=up.length?up.map(evItem).join(''):'<li class="muted" style="padding:8px 0">Keine Termine geplant.</li>';
   // Kacheln
   var tot=xpSum(),L=levelOf(tot,50),lo=needXP(L,50),hi=needXP(L+1,50),sk=streak(),imp=open.filter(function(x){return +x.prio===1}).length;
@@ -2127,7 +2135,7 @@ function renderOverview(){
   var U=db.uni,act=U.programs.filter(function(p){return p.status==='aktiv'}),P0=curProg()||act[0]||U.programs[0],ps0=P0?progStats(P0.id):{ects:0},tg=P0?(+P0.target||180):180,ects=ps0.ects,ex=db.events.filter(function(e){return e.area==='uni'&&e.date>=t&&(e.kind==='Prüfung'||e.kind==='Abgabe')}).sort(byDate)[0];
   var J=db.jobs,sl=J.slips.filter(function(x){return x.month.slice(0,4)==String(y)}),jn=sumBy(sl,function(x){return x.net}),wkT=wkTotal(y);
   var pm=privMonth(ym);
-  var mon=monday(t),sun=addDays(mon,6),wkEv=db.events.filter(function(e){return e.date<=sun&&evEnd(e)>=mon}).length,nxe=up[0];
+  var mon=monday(t),sun=addDays(mon,6),wkEv=occ(mon,sun).length,nxe=up[0];
   function tile(href,k,label,v,lines,meter){return '<a class="tile" href="#'+href+'"><span class="th"><span class="kanji" lang="ja" aria-hidden="true">'+k+'</span><span class="label">'+label+'</span></span><span class="v">'+v+'</span>'+(meter!=null?'<span class="meter"><i style="width:'+Math.max(0,Math.min(100,meter)).toFixed(1)+'%"></i></span>':'')+lines.map(function(l){return '<small>'+l+'</small>'}).join('')+'<span class="go">Öffnen →</span></a>'}
   $('#o-tiles').innerHTML=
     tile('ziele','道','Ziele',rankName(L),['Serie: '+sk.n+(sk.n===1?' Tag':' Tage')+' · noch '+(hi-tot)+' XP bis '+rankName(L+1),imp?'<span style="color:var(--shu)">'+imp+' wichtige To-dos offen</span>':'Keine wichtigen To-dos offen'],(tot-lo)/(hi-lo)*100)+
@@ -2162,7 +2170,7 @@ function chart(a,b){
 }
 function byDate(a,b){return (a.date+(a.start||'')).localeCompare(b.date+(b.start||''))}
 function dayOrder(a,b){var ma=multi(a)||!a.start?0:1,mb=multi(b)||!b.start?0:1;return ma-mb||String(a.start||'').localeCompare(String(b.start||''))}
-function evItem(e){return '<li><button type="button" data-ev="'+e.id+'"><span class="when">'+deShort(e.date)+'<br>'+(multi(e)?'bis '+deShort(evEnd(e)):e.start?esc(e.start)+(e.end?'–'+esc(e.end):''):'ganztags')+'</span><span><b>'+esc(e.title)+'</b><small>'+esc(e.kind)+(e.contact?' · '+esc(e.contact):'')+'</small></span><span class="chip '+e.area+'">'+AREAS[e.area]+'</span></button></li>'}
+function evItem(e){return '<li><button type="button" data-ev="'+e.id+'" data-evd="'+e.date+'"><span class="when">'+deShort(e.date)+'<br>'+(multi(e)?'bis '+deShort(evEnd(e)):e.start?esc(e.start)+(e.end?'–'+esc(e.end):''):'ganztags')+'</span><span><b>'+esc(e.title)+'</b><small>'+esc(e.kind)+(e.contact?' · '+esc(e.contact):'')+(e.rep?' · ↻ '+REPS[e.rep]:'')+'</small></span><span class="chip '+e.area+'">'+AREAS[e.area]+'</span></button></li>'}
 
 /* ---------- Buchungen ---------- */
 function renderBookings(){
@@ -2183,7 +2191,7 @@ function renderCalendar(){var ft=$('#festtog');if(ft){ft.setAttribute('aria-pres
   var y=st.cY,m=st.cM,first=new Date(y,m,1),off=(first.getDay()+6)%7,start=new Date(y,m,1-off),t=today();
   $('#c-title').textContent=MONTHS[m]+' '+y;
   var weeks=Math.ceil((off+new Date(y,m+1,0).getDate())/7),h=WD.map(function(d){return '<div class="wd">'+d+'</div>'}).join('');
-  var byDay={};db.events.forEach(function(e){var d=e.date,end=evEnd(e),n=0;while(d<=end&&n<370){(byDay[d]=byDay[d]||[]).push(e);d=addDays(d,1);n++}});
+  var byDay={};occ(iso(start),addDays(iso(start),45),true).forEach(function(e){var d=e.date,end=evEnd(e),n=0;while(d<=end&&n<370){(byDay[d]=byDay[d]||[]).push(e);d=addDays(d,1);n++}});
   for(var i=0;i<weeks*7;i++){var d=new Date(start);d.setDate(start.getDate()+i);var ds=iso(d),evs=(byDay[ds]||[]).slice().sort(dayOrder);
     var cls='day'+(d.getMonth()!==m?' other':'')+(ds===t?' today':'')+(ds===st.cSel?' sel':'');
     var rq=reqByDay(ds);h+='<button type="button" class="'+cls+'" data-day="'+ds+'" aria-label="'+deDate(ds)+', '+evs.length+' Termine'+(rq.length?', '+rq.length+' Anfragen':'')+'"><span class="n">'+d.getDate()+'</span>'+rq.slice(0,2).map(function(x){return '<span class="pill req">? '+esc(x.r.name.split(' ')[0])+'</span>'}).join('')+evs.slice(0,3).map(function(e){var cont=multi(e)&&ds!==e.date;return '<span class="pill '+e.area+'">'+(cont?'↳ ':multi(e)?'':e.start?esc(e.start)+' ':'')+esc(e.title)+'</span>'}).join('')+(evs.length>3?'<span class="pill more">+'+(evs.length-3)+' weitere</span>':'')+(function(){var L=lwOn(ds);if(!L.length||evs.length>=3)return L.length&&evs.length>=3?'':'';var n=lwName();return L.slice(0,evs.length?1:2).map(function(x){return '<span class="pill lw">'+esc(n)+': '+(x.von&&x.von!=='ganztägig'?esc(x.von)+' ':'')+esc(x.titel||'Termin')+'</span>'}).join('')+(L.length>(evs.length?1:2)?'<span class="pill more">+'+(L.length-(evs.length?1:2))+' '+esc(n)+'</span>':'')})()+(function(){var F=festItems(ds);if(!F.length||evs.length>=3)return '';return F.slice(0,1).map(function(x){return '<span class="pill fest">'+(x.cont?'↳ ':x.kj+' ')+esc(x.title)+'</span>'}).join('')})()+'<span class="dots">'+rq.map(function(){return '<i class="req"></i>'}).join('')+evs.map(function(e){return '<i class="'+e.area+'"></i>'}).join('')+lwOn(ds).map(function(){return '<i class="lw"></i>'}).join('')+'</span></button>'}
@@ -2192,7 +2200,7 @@ function renderCalendar(){var ft=$('#festtog');if(ft){ft.setAttribute('aria-pres
   var dl=(byDay[st.cSel]||[]).slice().sort(dayOrder);
   var rqd=reqByDay(st.cSel);$('#c-day').innerHTML=(rqd.map(function(x){return '<li><button type="button" data-req="'+x.r.id+'"><span class="when">'+esc(x.sl.from)+'<br>'+esc(x.sl.to)+'</span><span><b>Anfrage: '+esc(x.r.name)+'</b><small>'+REQT[x.r.typ]+' · noch nicht zugesagt</small></span><span class="chip warn">offen</span></button></li>'}).join('')+(dl.length?dl.map(evItem).join(''):'')+festItems(st.cSel).map(function(x){return '<li class="lwli"><div data-lwi="'+esc(x.info)+'"><span class="when">ganztags</span><span><b>'+esc(x.title)+'</b><small>'+esc(x.info.split(': ').slice(1).join(': '))+'</small></span><span class="chip fest"><span lang="ja">'+x.kj+'</span> '+esc(x.sub)+'</span></div></li>'}).join('')+lwItems(st.cSel).map(function(x){return '<li class="lwli"><div data-lwi="'+esc(x.info)+'"><span class="when">'+(x.allday?'ganztags':esc(x.start)+(x.end?'<br>bis '+esc(x.end):''))+'</span><span><b>'+esc(x.title)+'</b><small>'+esc(x.sub?x.sub+' · ':'')+'nur lesen</small></span><span class="chip lw">'+esc(lwName())+'</span></div></li>'}).join(''))||'<li class="muted" style="padding:6px 0">Keine Termine an diesem Tag.</li>';
   lwBox();if($('#lw-leg'))$('#lw-leg').textContent=lwName();$('#lw-leg').parentNode.hidden=!lwKey()||lwCfg().show===false;
-  var lim=addDays(t,30),up=db.events.filter(function(e){return evEnd(e)>=t&&e.date<=lim}).sort(byDate);
+  var lim=addDays(t,30),up=occ(t,lim).filter(function(e){return evEnd(e)>=t&&e.date<=lim}).sort(byDate);
   $('#c-upcoming').innerHTML=up.length?up.map(evItem).join(''):'<li class="muted" style="padding:6px 0">Nichts in den nächsten 30 Tagen.</li>';
 }
 
@@ -2516,19 +2524,24 @@ function bookHint(){
 function openEvent(e,date,preset){
   curE=e||null;var x=e||{title:'',date:date||st.cSel||today(),start:'',end:'',area:'atelier',kind:'Tattoo-Termin',contact:'',dep:0,depPaid:false,note:''};if(!e&&preset)x=Object.assign(x,preset);
   $('#dlg-e-ttl').textContent=e?'Termin bearbeiten':'Neuer Termin';
-  $('#fe-title').value=x.title;$('#fe-date').value=x.date;$('#fe-enddate').value=x.endDate||'';$('#fe-start').value=x.start||'';$('#fe-end').value=x.end||'';
+  $('#fe-title').value=x.title;$('#fe-date').value=x.date;$('#fe-enddate').value=x.endDate||'';$('#fe-rep').value=x.rep||'';$('#fe-until').value=x.repUntil||'';repUI();$('#fe-start').value=x.start||'';$('#fe-end').value=x.end||'';
   $('#fe-a1').checked=x.area==='atelier';$('#fe-a2').checked=x.area==='journal';$('#fe-a3').checked=x.area==='privat';$('#fe-a4').checked=x.area==='job';$('#fe-a5').checked=x.area==='uni';$('#fe-a6').checked=x.area==='freunde';
   fillKinds(x.kind);if(x.area==='uni'&&db.uni.programs.length){$('#fe-prog').value=x.prog||(curProg()||db.uni.programs[0]).id}$('#fe-contact').value=x.contact||'';$('#fe-dep').value=x.dep?amtStr(x.dep):'';$('#fe-deppaid').checked=!!x.depPaid;$('#fe-note').value=x.note||'';$('#fe-share').checked=x.share!==false;lwRender();
-  $('#fe-delwrap').innerHTML=e?'<button class="btn danger" type="button" id="fe-del">Löschen</button>':'<span></span>';
+  if(!e)curOcc='';$('#fe-delwrap').innerHTML=e?delBtns():'<span></span>';
   dlgE.showModal();setTimeout(function(){$('#fe-title').focus()},30);
 }
 $$('input[name=fe-area]').forEach(function(r){r.addEventListener('change',function(){fillKinds()})});
-function readEvent(){var e=curE||{id:uid(),bookingId:null};e.title=$('#fe-title').value.trim()||'Termin';e.date=$('#fe-date').value||today();e.endDate=$('#fe-enddate').value;if(e.endDate&&e.endDate<=e.date)e.endDate='';e.start=$('#fe-start').value;e.end=$('#fe-end').value;e.area=eArea();e.kind=$('#fe-kind').value;e.contact=$('#fe-contact').value.trim();var d=parseAmt($('#fe-dep').value);e.dep=isNaN(d)?0:d;e.depPaid=$('#fe-deppaid').checked;e.note=$('#fe-note').value.trim();e.share=$('#fe-share').checked;e.prog=e.area==='uni'&&db.uni.programs.length?($('#fe-prog').value||db.uni.programs[0].id):'';delete e.demo;if(!curE){db.events.push(e);curE=e}return e}
+var curOcc='';
+function repUI(){var r=$('#fe-rep').value;$('#fe-untilw').hidden=!r;$('#fe-endw').hidden=!!r}
+$('#fe-rep').addEventListener('change',repUI);
+function delBtns(){return curE&&curE.rep&&curOcc?'<span class="row"><button class="btn danger" type="button" id="fe-del1">Nur am '+deShort(curOcc)+' löschen</button><button class="btn ghost" type="button" id="fe-del">Ganze Serie löschen</button></span>':'<button class="btn danger" type="button" id="fe-del">Löschen</button>'}
+function readEvent(){var e=curE||{id:uid(),bookingId:null};e.title=$('#fe-title').value.trim()||'Termin';e.date=$('#fe-date').value||today();e.endDate=$('#fe-enddate').value;if(e.endDate&&e.endDate<=e.date)e.endDate='';e.rep=$('#fe-rep').value;e.repUntil=e.rep?$('#fe-until').value:'';if(e.repUntil&&e.repUntil<e.date)e.repUntil='';if(e.rep)e.endDate='';else{delete e.rep;delete e.repUntil;delete e.skip}e.start=$('#fe-start').value;e.end=$('#fe-end').value;e.area=eArea();e.kind=$('#fe-kind').value;e.contact=$('#fe-contact').value.trim();var d=parseAmt($('#fe-dep').value);e.dep=isNaN(d)?0:d;e.depPaid=$('#fe-deppaid').checked;e.note=$('#fe-note').value.trim();e.share=$('#fe-share').checked;e.prog=e.area==='uni'&&db.uni.programs.length?($('#fe-prog').value||db.uni.programs[0].id):'';delete e.demo;if(!curE){db.events.push(e);curE=e}return e}
 $('#f-e').addEventListener('submit',function(ev){ev.preventDefault();if(!$('#fe-date').value){toast('Bitte wähle ein Datum');return}var isNew=!curE;readEvent();save();dlgE.close();toast(isNew?'Termin gespeichert':'Änderungen gespeichert');render()});
 dlgE.addEventListener('click',function(ev){
   var id=ev.target.id;
-  if(id==='fe-del'){$('#fe-delwrap').innerHTML='<span class="row" style="font-size:.9rem">Wirklich löschen? <button class="btn danger small" type="button" id="fe-delyes">Ja, löschen</button><button class="btn ghost small" type="button" id="fe-delno">Nein</button></span>'}
-  else if(id==='fe-delno'){$('#fe-delwrap').innerHTML='<button class="btn danger" type="button" id="fe-del">Löschen</button>'}
+  if(id==='fe-del'){$('#fe-delwrap').innerHTML='<span class="row" style="font-size:.9rem">'+(curE&&curE.rep?'Ganze Serie löschen?':'Wirklich löschen?')+' <button class="btn danger small" type="button" id="fe-delyes">Ja, löschen</button><button class="btn ghost small" type="button" id="fe-delno">Nein</button></span>'}
+  else if(id==='fe-delno'){$('#fe-delwrap').innerHTML=delBtns()}
+  else if(id==='fe-del1'&&curE){curE.skip=(curE.skip||[]).concat([curOcc]);save();dlgE.close();toast('Termin am '+deShort(curOcc)+' entfernt, die Serie bleibt');render()}
   else if(id==='fe-delyes'&&curE){db.events=db.events.filter(function(x){return x!==curE});save();dlgE.close();toast('Termin gelöscht');render()}
   else if(id==='fe-tobook'){var e=readEvent();save();dlgE.close();var d=e.dep&&!e.depPaid?e.dep:'';openBooking(null,{type:'einnahme',area:e.area==='journal'?'journal':'atelier',date:e.date<=today()?e.date:today(),amount:d,cat:KIND2CAT[e.kind]||(e.area==='journal'?'honorar':'tattoo'),desc:(d?'Anzahlung ':'')+e.title,eventId:e.id})}
 });
@@ -2587,7 +2600,7 @@ function lwPayload(){
   var c=lwCfg(),bel=c.mode==='belegt',t=today(),from=addDays(t,-14),out=[];
   function T(o,title,cat){o.titel=bel?'Belegt':String(title||'Termin').slice(0,80);var k=lwCat(cat);if(!bel&&k)o.kategorie=k;out.push(o)}
   function tm(o,s,e){if(s){o.von=s;o.bis=e&&e>s?e:addM(s,60)}else o.von='ganztägig';return o}
-  db.events.forEach(function(e){if(e.demo||e.share===false||evEnd(e)<from)return;
+  occ(from,addDays(t,365),true).forEach(function(e){if(e.demo||e.share===false||evEnd(e)<from)return;
     if(multi(e)){var d=e.date<from?from:e.date,n=0;while(d<=evEnd(e)&&n<62){T({datum:d,von:'ganztägig'},e.title,e.area);d=addDays(d,1);n++}}
     else T(tm({datum:e.date},e.start,e.end),e.title,e.area)});
   db.plan.forEach(function(p){if(p.demo||p.share===false)return;
@@ -2654,7 +2667,7 @@ var H0=6,H1=23;
 function planOn(p,ds){if(p.rep==='o')return p.date===ds;var wd=(parseISO(ds).getDay()+6)%7;return +p.wd===wd&&(!p.until||ds<=p.until)}
 function weekItems(ds){
   var out=[];
-  db.events.forEach(function(e){if(evOn(e,ds))out.push({k:'ev',id:e.id,title:e.title,sub:e.kind,cls:e.area,start:multi(e)?'':e.start,end:multi(e)?'':e.end,allday:multi(e)||!e.start,cont:multi(e)&&ds!==e.date})});
+  db.events.forEach(function(e){if(evOn(e,ds))out.push({k:'ev',id:e.id,ds:ds,rep:e.rep||'',title:e.title,sub:e.kind,cls:e.area,start:multi(e)?'':e.start,end:multi(e)?'':e.end,allday:multi(e)||!e.start,cont:multi(e)&&ds!==e.date})});
   var wdN=(parseISO(ds).getDay()+6)%7;db.uni.mods.forEach(function(m){var pg=progById(m.prog);if(m.status==='laufend'&&m.wd!==''&&m.wd!=null&&+m.wd===wdN&&pg&&pg.status==='aktiv'&&(!m.sem||m.sem===pg.sem.name)&&inSem(ds,pg))out.push({k:'mod',id:m.id,title:m.title,sub:m.kind+(db.uni.programs.length>1?' · '+pg.name:''),cls:'uni',start:m.start,end:m.end,allday:!m.start})});
   (db.reqs||[]).forEach(function(r){reqSlots(r).forEach(function(sl){if(sl.date===ds)out.push({k:'req',id:r.id,title:'Anfrage: '+r.name,sub:REQT[r.typ],cls:'req',start:sl.from,end:sl.to,allday:false})})});
   db.plan.forEach(function(p){if(planOn(p,ds))out.push({k:'plan',id:p.id,title:p.title,sub:PCATS[p.cat]||'',cls:'plan '+p.cat,start:p.start,end:p.end,allday:!p.start})});
@@ -2662,7 +2675,7 @@ function weekItems(ds){
 }
 function wkArea(){var h=location.hash.slice(1);return h.indexOf('wk-')===0?h.slice(3):''}
 function itemArea(x){return x.k==='ev'?String(x.cls).split(' ')[0]:x.k==='mod'?'uni':x.k==='req'?'atelier':x.k==='plan'?'privat':x.k==='lw'?'freunde':''}
-function blkAttr(it){if(it.k==='lw')return 'data-lwi="'+esc(it.info)+'"';return it.k==='req'?'data-req="'+it.id+'"':it.k==='ev'?'data-ev="'+it.id+'"':it.k==='mod'?'data-mod="'+it.id+'"':'data-plan="'+it.id+'"'}
+function blkAttr(it){if(it.k==='lw')return 'data-lwi="'+esc(it.info)+'"';return it.k==='req'?'data-req="'+it.id+'"':it.k==='ev'?'data-ev="'+it.id+'" data-evd="'+(it.ds||'')+'"':it.k==='mod'?'data-mod="'+it.id+'"':'data-plan="'+it.id+'"'}
 function renderWeek(){
   var s0=st.wStart,days=[],t=today();for(var i=0;i<7;i++)days.push(addDays(s0,i));
   var a=parseISO(days[0]),b=parseISO(days[6]);
@@ -3096,7 +3109,7 @@ function curProg(){var a=db.uni.active;return a&&a!=='alle'?progById(a)||null:nu
 function inSem(ds,pg){var S=(pg&&pg.sem)||{};return (!S.start||ds>=S.start)&&(!S.end||ds<=S.end)}
 function progStats(pid){var mods=db.uni.mods.filter(function(m){return !pid||m.prog===pid}),pass=mods.filter(function(m){return m.status==='bestanden'}),gr=pass.filter(function(m){return +m.grade>0&&+m.ects>0});
   return {mods:mods,ects:sumBy(pass,function(m){return +m.ects||0}),avg:gr.length?sumBy(gr,function(m){return m.grade*m.ects})/sumBy(gr,function(m){return +m.ects}):0,cur:mods.filter(function(m){return m.status==='laufend'})}}
-function progExams(pid){var t=today();return db.events.filter(function(e){return e.area==='uni'&&evEnd(e)>=t&&(e.kind==='Prüfung'||e.kind==='Abgabe')&&(!pid||!e.prog||e.prog===pid)}).sort(byDate)}
+function progExams(pid){var t=today();return occ(t,addDays(t,400),true).filter(function(e){return e.area==='uni'&&evEnd(e)>=t&&(e.kind==='Prüfung'||e.kind==='Abgabe')&&(!pid||!e.prog||e.prog===pid)}).sort(byDate)}
 function inDays(n){return n<=0?'heute':n===1?'morgen':'in '+n+' Tagen'}
 function renderUni(){
   var U=db.uni,t=today(),P=curProg(),all=!P,many=U.programs.length>1,SU=studium();$('#u-stud').innerHTML=SU?'<span class="kanji" lang="ja" aria-hidden="true" style="font-size:1.4rem">習</span> <span>IANES Studium: <b>'+SU.due+(SU.due===1?' Karteikarte':' Karteikarten')+' fällig</b>'+(SU.streak?' · Lernserie '+SU.streak+(SU.streak===1?' Tag':' Tage'):'')+(SU.today?' · heute '+SU.today+' gelernt':'')+'</span>':'';$('#u-stud').hidden=!SU;
@@ -3369,7 +3382,7 @@ document.addEventListener('click',function(ev){
   if(t.dataset.act==='secsettings'){openSec();return}if(t.dataset.act==='reqpaste'){var bx=$('#req-paste');bx.hidden=!bx.hidden;if(!bx.hidden)$('#req-text').focus();return}if(t.dataset.act==='reqread'){reqRead();return}if(t.dataset.act==='secnext'){st.wStart=addDays(st.wStart,7);renderWeek();return}if(t.dataset.act==='secreset'){st.secSkip={};renderWeek();return}
   if(t.dataset.new){if(t.dataset.new==='todo'){openTodo(null,{goalId:t.dataset.gid||''});return}if(t.dataset.new==='goal'){openGoal();return}if(t.dataset.new==='mod'){openMod();return}if(t.dataset.new==='uexam'){openEvent(null,today(),{area:'uni',kind:'Prüfung',title:'',prog:curProg()?curProg().id:''});return}if(t.dataset.new==='prog'){openProg();return}if(t.dataset.new==='jemp'){openEmp();return}if(t.dataset.new==='jslip'){openSlip();return}if(t.dataset.new==='jwk'){openWK();return}if(t.dataset.new==='pfix'){openPF('fix',null,'out');return}if(t.dataset.new==='ptx-out'||t.dataset.new==='ptx-in'){openPF('tx',null,t.dataset.new==='ptx-in'?'in':'out');return}if(t.dataset.new==='plan'){openPlan(null,{date:today(),wd:(new Date().getDay()+6)%7});return}if(t.dataset.new==='termin')openEvent(null,location.hash==='#kalender'?st.cSel:location.hash.indexOf('#wk-')===0&&st.wStart>today()?st.wStart:today(),wkArea()?{area:wkArea(),kind:KINDS[wkArea()][0]}:undefined);else openBooking(null,{type:t.dataset.new,area:st.oArea==='journal'||st.bArea==='journal'?'journal':'atelier'});return}
   if(t.dataset.bk){openBooking(db.bookings.find(function(b){return b.id===t.dataset.bk}));return}
-  if(t.dataset.ev){var e=db.events.find(function(x){return x.id===t.dataset.ev});if(e)openEvent(e);return}
+  if(t.dataset.ev){var e=db.events.find(function(x){return x.id===t.dataset.ev});if(e){curOcc=t.dataset.evd||'';openEvent(e)}return}
   if(t.dataset.day){st.cSel=t.dataset.day;var d=parseISO(st.cSel);if(d.getMonth()!==st.cM){st.cM=d.getMonth();st.cY=d.getFullYear()}renderCalendar();return}
   var a=t.dataset.act;
   if(a==='cleardemo'){db.bookings=db.bookings.filter(function(b){return !b.demo});db.events=db.events.filter(function(e){return !e.demo});db.plan=db.plan.filter(function(p){return !p.demo});db.priv.fixed=db.priv.fixed.filter(function(x){return !x.demo});db.priv.tx=db.priv.tx.filter(function(x){return !x.demo});db.jobs.emps=db.jobs.emps.filter(function(x){return !x.demo});db.jobs.slips=db.jobs.slips.filter(function(x){return !x.demo});db.jobs.wk=db.jobs.wk.filter(function(x){return !x.demo});db.jobs.days={};db.jobs.ho={};db.goals.todos=db.goals.todos.filter(function(x){return !x.demo});db.goals.list=db.goals.list.filter(function(x){return !x.demo});db.goals.xp=db.goals.xp.filter(function(x){return !x.demo});db.reqs=db.reqs.filter(function(x){return !x.demo});db.uni.mods=db.uni.mods.filter(function(x){return !x.demo});db.uni.programs=db.uni.programs.filter(function(x){return !x.demo});db.loans=loans().filter(function(x){return !x.demo});fixGoals(db);db.demo=false;save();toast('Beispieldaten gelöscht. Viel Erfolg mit deinen eigenen Büchern!');render()}

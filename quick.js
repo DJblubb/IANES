@@ -101,7 +101,7 @@ function show(){var keepD=$('#qe-dict');var B=$('#qe-body'),F=get('ianes-freunde
   B.innerHTML=f+'</div>'+clash(Q);if(keepD)B.insertBefore(keepD,B.firstChild);$('#qe-hint').textContent='Enter trägt ein.'}
 function mins(h){if(!h)return null;var p=h.split(':');return +p[0]*60+(+p[1]||0)}
 function dayItems(date){var L=[],B=get('ianes-buero-v1'),F=get('ianes-freunde-v1');
-  ((B&&B.events)||[]).forEach(function(e){if(e.date===date||(e.endDate&&e.date<=date&&e.endDate>=date))L.push({s:e.start||'',e:e.end||'',t:e.title,src:'Büro'})});
+  ((B&&B.events)||[]).forEach(function(e){var r=(function(e,ds){if(!e.rep)return null;if(ds<e.date||(e.repUntil&&ds>e.repUntil)||(e.skip||[]).indexOf(ds)>-1)return false;var a=new Date(e.date+'T12:00'),b=new Date(ds+'T12:00'),n=Math.round((b-a)/864e5);return e.rep==='m'?a.getDate()===b.getDate():n%({w:7,'2w':14,'4w':28}[e.rep]||1)===0})(e,date);if(r===null?(e.date===date||(e.endDate&&e.date<=date&&e.endDate>=date)):r)L.push({s:e.start||'',e:e.end||'',t:e.title,src:'Büro'})});
   ((F&&F.plans)||[]).forEach(function(p){if(p.date===date&&!p.done)L.push({s:p.time||'',e:'',t:p.title,src:'Freunde'})});
   return L.sort(function(a,b){return (a.s||'99').localeCompare(b.s||'99')})}
 function clash(q){if(q.target==='hobbys'||q.target==='todo')return '';var L=dayItems(q.date),a=mins(q.start),ae=mins(q.end)||(a!=null?a+60:null),hit=[];

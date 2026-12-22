@@ -558,7 +558,7 @@ function ckToday(){var t=iso(new Date());return cfg.ck&&cfg.ck.date===t?cfg.ck:n
 function ckStart(prev){var box=$('#daybox');ckActive=true;$('.dayrow').classList.add('solo');window.ianesCheckin.show(box,function(res){ckActive=false;$('.dayrow').classList.remove('solo');var t=iso(new Date());
   if(!res){cfg.ckLater=t;saveCfg();renderCk();return}cfg.ck=Object.assign({date:t},res);cfg.ckHist=cfg.ckHist||{};cfg.ckHist[t]={mood:res.mood,en:res.en,sleep:res.sleep,areas:res.areas};saveCfg();mark('checkin');renderCk();toast(res.cycle==='later'?'Gespeichert. Sobald Hobbys mit deinen eigenen Daten läuft, steht es auch im Zyklus.':res.cycle?'Gespeichert. Stimmung und Körper stehen auch im Zyklus.':'Schöner Start in den Tag')},prev)}
 function termine(){var t=iso(new Date()),tm=addD(t,1),L=[],B=get('ianes-buero-v1'),F=get('ianes-bridge-v1');
-  ((B&&B.events)||[]).filter(function(e){return !e.demo&&(e.date===t||e.date===tm)}).forEach(function(e){L.push([e.date,e.start||'',e.title])});
+  ((B&&B.events)||[]).forEach(function(e){if(e.demo)return;var rp=function(e,ds){if(!e.rep)return null;if(ds<e.date||(e.repUntil&&ds>e.repUntil)||(e.skip||[]).indexOf(ds)>-1)return false;var a=new Date(e.date+'T12:00'),b=new Date(ds+'T12:00'),n=Math.round((b-a)/864e5);return e.rep==='m'?a.getDate()===b.getDate():n%({w:7,'2w':14,'4w':28}[e.rep]||1)===0};[t,tm].forEach(function(d){var r=rp(e,d);if(r===null?e.date===d:r)L.push([d,e.start||'',e.title])})});
   ((F&&F.items)||[]).filter(function(x){return x.date===t||x.date===tm}).forEach(function(x){L.push([x.date,x.start||'',x.title])});
   L.sort(function(a,b){return (a[0]+(a[1]||'99')).localeCompare(b[0]+(b[1]||'99'))});
   if(!L.length)return '<p class="note dcterm">Heute und morgen keine Termine.</p>';
