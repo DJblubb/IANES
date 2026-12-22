@@ -63,7 +63,9 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 .subnav a{display:flex;align-items:center;gap:7px;text-decoration:none;padding:7px 12px;font-size:.86rem;color:var(--ink-soft);border:1px solid transparent;white-space:nowrap}
 .subnav a i{font-style:normal;font-family:var(--f-display);color:var(--ink)}
 .subnav a:hover{color:var(--ink)}
-.subnav a[aria-current="page"]{background:var(--paper);border-color:var(--ink);color:var(--ink)}
+.subnav a{border:none;border-bottom:2px solid transparent;padding:9px 12px;font-size:.9rem;background:none}
+.subnav a[aria-current="page"]{border-bottom-color:var(--ink);background:none;color:var(--ink)}
+.subnav{background:var(--paper)}.subnav .wrap{padding-block:2px 0;gap:2px}
 .subnav .cnt{background:var(--shu);color:var(--paper);font-family:var(--f-mono);font-size:.62rem;padding:1px 6px;border-radius:8px}
 /* Anfragen */
 .pill.lw,.blk.lw{border:1px solid color-mix(in srgb,var(--lw) 45%,transparent);border-left:3px solid var(--lw);background:color-mix(in srgb,var(--lw) 12%,var(--paper));color:var(--ink)}
@@ -643,9 +645,15 @@ footer.foot .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:
 body.railed .sn-home{display:flex!important;margin-right:auto}
 @media(min-width:900px){
   body.railed{padding-left:0}
-  body.railed header.top{display:none}
-  body.railed .subnav{top:0!important;background:var(--paper-2)}
-  body.railed .subnav .wrap{justify-content:flex-end}
+  body.railed header.top{position:sticky;top:env(safe-area-inset-top,0px);left:auto;bottom:auto;width:auto;border-right:none;border-bottom:none;background:var(--paper);overflow:visible}
+  body.railed header.top .wrap{flex-direction:row;align-items:center;min-height:0;max-width:var(--maxw);margin:0 auto;padding:12px max(32px,env(safe-area-inset-right,0px)) 0 max(32px,env(safe-area-inset-left,0px))}
+  body.railed .mark{padding:0;gap:12px}body.railed .mark b{letter-spacing:.32em;font-size:1rem}
+  body.railed .tabs{display:none}
+  body.railed .subnav{top:calc(env(safe-area-inset-top,0px) + var(--hh,58px))!important;background:var(--paper);border-bottom:1px solid var(--line);min-height:0;display:block}
+  body.railed .subnav .wrap{justify-content:flex-start;padding-block:6px 0;gap:2px}
+  body.railed .subnav a{border:none;border-bottom:2px solid transparent;padding:9px 12px;font-size:.9rem;background:none}
+  body.railed .subnav a[aria-current="page"]{border-bottom-color:var(--ink);background:none;color:var(--ink)}
+  body.railed .subnav:not(.sn-empty) .sn-home{display:none!important}
 }
 /* Websites */
 .wt-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
@@ -2051,7 +2059,7 @@ function groupOf(v){for(var g in GROUPS)if(GROUPS[g].views.indexOf(v)>-1)return 
 function renderNav(h){var g=groupOf(h),sn=$('#subnav');if(g)lastIn[g]=h;
   $$('.tabs a').forEach(function(a){var on=a.dataset.tab===h||(g&&a.dataset.tab===GROUPS[g].tab);for(var gg in GROUPS)if(a.dataset.tab===GROUPS[gg].tab)a.setAttribute('href','#'+lastIn[gg]);if(on){a.setAttribute('aria-current','page');var tb=a.parentNode;if(a.offsetLeft+a.offsetWidth>tb.scrollLeft+tb.clientWidth||a.offsetLeft<tb.scrollLeft)tb.scrollLeft=a.offsetLeft-12}else a.removeAttribute('aria-current')});
   var nr=(db.reqs||[]).filter(function(r){return r.status==='offen'}).length,cn=$('#nav-req');cn.hidden=!nr;cn.textContent=nr;var njr=(db.jreqs||[]).filter(function(r){return r.status==='offen'}).length,cj=$('#nav-jreq');cj.hidden=!njr;cj.textContent=njr;
-  var home='<a class="sn-home" href="#uebersicht"'+(h==='uebersicht'?' aria-current="page"':'')+'><i lang="ja" aria-hidden="true">帳</i>Büro</a>';sn.classList.toggle('empty',!g);if(!g){sn.innerHTML='<div class="wrap">'+home+(h==='einstellungen'?'<a href="#einstellungen" aria-current="page"><i lang="ja" aria-hidden="true">設</i>Einstellungen</a>':'<a href="#einstellungen"><i lang="ja" aria-hidden="true">設</i>Einstellungen</a>')+'</div>';sn.hidden=!document.body.classList.contains('railed');return}sn.hidden=false;sn.style.setProperty('--hh',$('header.top').offsetHeight+'px');
+  var home='<a class="sn-home" href="#uebersicht"'+(h==='uebersicht'?' aria-current="page"':'')+'><i lang="ja" aria-hidden="true">総</i>Übersicht</a>';sn.classList.toggle('sn-empty',!g);if(!g){sn.innerHTML='<div class="wrap">'+home+(h==='einstellungen'?'<a href="#einstellungen" aria-current="page"><i lang="ja" aria-hidden="true">設</i>Einstellungen</a>':'<a href="#einstellungen"><i lang="ja" aria-hidden="true">設</i>Einstellungen</a>')+'</div>';sn.hidden=!document.body.classList.contains('railed');sn.style.setProperty('--hh',$('header.top').offsetHeight+'px');return}sn.hidden=false;sn.style.setProperty('--hh',$('header.top').offsetHeight+'px');
   sn.innerHTML='<div class="wrap">'+home+GROUPS[g].views.map(function(v){return '<a href="#'+v+'"'+(v===h?' aria-current="page"':'')+'><i lang="ja" aria-hidden="true">'+SUBLBL[v][0]+'</i>'+SUBLBL[v][1]+(v==='anfragen'&&nr?' <span class="cnt">'+nr+'</span>':'')+(v==='janfragen'&&njr?' <span class="cnt">'+njr+'</span>':'')+'</a>'}).join('')+'</div>'}
 function route(){
   var h=location.hash.slice(1);if(h==='woche'){location.replace('#wk-privat');return}if(VIEWS.indexOf(h)<0)h='uebersicht';var sec=h.indexOf('wk-')===0?'woche':h;
