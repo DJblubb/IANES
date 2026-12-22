@@ -677,13 +677,13 @@ body.railed .sn-home{display:flex!important;margin-right:auto}
 .wj-new{border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:10px;margin-bottom:22px}.wj-fmts{display:flex;flex-wrap:wrap;gap:8px}
 .wj-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
 .wj-card{all:unset;box-sizing:border-box;display:flex;gap:14px;align-items:center;border:1px solid var(--line);padding:10px;cursor:pointer;min-width:0}.wj-card:hover{border-color:var(--ink)}.wj-card:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.wj-th{width:72px;aspect-ratio:4/5;flex:none;background:var(--paper-2)}.wj-th canvas{width:100%;height:100%;display:block}
+.wj-th{width:72px;aspect-ratio:4/5;flex:none;background:var(--paper-2)}.wj-th.st{aspect-ratio:9/16;width:58px}.wj-th canvas{width:100%;height:100%;display:block}
 .wj-meta{display:flex;flex-direction:column;gap:4px;min-width:0}.wj-meta b{font-family:var(--f-display);font-weight:500;font-size:1.08rem;line-height:1.25;overflow-wrap:anywhere}.wj-meta small{color:var(--ink-soft);font-size:.8rem}
 .wj-st{align-self:flex-start;font-family:var(--f-mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border:1px solid var(--line)}.wj-st.s1{border-color:var(--ochre);color:var(--ochre)}.wj-st.s2{background:var(--moss);border-color:var(--moss);color:var(--paper)}
 .wj-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
 .wj-head{margin-bottom:14px}
 .wj-strip{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:14px;align-items:flex-start}
-.wj-sl{all:unset;box-sizing:border-box;flex:none;width:96px;display:flex;flex-direction:column;gap:5px;cursor:pointer}.wj-sl span{display:block;aspect-ratio:4/5;outline:1px solid var(--line)}.wj-sl canvas{width:100%;height:100%;display:block}.wj-sl small{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.06em;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wj-sl{all:unset;box-sizing:border-box;flex:none;width:96px;display:flex;flex-direction:column;gap:5px;cursor:pointer}.wj-sl span{display:block;aspect-ratio:4/5;outline:1px solid var(--line)}.wj-sl.st span{aspect-ratio:9/16}.wj-sl canvas{width:100%;height:100%;display:block}.wj-sl small{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.06em;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wj-sl.on span{outline:3px solid var(--shu);outline-offset:1px}.wj-sl.on small{color:var(--ink)}.wj-sl:focus-visible span{outline:3px solid var(--ink)}
 .wj-add{flex:none;width:96px;aspect-ratio:4/5;border:1px dashed var(--ink-soft);display:flex;align-items:center;justify-content:center}.wj-add select{width:86px;font-size:.8rem}
 .wj-ed{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:28px;align-items:start}
@@ -855,7 +855,7 @@ body.railed .sn-home{display:flex!important;margin-right:auto}
   </section>
   <section data-view="journal" hidden>
     <div class="view-head"><div class="ttl"><span class="kanji" lang="ja" aria-hidden="true">筆</span><div><span class="label">Journal · Instagram</span><h2>Beiträge</h2></div></div></div>
-    <p class="hint wj-intro">Wähl ein Format, schreib deine Texte hinein und füg Fotos hinzu. „Speichern“ erstellt die Folien als Bilder im Instagram-Format 4:5 (1080 × 1350). Auf dem iPhone kannst du sie direkt in Fotos sichern.</p>
+    <p class="hint wj-intro">Wähl ein Format, schreib deine Texte hinein und füg Fotos hinzu. „Speichern“ erstellt die Folien als Bilder im Instagram-Format 4:5 (1080 × 1350), Stories im Format 9:16 (1080 × 1920). Auf dem iPhone kannst du sie direkt in Fotos sichern.</p>
     <div id="wj"></div>
   </section>
   <section data-view="jlinks" hidden>
@@ -3418,6 +3418,7 @@ addEventListener('hashchange',route);
 /* ---------- Websites: Journal-Vorlagen und Links ---------- */
 (function(){
 var W=1080,H=1350,PAD=90;
+function SZ(p){return p&&p.size==='story'?1920:1350}
 var BGS={journal:{paper:{bg:'#ECECE8',fg:'#141414',a:'#7E3A26',m:'#4A4B47'},green:{bg:'#6E3424',fg:'#F4EEE4',a:'#E2CFA8',m:'#DCC6B8'},ink:{bg:'#141414',fg:'#ECECE8',a:'#E2CFA8',m:'#A3A49D'}},
  atelier:{paper:{bg:'#ECECE8',fg:'#141414',a:'#8E2318',m:'#4A4B47'},green:{bg:'#8E2318',fg:'#F6EFEA',a:'#F6EFEA',m:'#EBC8C0'},ink:{bg:'#141414',fg:'#ECECE8',a:'#D9482F',m:'#A3A49D'}}};
 var BGNS={journal:{paper:'Papier',green:'Rotbraun',ink:'Tusche'},atelier:{paper:'Papier',green:'Zinnober',ink:'Tusche'}};
@@ -3446,7 +3447,8 @@ var FMTS={
  buch:{n:'Rezension',label:'Gelesen',stamp:'読',slides:[['book',{}],['text',{label:'Worum es geht'}],['quote',{}],['text',{label:'Was bleibt'}],['verdict',{}]]},
  pers:{n:'Persönlicher Text',label:'Persönlich',stamp:'私',slides:[['cover',{}],['scene',{}],['text',{label:'Was ich dachte'}],['text',{label:'Was ich heute weiß'}],['end',{title:'Kennst du das?',sub:'Den ganzen Text findest du über den Link in meiner Bio.'}]]},
  wiss:{n:'Wissenschaftlicher Text',label:'Die Frage',stamp:'女',slides:[['cover',{}],['scene',{}],['research',{}],['research',{}],['research',{}],['thesis',{}],['end',{title:'Was denkst du?',sub:'Den ganzen Essay mit Quellen findest du über den Link in meiner Bio.'}]]},
- frei:{n:'Frei',label:'Journal',stamp:'筆',slides:[['cover',{}],['text',{}],['end',{}]]}
+ frei:{n:'Frei',label:'Journal',stamp:'筆',slides:[['cover',{}],['text',{}],['end',{}]]},
+ story:{n:'Story',label:'Story',stamp:'筆',size:'story',slides:[['photo',{title:'',sub:''}],['text',{label:'Neu im Journal'}],['end',{title:'Der ganze Text ist online.',sub:'Tipp auf den Link-Sticker.'}]]}
 };
 var FMTA={
  werk:{n:'Werk & Entwurf',label:'Entwurf',stamp:'描',slides:[['photo',{}],['photo',{}],['photo',{}],['text',{label:'Die Idee'}],['end',{title:'Welches Detail siehst du zuerst?',sub:'Mehr Entwürfe findest du im Highlight 描.'}]]},
@@ -3454,7 +3456,8 @@ var FMTA={
  ruhe:{n:'Ruhe',label:'Innehalten',stamp:'息',slides:[['photo',{}],['quote',{}],['end',{title:'Wann hast du heute innegehalten?',sub:''}]]},
  faq:{n:'Frage & Antwort',label:'Gefragt',stamp:'問',slides:[['cover',{}],['text',{label:'Die kurze Antwort'}],['text',{label:'Etwas genauer'}],['end',{title:'Hast du auch eine Frage?',sub:'Schreib sie mir in die Kommentare.'}]]},
  ich:{n:'Über mich',label:'Über mich',stamp:'人',slides:[['photo',{}],['text',{label:'Wer hier zeichnet'}],['end',{title:'Schön, dass du hier bist.',sub:''}]]},
- frei:{n:'Frei',label:'Atelier',stamp:'静',slides:[['cover',{}],['text',{}],['end',{}]]}
+ frei:{n:'Frei',label:'Atelier',stamp:'静',slides:[['cover',{}],['text',{}],['end',{}]]},
+ story:{n:'Story',label:'Story',stamp:'静',size:'story',slides:[['photo',{title:'',sub:''}],['text',{label:'Freie Termine'}],['end',{title:'Termin anfragen?',sub:'Schreib mir eine Nachricht.'}]]}
 };
 function fmts(b){return (b||B)==='atelier'?FMTA:FMTS}
 var STATUS=['Entwurf','Bereit','Hochgeladen'];
@@ -3490,23 +3493,24 @@ function ph(v,hint,prev){return v&&String(v).trim()?{t:v,ph:false}:{t:prev?'['+h
 function phBox(x,b,X,Y,maxW,col){if(!b.isPh)return;x.save();x.fillStyle='#E8C547';x.globalAlpha=.32;x.fillRect(X-8,Y-2,Math.min(maxW,b.w||maxW)+16,b.h+4);x.restore()}
 
 function draw(c,p,s,n,N,prev){
+  H=SZ(p);var ST=H>1350,HY=ST?250:84;
   var BG=BGS[br(p)],x=c.getContext('2d'),k=KINDS[s.kind]||KINDS.text,col=BG[s.bg]||BG[k.bg],f=s.f||{},cw=W-2*PAD;
   x.setTransform(c.width/W,0,0,c.height/H,0,0);x.clearRect(0,0,W,H);x.fillStyle=col.bg;x.fillRect(0,0,W,H);
   var photo=s.kind==='photo',im=photo?imgs[ikey(p,s)]:null;
   if(photo){
     if(im){var sc=Math.max(W/im.width,H/im.height),iw=im.width*sc,ih=im.height*sc,fx=(f.fx==null?50:+f.fx)/100,fy=(f.fy==null?50:+f.fy)/100;x.drawImage(im,(W-iw)*fx,(H-ih)*fy,iw,ih)}
     else{x.fillStyle='#2A2A28';x.fillRect(0,0,W,H);if(prev){x.fillStyle='#8A8A84';x.font='500 30px '+FM;x.textAlign='center';spaced(x,'FOTO WÄHLEN',W/2,H/2,5,'center');x.textAlign='left'}}
-    var g=x.createLinearGradient(0,0,0,260);g.addColorStop(0,'rgba(0,0,0,.45)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,260);
+    var g=x.createLinearGradient(0,0,0,HY+180);g.addColorStop(0,'rgba(0,0,0,.45)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,HY+180);
     if(f.title||f.sub){g=x.createLinearGradient(0,H-620,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.66)');x.fillStyle=g;x.fillRect(0,H-620,W,620)}
     else{g=x.createLinearGradient(0,H-240,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.4)');x.fillStyle=g;x.fillRect(0,H-240,W,240)}
     col={bg:'#141414',fg:'#FFFFFF',a:br(p)==='atelier'?'#F6EFEA':'#E2CFA8',m:'rgba(255,255,255,.82)'};
   }
   /* Kopf und Fuß */
-  x.font='500 24px '+FM;x.fillStyle=col.m;spaced(x,br(p)==='atelier'?'IANES · ATELIER':'IANES · JOURNAL',PAD,84+24,3.8);spaced(x,String(p.label||'').toUpperCase(),W-PAD,84+24,3.8,'right');
-  var sy=H-84-62;x.strokeStyle=col.a;x.lineWidth=5;rr(x,PAD+2.5,sy+2.5,57,57,6);x.stroke();x.fillStyle=col.a;x.font='700 34px '+FD;x.textAlign='center';x.fillText(p.stamp||(br(p)==='atelier'?'静':'筆'),PAD+31,sy+43);x.textAlign='left';
-  x.font='500 24px '+FM;x.fillStyle=col.m;spaced(x,n+' / '+N+(n<N?'  →':''),W-PAD,sy+40,3.8,'right');
+  x.font='500 24px '+FM;x.fillStyle=col.m;spaced(x,br(p)==='atelier'?'IANES · ATELIER':'IANES · JOURNAL',PAD,HY+24,3.8);spaced(x,String(p.label||'').toUpperCase(),W-PAD,HY+24,3.8,'right');
+  var sy=H-(ST?320:84)-62;x.strokeStyle=col.a;x.lineWidth=5;rr(x,PAD+2.5,sy+2.5,57,57,6);x.stroke();x.fillStyle=col.a;x.font='700 34px '+FD;x.textAlign='center';x.fillText(p.stamp||(br(p)==='atelier'?'静':'筆'),PAD+31,sy+43);x.textAlign='left';
+  if(!ST){x.font='500 24px '+FM;x.fillStyle=col.m;spaced(x,n+' / '+N+(n<N?'  →':''),W-PAD,sy+40,3.8,'right')}
   /* Inhalt */
-  var top=84+60,bot=sy-30,parts=[],gap=34;
+  var top=HY+60,bot=sy-30,parts=[],gap=34;
   function T(v,hint,o){var r=ph(v,hint,prev);if(!r.t)return null;var b=block(x,r.t,Object.assign({color:col.fg,bcolor:col.a,acol:col.a,mcol:col.m,rcol:REDC(col),maxW:cw},o));b.isPh=r.ph;return b}
   function add(b,extra){if(b){b.gap=extra==null?gap:extra;parts.push(b)}}
   function lab(t){add(T(t,K.label||'Überschrift',{font:'500 28px '+FM,size:28,lh:1.2,color:col.a,spacing:4.5}),26)}
@@ -3546,29 +3550,30 @@ function slug(s){return String(s||'beitrag').toLowerCase().replace(/[äöüß]/g
 function ptitle(p){var F=fmts(br(p));for(var i=0;i<p.slides.length;i++){var f=p.slides[i].f||{};if(f.title&&f.title.trim())return stripC(f.title).replace(/\*/g,'').trim();if(f.kanji&&f.kanji.trim())return f.kanji.trim()+(f.title?' · '+stripC(f.title).replace(/\*/g,''):'')}return F[p.fmt]?F[p.fmt].n:'Beitrag'}
 var DEFL={research:'Was die Forschung sagt',thesis:'Meine These',verdict:'Für wen?'};
 function mk(kind,f){var o=Object.assign({},f||{});if(DEFL[kind]&&o.label==null)o.label=DEFL[kind];return {id:uid(),kind:kind,bg:KINDS[kind].bg,f:o}}
-function newPost(fmt){var F=fmts()[fmt],p={id:uid(),brand:B,fmt:fmt,label:F.label,stamp:F.stamp,date:today(),status:'Entwurf',caption:'',tags:'',slides:F.slides.map(function(a){return mk(a[0],a[1])}),created:new Date().toISOString()};allPosts().unshift(p);save();CUR[B]=p.id;curS=0;renderJournal(B)}
+function newPost(fmt){var F=fmts()[fmt],p={id:uid(),brand:B,fmt:fmt,size:F.size||'post',label:F.label,stamp:F.stamp,date:today(),status:'Entwurf',caption:'',tags:'',slides:F.slides.map(function(a){return mk(a[0],a[1])}),created:new Date().toISOString()};allPosts().unshift(p);save();CUR[B]=p.id;curS=0;renderJournal(B)}
 function getP(){var c=CUR[B];return posts().filter(function(p){return p.id===c})[0]||null}
 
-function thumb(p,s,i,N,cls){var c=document.createElement('canvas');c.width=216;c.height=270;c.className=cls||'';draw(c,p,s,i+1,N,true);return c}
+function thumb(p,s,i,N,cls){var c=document.createElement('canvas');c.width=216;c.height=SZ(p)===1920?384:270;c.className=cls||'';draw(c,p,s,i+1,N,true);return c}
 function renderJournal(b){if(b)B=b;var FM_=fmts();
   var box=$(B==='atelier'?'#wa':'#wj'),list=posts();if(!box)return;
   if(CUR[B]&&!getP())CUR[B]=null;
   if(!CUR[B]){
     box.innerHTML='<div class="wj-new"><span class="label">Neuer Beitrag</span><div class="wj-fmts">'+Object.keys(FM_).map(function(k){return '<button class="btn ghost" type="button" data-wnew="'+k+'">+ '+FM_[k].n+'</button>'}).join('')+'</div></div>'+
-      (list.length?'<div class="wj-list">'+list.map(function(p){return '<button type="button" class="wj-card" data-wopen="'+p.id+'"><span class="wj-th" data-th="'+p.id+'"></span><span class="wj-meta"><b>'+esc(ptitle(p))+'</b><small>'+esc(FM_[p.fmt]?FM_[p.fmt].n:'')+' · '+p.slides.length+' Folien'+(p.date?' · '+deDate(p.date):'')+'</small><span class="wj-st s'+STATUS.indexOf(p.status)+'">'+esc(p.status)+'</span></span></button>'}).join('')+'</div>'
+      (list.length?'<div class="wj-list">'+list.map(function(p){return '<button type="button" class="wj-card" data-wopen="'+p.id+'"><span class="wj-th'+(p.size==='story'?' st':'')+'" data-th="'+p.id+'"></span><span class="wj-meta"><b>'+esc(ptitle(p))+'</b><small>'+esc(FM_[p.fmt]?FM_[p.fmt].n:'')+' · '+p.slides.length+(p.size==='story'?(p.slides.length===1?' Story':' Stories'):' Folien')+(p.date?' · '+deDate(p.date):'')+'</small><span class="wj-st s'+STATUS.indexOf(p.status)+'">'+esc(p.status)+'</span></span></button>'}).join('')+'</div>'
        :'<div class="empty"><b>Noch keine Beiträge</b><span>Wähl oben ein Format. Die Vorlage ist schon im richtigen Design, du ersetzt nur die Texte und Fotos.</span></div>');
     fontsReady().then(function(){list.forEach(function(p){var t=box.querySelector('[data-th="'+p.id+'"]');if(!t)return;var s=p.slides[0];(s&&s.kind==='photo'?loadImg(p,s):Promise.resolve()).then(function(){t.innerHTML='';t.appendChild(thumb(p,s,0,p.slides.length))})})});
     return}
   var p=getP();if(curS>=p.slides.length)curS=p.slides.length-1;var s=p.slides[curS],k=KINDS[s.kind];
   box.innerHTML='<div class="wj-top"><button class="btn ghost small" type="button" data-wback>← Alle Beiträge</button><div class="row"><button class="btn small" type="button" data-wsave="one">Folie speichern</button><button class="btn small" type="button" data-wsave="all">Alle '+p.slides.length+' Folien speichern</button></div></div>'+
    '<div class="toolbar wj-head"><label class="field grow"><span>Format</span><input type="text" value="'+esc(FM_[p.fmt]?FM_[p.fmt].n:'')+'" disabled></label>'+
+   '<label class="field fit"><span>Größe</span><select data-wp="size"><option value="post"'+(p.size!=='story'?' selected':'')+'>Beitrag 4:5</option><option value="story"'+(p.size==='story'?' selected':'')+'>Story 9:16</option></select></label>'+
    '<label class="field"><span>Kopfzeile rechts</span><input type="text" data-wp="label" value="'+esc(p.label)+'" maxlength="28"></label>'+
    '<label class="field fit"><span>Stempel</span><select data-wp="stamp">'+STAMPSB[B].map(function(t){return '<option'+(t===p.stamp?' selected':'')+'>'+t+'</option>'}).join('')+'</select></label>'+
    '<label class="field"><span>Geplant für</span><input type="date" data-wp="date" value="'+esc(p.date||'')+'"></label>'+
    '<label class="field"><span>Status</span><select data-wp="status">'+STATUS.map(function(t){return '<option'+(t===p.status?' selected':'')+'>'+t+'</option>'}).join('')+'</select></label></div>'+
-   '<div class="wj-strip" role="tablist" aria-label="Folien">'+p.slides.map(function(x,i){return '<button type="button" role="tab" class="wj-sl'+(i===curS?' on':'')+'" data-wsl="'+i+'" aria-selected="'+(i===curS)+'" aria-label="Folie '+(i+1)+': '+KINDS[x.kind].n+'"><span data-sth="'+i+'"></span><small>'+(i+1)+' · '+KINDS[x.kind].n+'</small></button>'}).join('')+
+   '<div class="wj-strip" role="tablist" aria-label="Folien">'+p.slides.map(function(x,i){return '<button type="button" role="tab" class="wj-sl'+(i===curS?' on':'')+(p.size==='story'?' st':'')+'" data-wsl="'+i+'" aria-selected="'+(i===curS)+'" aria-label="Folie '+(i+1)+': '+KINDS[x.kind].n+'"><span data-sth="'+i+'"></span><small>'+(i+1)+' · '+KINDS[x.kind].n+'</small></button>'}).join('')+
      '<div class="wj-add"><select data-wadd aria-label="Folie hinzufügen"><option value="">+ Folie</option>'+Object.keys(KINDS).map(function(kk){return '<option value="'+kk+'">'+KINDS[kk].n+'</option>'}).join('')+'</select></div></div>'+
-   '<div class="wj-ed"><div class="wj-prev"><canvas id="wj-c" width="1080" height="1350" aria-label="Vorschau Folie '+(curS+1)+'"></canvas><p class="hint">Gelb markiert: Platzhalter. Sie erscheinen nicht im gespeicherten Bild.</p></div>'+
+   '<div class="wj-ed"><div class="wj-prev"><canvas id="wj-c" width="1080" height="'+SZ(p)+'" aria-label="Vorschau Folie '+(curS+1)+'"></canvas><p class="hint">Gelb markiert: Platzhalter. Sie erscheinen nicht im gespeicherten Bild.</p></div>'+
    '<div class="wj-form"><div class="wj-sh"><b>Folie '+(curS+1)+' · '+k.n+'</b><span class="row"><button class="btn ghost small" type="button" data-wmv="-1"'+(curS?'':' disabled')+' aria-label="Nach links">←</button><button class="btn ghost small" type="button" data-wmv="1"'+(curS<p.slides.length-1?'':' disabled')+' aria-label="Nach rechts">→</button><button class="btn ghost small" type="button" data-wdup>Doppeln</button><button class="btn danger small" type="button" data-wdel="s">Löschen</button></span></div>'+
      '<label class="field fit"><span>Hintergrund</span><div class="seg">'+Object.keys(BGS[B]).map(function(b){return '<label><input type="radio" name="wbg" value="'+b+'"'+((s.bg||k.bg)===b?' checked':'')+'><span>'+BGNS[B][b]+'</span></label>'}).join('')+'</div></label>'+
      (function(){var BG=BGS[B],cc=BG[s.bg||k.bg]||BG[k.bg];return '<div class="field wj-col"><span>Schriftfarbe</span><div class="wj-cbar" role="toolbar" aria-label="Schriftfarbe"><button type="button" data-tcol="" title="Normal"><i style="background:'+cc.fg+'"></i>Normal</button><button type="button" data-tcol="a" title="Akzentfarbe"><i style="background:'+cc.a+'"></i>Akzent</button><button type="button" data-tcol="b" title="Akzent und fett"><i style="background:'+cc.a+'"></i><b>Fett</b></button><button type="button" data-tcol="m" title="Leise"><i style="background:'+cc.m+'"></i>Leise</button><button type="button" data-tcol="r" title="Rot"><i style="background:'+REDC(cc)+'"></i>Rot</button><button type="button" data-tbul title="Stichpunkte an oder aus"><i class="bul"></i>Stichpunkte</button></div><small>Wörter markieren, dann Farbe wählen. „Normal“ entfernt Farbe und Fett. „Stichpunkte“ macht aus jeder markierten Zeile einen Punkt.</small></div>'})()+
@@ -3587,7 +3592,7 @@ function paint(){var p=getP();if(!p)return;var c=$('#wj-c');if(c)draw(c,p,p.slid
 function repaintSoon(){cancelAnimationFrame(repaintSoon.r);repaintSoon.r=requestAnimationFrame(paint)}
 
 /* ---------- Speichern als Bild ---------- */
-function blobOf(p,s,i){var c=document.createElement('canvas');c.width=W;c.height=H;draw(c,p,s,i+1,p.slides.length,false);return new Promise(function(r){c.toBlob(r,'image/png')})}
+function blobOf(p,s,i){var c=document.createElement('canvas');c.width=W;c.height=SZ(p);draw(c,p,s,i+1,p.slides.length,false);return new Promise(function(r){c.toBlob(r,'image/png')})}
 function fname(p,i){return 'ianes-'+br(p)+'-'+slug(ptitle(p))+'-'+pad(i+1)+'.png'}
 function dl(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000)}
 var CRC=(function(){var t=[],c,n,k;for(n=0;n<256;n++){c=n;for(k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
@@ -3658,7 +3663,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   rep=lead+rep+trail;t.value=v.slice(0,a)+rep+v.slice(z);t.focus();t.setSelectionRange(a,a+rep.length);t.dispatchEvent(new Event('input',{bubbles:true}))});
 document.addEventListener('input',function(e){var t=e.target;if(!t.closest||!t.closest('#wj,#wa'))return;B=t.closest('#wa')?'atelier':'journal';var p=getP();if(!p)return;
   if(t.dataset.wf){var s=p.slides[curS];s.f=s.f||{};s.f[t.dataset.wf]=t.type==='range'?+t.value:t.value;later();repaintSoon();return}
-  if(t.dataset.wp){p[t.dataset.wp]=t.value;later();if(t.dataset.wp==='label'||t.dataset.wp==='stamp')repaintSoon()}});
+  if(t.dataset.wp){p[t.dataset.wp]=t.value;later();if(t.dataset.wp==='size'){save();renderJournal(B);return}if(t.dataset.wp==='label'||t.dataset.wp==='stamp')repaintSoon()}});
 document.addEventListener('change',function(e){var t=e.target;if(!t.closest||!t.closest('#wj,#wa'))return;B=t.closest('#wa')?'atelier':'journal';var p=getP();if(!p)return;
   if(t.name==='wbg'){p.slides[curS].bg=t.value;save();paint();return}
   if(t.dataset.wp){p[t.dataset.wp]=t.value;save();if(t.dataset.wp==='stamp')paint();return}
