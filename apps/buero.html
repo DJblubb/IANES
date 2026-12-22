@@ -620,7 +620,42 @@ footer.foot .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:
 </style>
 
 <style>
+
+/* Navigation: Bereiche links, Unterreiter oben rechts */
+.tabs a.set{color:var(--ink-soft)}
+.blk.dim,.pill.dim{opacity:.4;filter:grayscale(1);border-left-color:var(--ink-soft)!important;background:var(--paper-2)!important}
+.blk.dim:hover,.pill.dim:hover{opacity:.75}
+@media(min-width:900px){
+  body{padding-left:var(--sw,208px)}
+  header.top{position:fixed;left:0;top:0;bottom:0;width:var(--sw,208px);border-bottom:none;border-right:1px solid var(--line);background:var(--paper-2);overflow-y:auto}
+  header.top .wrap{flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:22px;padding:calc(env(safe-area-inset-top,0px) + 20px) 14px 20px max(14px,env(safe-area-inset-left,0px));min-height:100%;max-width:none}
+  .mark{margin:0;padding:4px 2px;gap:10px}.mark b{letter-spacing:.22em;font-size:.92rem}
+  .tabs{flex-direction:column;gap:3px;width:auto;max-width:none;margin:0;overflow:visible;flex:1}
+  .tabs a{padding:9px 12px;border:1px solid transparent;border-bottom-width:1px;font-size:.92rem}
+  .tabs a[aria-current="page"]{border-color:var(--ink);background:var(--paper);color:var(--ink)}
+  .tabs a.set{margin-top:auto}
+  .subnav{top:env(safe-area-inset-top,0px)!important;background:var(--paper);min-height:56px;display:flex;align-items:center}
+  .subnav .wrap{justify-content:flex-end;width:100%}
+  .wj-prev{top:72px}
+}
 /* Websites */
+.wt-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.wt-item{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;width:100%;border:1px solid var(--line);padding:14px 16px;cursor:pointer}.wt-item:hover{border-color:var(--ink)}.wt-item:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.wt-item b{font-family:var(--f-display);font-weight:500;font-size:1.25rem;line-height:1.25}.wt-item small{color:var(--ink-soft)}.wt-r{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--shu)}
+.wt-m{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.8rem;color:var(--ink-soft);margin-top:4px}
+.wt-stats{align-self:end;font-family:var(--f-mono);font-size:.72rem;color:var(--ink-soft);padding-bottom:12px}
+.wt-ed{display:flex;flex-direction:column;gap:14px;max-width:780px}
+.wt-title{font-family:var(--f-display);font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:500;border:none;border-bottom:1px solid var(--line);background:transparent;padding:6px 0;width:100%;color:var(--ink)}
+.wt-sub{font-size:1.05rem;color:var(--ink-soft);width:100%;resize:vertical}
+.wt-tools{display:flex;gap:6px;flex-wrap:wrap}
+.wt-body{width:100%;min-height:52vh;font-family:var(--f-display);font-size:1.12rem;line-height:1.75;resize:vertical;padding:18px}
+.wt-prev{max-width:720px;background:var(--paper-2);padding:clamp(18px,4vw,40px);border:1px solid var(--line)}
+.wt-prev h1{font-family:var(--f-display);font-weight:500;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;margin:6px 0 10px}.wt-prev .rubrik{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--shu);margin:0}.wt-prev .teaser{font-size:1.1rem;color:var(--ink-soft)}
+.wt-prev p,.wt-prev li{font-family:var(--f-display);font-size:1.1rem;line-height:1.8}.wt-prev h2,.wt-prev h3{font-family:var(--f-display);font-weight:500;margin:1.6em 0 .4em}.wt-prev blockquote{border-left:3px solid var(--shu);margin:1.2em 0;padding-left:18px;color:var(--ink-soft)}.wt-prev .quellen{border-top:1px solid var(--line);margin-top:2em;font-size:.9rem}.wt-prev .quellen li{font-family:var(--f-body);font-size:.88rem;line-height:1.5}
+.wq-t{font-family:var(--f-display);font-weight:500;font-size:1.2rem;margin:24px 0 10px}
+.wq-card{border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:6px;margin-bottom:10px}.wq-card.done{opacity:.75}.wq-card p{margin:0}.wq-h{display:flex;justify-content:space-between;gap:10px;align-items:center}.wq-h b{font-family:var(--f-display);font-weight:500;font-size:1.1rem}.wq-d{font-size:.9rem}
+.wq-form{margin-bottom:10px}
+
 .wj-intro{max-width:70ch;margin:-6px 0 18px}
 .wj-new{border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:10px;margin-bottom:22px}.wj-fmts{display:flex;flex-wrap:wrap;gap:8px}
 .wj-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
@@ -655,16 +690,14 @@ footer.foot .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="mark" href="#uebersicht"><span class="seal" lang="ja" aria-hidden="true">帳</span><b>IANES</b><span>Büro</span></a>
+    <a class="mark" href="#uebersicht" title="Übersicht"><span class="seal" lang="ja" aria-hidden="true">帳</span><b>IANES</b><span>Büro</span></a>
     <nav class="tabs" aria-label="Bereiche">
-      <a href="#uebersicht" data-tab="uebersicht"><i lang="ja" aria-hidden="true">総</i>Übersicht</a>
-      <a href="#kalender" data-tab="g-termine"><i lang="ja" aria-hidden="true">暦</i>Termine<span class="cnt" id="nav-req" hidden></span></a>
-      <a href="#buchungen" data-tab="g-gewerbe"><i lang="ja" aria-hidden="true">商</i>Gewerbe</a>
-      <a href="#privat" data-tab="g-privat"><i lang="ja" aria-hidden="true">家</i>Privat</a>
-      <a href="#journal" data-tab="g-web"><i lang="ja" aria-hidden="true">網</i>Websites</a>
-      <a href="#ziele" data-tab="ziele"><i lang="ja" aria-hidden="true">道</i>Ziele</a>
-      <a href="#uni" data-tab="uni"><i lang="ja" aria-hidden="true">学</i>Uni</a>
-      <a href="#einstellungen" data-tab="einstellungen"><i lang="ja" aria-hidden="true">設</i>Einstellungen</a>
+      <a href="#abeitraege" data-tab="g-atelier"><i lang="ja" aria-hidden="true">静</i>Atelier<span class="cnt" id="nav-req" hidden></span></a>
+      <a href="#jtext" data-tab="g-journal"><i lang="ja" aria-hidden="true">筆</i>Journal<span class="cnt" id="nav-jreq" hidden></span></a>
+      <a href="#kalender" data-tab="g-termine"><i lang="ja" aria-hidden="true">暦</i>Termine</a>
+      <a href="#buchungen" data-tab="g-fin"><i lang="ja" aria-hidden="true">財</i>Finanzen</a>
+      <a href="#ziele" data-tab="g-ziele"><i lang="ja" aria-hidden="true">道</i>Ziele</a>
+      <a href="#einstellungen" data-tab="einstellungen" class="set"><i lang="ja" aria-hidden="true">設</i>Einstellungen</a>
     </nav>
   </div>
 </header>
@@ -685,7 +718,7 @@ footer.foot .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:
     </div>
     <div class="grid2">
       <div class="stack">
-        <div class="panel"><div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="label">Heute</span><a class="btn link" href="#woche">Zur Woche</a></div><ul class="evlist" id="o-today"></ul>
+        <div class="panel"><div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="label">Heute</span><a class="btn link" href="#wk-privat">Zur Woche</a></div><ul class="evlist" id="o-today"></ul>
           <span class="label" style="display:block;margin-top:18px">Morgen</span><ul class="evlist" id="o-tomorrow"></ul></div>
         <div class="panel"><div class="row" style="justify-content:space-between;margin-bottom:2px"><span class="label">Wichtigste To-dos</span><a class="btn link" href="#ziele">Alle To-dos</a></div><ul class="todos" id="o-todos"></ul></div>
       </div>
@@ -749,11 +782,11 @@ footer.foot .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:
   <!-- WOCHE -->
   <section data-view="woche" hidden>
     <div class="view-head">
-      <div class="ttl"><span class="kanji" lang="ja" aria-hidden="true">週</span><div><span class="label">Wochenplan</span><h2>Woche</h2></div></div>
+      <div class="ttl"><span class="kanji" lang="ja" aria-hidden="true">週</span><div><span class="label" id="w-lbl">Wochenplan</span><h2 id="w-h2">Woche</h2></div></div>
       <div class="row">
         <button class="btn ghost" type="button" data-lwtog hidden aria-pressed="true">Louis ausblenden</button>
-        <button class="btn" type="button" data-new="plan">+ Eintrag im Wochenplan</button>
-        <button class="btn ghost" type="button" data-new="termin">+ Kalendertermin</button>
+        <button class="btn" type="button" data-new="plan" data-wk-only>+ Eintrag im Wochenplan</button>
+        <button class="btn ghost" type="button" data-new="termin" id="w-newt">+ Kalendertermin</button>
       </div>
     </div>
     <div class="week-head">
@@ -763,17 +796,17 @@ footer.foot .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:
       <button class="btn ghost small" type="button" id="w-today">Diese Woche</button>
     </div>
     <div class="panel sec" id="sec"></div>
-    <p class="note">Termine aus dem Kalender erscheinen hier automatisch. Sportkurse, Privates und Kleinkram trägst du nur hier ein. Die bleiben aus Kalender und Buchhaltung raus. Tipp: Klick in eine freie Stunde, um dort etwas einzutragen.</p>
+    <p class="note" data-wk-only>Termine aus dem Kalender erscheinen hier automatisch. Sportkurse, Privates und Kleinkram trägst du nur hier ein. Die bleiben aus Kalender und Buchhaltung raus. Tipp: Klick in eine freie Stunde, um dort etwas einzutragen.</p>
     <div class="wk" id="w-grid"></div>
     <div class="wk-list" id="w-list"></div>
     <div class="legend"><span><i style="background:var(--ink)"></i>Atelier</span><span><i style="background:var(--moss)"></i>Journal</span><span><i style="background:var(--ink-soft)"></i>Job</span><span><i style="border:1px dotted var(--ink)"></i>Uni</span><span><i style="background:var(--ochre)"></i>Freunde</span><span><i style="border:1px dashed var(--ink-soft)"></i>Privat</span><span><i class="plan"></i>Wochenplan</span></div>
-    <div class="panel" style="margin-top:28px"><span class="label">Deine feste Wochenroutine</span><ul class="routine" id="w-routine"></ul></div>
+    <div class="panel" data-wk-only style="margin-top:28px"><span class="label">Deine feste Wochenroutine</span><ul class="routine" id="w-routine"></ul></div>
   </section>
 
   <!-- ANFRAGEN -->
   <section data-view="anfragen" hidden>
     <div class="view-head">
-      <div class="ttl"><span class="kanji" lang="ja" aria-hidden="true">受</span><div><span class="label">Buchungen von der Website</span><h2>Anfragen</h2></div></div>
+      <div class="ttl"><span class="kanji" lang="ja" aria-hidden="true">受</span><div><span class="label">Atelier · Buchungen von der Website</span><h2>Anfragen</h2></div></div>
       <div class="row"><button class="btn" type="button" data-act="reqpaste">Anfrage einfügen</button></div>
     </div>
     <div class="reqbox" id="req-paste" hidden>
@@ -786,21 +819,36 @@ footer.foot .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:
   </section>
 
   <!-- ZIELE -->
-    <!-- WEBSITES -->
+    <!-- ATELIER & JOURNAL -->
+  <section data-view="abeitraege" hidden>
+    <div class="view-head"><div class="ttl"><span class="kanji" lang="ja" aria-hidden="true">描</span><div><span class="label">Atelier · Instagram</span><h2>Beiträge</h2></div></div></div>
+    <p class="hint wj-intro">Vorlagen im Atelier-Design: Papier, Tusche und Zinnober. Texte und Fotos eintragen, dann als Bilder im Format 4:5 speichern. Bis zur Anmeldung keine Preise, Buchung oder Termine in die Beiträge schreiben.</p>
+    <div id="wa"></div>
+  </section>
+  <section data-view="alinks" hidden>
+    <div class="view-head"><div class="ttl"><span class="kanji" lang="ja" aria-hidden="true">繋</span><div><span class="label">Atelier</span><h2>Links</h2></div></div></div>
+    <p class="hint">Atelier-Website und Profile. Den Rest des Atelier-Bereichs bauen wir später aus.</p>
+    <div id="wl-atelier"></div>
+  </section>
+  <section data-view="jtext" hidden>
+    <div class="view-head"><div class="ttl"><span class="kanji" lang="ja" aria-hidden="true">書</span><div><span class="label">Journal · Website</span><h2>Texteditor</h2></div></div></div>
+    <p class="hint wj-intro">Hier schreibst und sammelst du deine Texte für die Website: Essays, persönliche Texte, Rezensionen, Randnotizen. Alles wird automatisch gespeichert. Fertige Texte kopierst du als HTML oder Markdown in deine Website.</p>
+    <div id="wt"></div>
+  </section>
   <section data-view="journal" hidden>
-    <div class="view-head"><div class="ttl"><span class="kanji" lang="ja" aria-hidden="true">筆</span><div><span class="label">Websites · Journal</span><h2>Beitragsvorlagen</h2></div></div></div>
+    <div class="view-head"><div class="ttl"><span class="kanji" lang="ja" aria-hidden="true">筆</span><div><span class="label">Journal · Instagram</span><h2>Beiträge</h2></div></div></div>
     <p class="hint wj-intro">Wähl ein Format, schreib deine Texte hinein und füg Fotos hinzu. „Speichern“ erstellt die Folien als Bilder im Instagram-Format 4:5 (1080 × 1350). Auf dem iPhone kannst du sie direkt in Fotos sichern.</p>
     <div id="wj"></div>
   </section>
   <section data-view="jlinks" hidden>
-    <div class="view-head"><div class="ttl"><span class="kanji" lang="ja" aria-hidden="true">繋</span><div><span class="label">Websites · Journal</span><h2>Links</h2></div></div></div>
+    <div class="view-head"><div class="ttl"><span class="kanji" lang="ja" aria-hidden="true">繋</span><div><span class="label">Journal</span><h2>Links</h2></div></div></div>
     <p class="hint">Deine Journal-Website, Instagram und Newsletter an einem Ort. Ein Klick öffnet sie, „Kopieren“ legt den Link in die Zwischenablage, zum Beispiel für die Bio.</p>
     <div id="wl-journal"></div>
   </section>
-  <section data-view="alinks" hidden>
-    <div class="view-head"><div class="ttl"><span class="kanji" lang="ja" aria-hidden="true">静</span><div><span class="label">Websites · Atelier</span><h2>Links</h2></div></div></div>
-    <p class="hint">Atelier-Website und Profile. Den Rest des Atelier-Bereichs bauen wir später aus.</p>
-    <div id="wl-atelier"></div>
+  <section data-view="janfragen" hidden>
+    <div class="view-head"><div class="ttl"><span class="kanji" lang="ja" aria-hidden="true">受</span><div><span class="label">Journal</span><h2>Anfragen</h2></div></div><div class="row"><button class="btn" type="button" data-jrnew>+ Anfrage</button></div></div>
+    <p class="hint">Anfragen von Redaktionen, für Interviews oder Kooperationen. Sagst du mit Termin zu, steht er im Kalender unter Journal.</p>
+    <div id="wq"></div>
   </section>
 
 <section data-view="ziele" hidden>
@@ -1817,8 +1865,8 @@ function fixPriv(d){d.priv=d.priv||{};d.priv.fixed=d.priv.fixed||[];d.priv.tx=d.
 function fixJobs(d){d.jobs=d.jobs||{};d.jobs.emps=d.jobs.emps||[];d.jobs.slips=d.jobs.slips||[];d.jobs.wk=d.jobs.wk||[];d.jobs.days=d.jobs.days||{};d.jobs.ho=d.jobs.ho||{};d.jobs.rate=d.jobs.rate||0.38}
 /* Änderungsstempel: merkt sich pro Eintrag, wann er zuletzt geändert wurde, und was gelöscht wurde */
 var snap={},snapInit=false;
-function colls(d){return [['bookings',d.bookings],['events',d.events],['plan',d.plan],['pfixed',d.priv.fixed],['ptx',d.priv.tx],['jemps',d.jobs.emps],['jslips',d.jobs.slips],['jwk',d.jobs.wk],['todos',d.goals.todos],['goals',d.goals.list],['xp',d.goals.xp],['mods',d.uni.mods],['progs',d.uni.programs],['reqs',d.reqs],['loans',d.loans||(d.loans=[])],['wposts',d.wposts||(d.wposts=[])],['wlinks',d.wlinks||(d.wlinks=[])]]}
-function setColl(d,k,a){if(k==='bookings')d.bookings=a;else if(k==='events')d.events=a;else if(k==='plan')d.plan=a;else if(k==='pfixed')d.priv.fixed=a;else if(k==='ptx')d.priv.tx=a;else if(k==='jemps')d.jobs.emps=a;else if(k==='jslips')d.jobs.slips=a;else if(k==='jwk')d.jobs.wk=a;else if(k==='todos')d.goals.todos=a;else if(k==='goals')d.goals.list=a;else if(k==='xp')d.goals.xp=a;else if(k==='mods')d.uni.mods=a;else if(k==='reqs')d.reqs=a;else if(k==='loans')d.loans=a;else if(k==='wposts')d.wposts=a;else if(k==='wlinks')d.wlinks=a;else d.uni.programs=a}
+function colls(d){return [['bookings',d.bookings],['events',d.events],['plan',d.plan],['pfixed',d.priv.fixed],['ptx',d.priv.tx],['jemps',d.jobs.emps],['jslips',d.jobs.slips],['jwk',d.jobs.wk],['todos',d.goals.todos],['goals',d.goals.list],['xp',d.goals.xp],['mods',d.uni.mods],['progs',d.uni.programs],['reqs',d.reqs],['loans',d.loans||(d.loans=[])],['wposts',d.wposts||(d.wposts=[])],['wlinks',d.wlinks||(d.wlinks=[])],['wtexts',d.wtexts||(d.wtexts=[])],['jreqs',d.jreqs||(d.jreqs=[])]]}
+function setColl(d,k,a){if(k==='bookings')d.bookings=a;else if(k==='events')d.events=a;else if(k==='plan')d.plan=a;else if(k==='pfixed')d.priv.fixed=a;else if(k==='ptx')d.priv.tx=a;else if(k==='jemps')d.jobs.emps=a;else if(k==='jslips')d.jobs.slips=a;else if(k==='jwk')d.jobs.wk=a;else if(k==='todos')d.goals.todos=a;else if(k==='goals')d.goals.list=a;else if(k==='xp')d.goals.xp=a;else if(k==='mods')d.uni.mods=a;else if(k==='reqs')d.reqs=a;else if(k==='loans')d.loans=a;else if(k==='wposts')d.wposts=a;else if(k==='wlinks')d.wlinks=a;else if(k==='wtexts')d.wtexts=a;else if(k==='jreqs')d.jreqs=a;else d.uni.programs=a}
 function sig(x){var c=Object.assign({},x);delete c.u;return JSON.stringify(c)}
 function setSig(){return JSON.stringify([db.settings,db.priv.set,db.priv.wealth||null,db.jobs.days,db.jobs.ho,db.jobs.rate,db.sec||null,db.reqSet||null])}
 function initSnap(){snap={};colls(db).forEach(function(c){(c[1]||[]).forEach(function(x){snap[x.id]=sig(x)})});snap.__s=setSig();snapInit=true}
@@ -1831,7 +1879,7 @@ function stamp(){
   if(changed)db.updated=ts;
 }
 function fixGoals(d){d.goals=d.goals||{};['todos','list','xp'].forEach(function(k){d.goals[k]=d.goals[k]||[]});var U=d.uni=d.uni||{};U.mods=U.mods||[];U.programs=U.programs||[];if(!U.programs.length&&(U.mods.length||(U.sem&&U.sem.name)))U.programs.push({id:'prog-main',name:'Mein Studium',degree:'Bachelor',school:'',target:U.target||180,status:'aktiv',sem:U.sem||{name:'',start:'',end:''},note:''});U.programs.forEach(function(p){p.sem=p.sem||{name:'',start:'',end:''}});if(U.programs.length)U.mods.forEach(function(m){if(!m.prog)m.prog=U.programs[0].id});if(!U.active||(U.active!=='alle'&&!U.programs.some(function(p){return p.id===U.active}))||(U.active==='alle'&&U.programs.length<2))U.active=U.programs.length?U.programs[0].id:'alle';delete U.sem;delete U.target}
-function fixAll(d){d.plan=d.plan||[];d.loans=d.loans||[];d.wposts=d.wposts||[];d.wlinks=d.wlinks||[];d.reqs=d.reqs||[];fixPriv(d);fixJobs(d);fixGoals(d);d.deleted=d.deleted||{};return d}
+function fixAll(d){d.plan=d.plan||[];d.loans=d.loans||[];d.wposts=d.wposts||[];d.wlinks=d.wlinks||[];d.wtexts=d.wtexts||[];d.jreqs=d.jreqs||[];d.reqs=d.reqs||[];fixPriv(d);fixJobs(d);fixGoals(d);d.deleted=d.deleted||{};return d}
 function deDT(s){var d=new Date(s);return isNaN(d)?'unbekannt':pad(d.getDate())+'.'+pad(d.getMonth()+1)+'.'+d.getFullYear()+', '+pad(d.getHours())+':'+pad(d.getMinutes())+' Uhr'}
 function save(){setTimeout(function(){if(typeof lwQueuePut==='function')lwQueuePut()},0);stamp();try{localStorage.setItem(KEY,JSON.stringify(db));storageOK=true}catch(e){storageOK=false}renderBanners();clearTimeout(uniT);uniT=setTimeout(function(){if(db&&!db.demo)writeUniBridge()},500);if(typeof renderNav==='function'){var hh=location.hash.slice(1);renderNav(VIEWS.indexOf(hh)<0?'uebersicht':hh)}}
 
@@ -1985,19 +2033,20 @@ function renderBanners(){
 }
 
 /* ---------- Routing ---------- */
-var VIEWS=['uebersicht','buchungen','kalender','woche','anfragen','ziele','uni','jobs','privat','vermoegen','auswertung','steuer','gsteuer','kredite','gkredite','einstellungen','journal','jlinks','alinks'];
-var GROUPS={termine:{views:['kalender','woche','anfragen'],tab:'g-termine'},gewerbe:{views:['buchungen','auswertung','gsteuer','gkredite'],tab:'g-gewerbe'},priv:{views:['privat','vermoegen','jobs','steuer','kredite'],tab:'g-privat'},web:{views:['journal','jlinks','alinks'],tab:'g-web'}};
-var SUBLBL={kalender:['暦','Kalender'],woche:['週','Woche'],anfragen:['受','Anfragen'],buchungen:['帳','Buchungen'],auswertung:['計','Auswertung'],jobs:['職','Jobs'],privat:['家','Monat'],vermoegen:['財','Sparplan'],steuer:['税','Steuer'],gsteuer:['税','Steuer'],kredite:['借','Kredite'],gkredite:['借','Kredite'],journal:['筆','Journal · Vorlagen'],jlinks:['繋','Journal · Links'],alinks:['静','Atelier · Links']};
-var lastIn={termine:'kalender',gewerbe:'buchungen',priv:'privat',web:'journal'};
+var WKA=['atelier','journal','job','uni','freunde','privat'],WKN={atelier:'Atelier',journal:'Journal',job:'Jobs',uni:'Uni',freunde:'Freunde',privat:'Privat'};
+var VIEWS=['uebersicht','buchungen','kalender','anfragen','ziele','uni','jobs','privat','vermoegen','auswertung','steuer','gsteuer','kredite','gkredite','einstellungen','journal','jlinks','alinks','abeitraege','jtext','janfragen'].concat(WKA.map(function(a){return 'wk-'+a}));
+var GROUPS={atelier:{views:['abeitraege','alinks','anfragen'],tab:'g-atelier'},journal:{views:['jtext','journal','jlinks','janfragen'],tab:'g-journal'},termine:{views:['kalender'].concat(WKA.map(function(a){return 'wk-'+a})),tab:'g-termine'},fin:{views:['buchungen','auswertung','gsteuer','gkredite','privat','vermoegen','jobs','steuer','kredite'],tab:'g-fin'},ziele:{views:['ziele','uni'],tab:'g-ziele'}};
+var SUBLBL={abeitraege:['描','Beiträge'],alinks:['繋','Links'],anfragen:['受','Anfragen'],jtext:['書','Texteditor'],journal:['筆','Beiträge'],jlinks:['繋','Links'],janfragen:['受','Anfragen'],kalender:['暦','Kalender'],'wk-atelier':['静','Atelier'],'wk-journal':['筆','Journal'],'wk-job':['職','Jobs'],'wk-uni':['学','Uni'],'wk-freunde':['友','Freunde'],'wk-privat':['家','Privat'],buchungen:['帳','Gewerbe · Buchungen'],auswertung:['計','Gewerbe · Auswertung'],gsteuer:['税','Gewerbe · Steuer'],gkredite:['借','Gewerbe · Kredite'],privat:['家','Privat · Monat'],vermoegen:['財','Privat · Sparplan'],jobs:['職','Privat · Jobs'],steuer:['税','Privat · Steuer'],kredite:['借','Privat · Kredite'],ziele:['道','Ziele'],uni:['学','Studium']};
+var lastIn={atelier:'abeitraege',journal:'jtext',termine:'kalender',fin:'buchungen',ziele:'ziele'};
 function groupOf(v){for(var g in GROUPS)if(GROUPS[g].views.indexOf(v)>-1)return g;return null}
 function renderNav(h){var g=groupOf(h),sn=$('#subnav');if(g)lastIn[g]=h;
   $$('.tabs a').forEach(function(a){var on=a.dataset.tab===h||(g&&a.dataset.tab===GROUPS[g].tab);for(var gg in GROUPS)if(a.dataset.tab===GROUPS[gg].tab)a.setAttribute('href','#'+lastIn[gg]);if(on){a.setAttribute('aria-current','page');var tb=a.parentNode;if(a.offsetLeft+a.offsetWidth>tb.scrollLeft+tb.clientWidth||a.offsetLeft<tb.scrollLeft)tb.scrollLeft=a.offsetLeft-12}else a.removeAttribute('aria-current')});
-  var nr=(db.reqs||[]).filter(function(r){return r.status==='offen'}).length,cn=$('#nav-req');cn.hidden=!nr;cn.textContent=nr;
+  var nr=(db.reqs||[]).filter(function(r){return r.status==='offen'}).length,cn=$('#nav-req');cn.hidden=!nr;cn.textContent=nr;var njr=(db.jreqs||[]).filter(function(r){return r.status==='offen'}).length,cj=$('#nav-jreq');cj.hidden=!njr;cj.textContent=njr;
   if(!g){sn.hidden=true;return}sn.hidden=false;sn.style.setProperty('--hh',$('header.top').offsetHeight+'px');
-  sn.innerHTML='<div class="wrap">'+GROUPS[g].views.map(function(v){return '<a href="#'+v+'"'+(v===h?' aria-current="page"':'')+'><i lang="ja" aria-hidden="true">'+SUBLBL[v][0]+'</i>'+SUBLBL[v][1]+(v==='anfragen'&&nr?' <span class="cnt">'+nr+'</span>':'')+'</a>'}).join('')+'</div>'}
+  sn.innerHTML='<div class="wrap">'+GROUPS[g].views.map(function(v){return '<a href="#'+v+'"'+(v===h?' aria-current="page"':'')+'><i lang="ja" aria-hidden="true">'+SUBLBL[v][0]+'</i>'+SUBLBL[v][1]+(v==='anfragen'&&nr?' <span class="cnt">'+nr+'</span>':'')+(v==='janfragen'&&njr?' <span class="cnt">'+njr+'</span>':'')+'</a>'}).join('')+'</div>'}
 function route(){
-  var h=location.hash.slice(1);if(VIEWS.indexOf(h)<0)h='uebersicht';
-  $$('[data-view]').forEach(function(s){s.hidden=s.dataset.view!==h});
+  var h=location.hash.slice(1);if(h==='woche'){location.replace('#wk-privat');return}if(VIEWS.indexOf(h)<0)h='uebersicht';var sec=h.indexOf('wk-')===0?'woche':h;
+  $$('[data-view]').forEach(function(s){s.hidden=s.dataset.view!==sec});
   renderNav(h);
   render();
 }
@@ -2364,8 +2413,8 @@ document.addEventListener('click',function(ev){var t=ev.target.closest('[data-gw
 
 function render(){
   renderBanners();
-  var v=location.hash.slice(1)||'uebersicht';
-  if(v==='buchungen')renderBookings();else if(v==='kalender')renderCalendar();else if(v==='woche')renderWeek();else if(v==='privat')renderPrivate();else if(v==='vermoegen')renderWealth();else if(v==='jobs')renderJobs();else if(v==='anfragen')renderReqs();else if(v==='ziele')renderGoals();else if(v==='uni')renderUni();else if(v==='auswertung')renderReport();else if(v==='steuer')renderTax();else if(v==='gsteuer')renderGTax();else if(v==='kredite')renderLoans('privat');else if(v==='gkredite')renderLoans('gewerbe');else if(v==='einstellungen')renderSettings();else if(v==='journal'){if(window.renderWebJournal)renderWebJournal()}else if(v==='jlinks'||v==='alinks'){if(window.renderWebLinks)renderWebLinks(v==='jlinks'?'journal':'atelier')}else renderOverview();
+  var v=location.hash.slice(1)||'uebersicht';if(v.indexOf('wk-')===0){renderWeek();return}if(v==='abeitraege'){if(window.renderWebJournal)renderWebJournal('atelier');return}if(v==='jtext'){if(window.renderWebText)renderWebText();return}if(v==='janfragen'){if(window.renderWebJReqs)renderWebJReqs();return}
+  if(v==='buchungen')renderBookings();else if(v==='kalender')renderCalendar();else if(v==='woche')renderWeek();else if(v==='privat')renderPrivate();else if(v==='vermoegen')renderWealth();else if(v==='jobs')renderJobs();else if(v==='anfragen')renderReqs();else if(v==='ziele')renderGoals();else if(v==='uni')renderUni();else if(v==='auswertung')renderReport();else if(v==='steuer')renderTax();else if(v==='gsteuer')renderGTax();else if(v==='kredite')renderLoans('privat');else if(v==='gkredite')renderLoans('gewerbe');else if(v==='einstellungen')renderSettings();else if(v==='journal'){if(window.renderWebJournal)renderWebJournal('journal')}else if(v==='jlinks'||v==='alinks'){if(window.renderWebLinks)renderWebLinks(v==='jlinks'?'journal':'atelier')}else renderOverview();
 }
 
 /* ---------- Dialog: Buchung ---------- */
@@ -2592,6 +2641,8 @@ function weekItems(ds){
   db.plan.forEach(function(p){if(planOn(p,ds))out.push({k:'plan',id:p.id,title:p.title,sub:PCATS[p.cat]||'',cls:'plan '+p.cat,start:p.start,end:p.end,allday:!p.start})});
   return out;
 }
+function wkArea(){var h=location.hash.slice(1);return h.indexOf('wk-')===0?h.slice(3):''}
+function itemArea(x){return x.k==='ev'?String(x.cls).split(' ')[0]:x.k==='mod'?'uni':x.k==='req'?'atelier':x.k==='plan'?'privat':x.k==='lw'?'freunde':''}
 function blkAttr(it){if(it.k==='lw')return 'data-lwi="'+esc(it.info)+'"';return it.k==='req'?'data-req="'+it.id+'"':it.k==='ev'?'data-ev="'+it.id+'"':it.k==='mod'?'data-mod="'+it.id+'"':'data-plan="'+it.id+'"'}
 function renderWeek(){
   var s0=st.wStart,days=[],t=today();for(var i=0;i<7;i++)days.push(addDays(s0,i));
@@ -2600,7 +2651,8 @@ function renderWeek(){
   var g='<div class="wh"></div>';
   days.forEach(function(ds,i){var d=parseISO(ds);g+='<div class="wh'+(ds===t?' today':'')+'">'+WD[i]+'<b>'+d.getDate()+'</b></div>'});
   g+='<div class="adl">ganz-<br>tags</div>';
-  var per=days.map(function(ds){return weekItems(ds).concat(lwItems(ds)).concat(festItems(ds))});
+  var WA=wkArea();var per=days.map(function(ds){return weekItems(ds).concat(lwItems(ds)).map(function(x){if(WA&&itemArea(x)!==WA)x.cls+=' dim';return x})});
+  $('#w-h2').textContent='Woche · '+(WKN[WA]||'Alle');$('#w-lbl').textContent=WA?'Andere Bereiche siehst du grau':'Wochenplan';$$('[data-wk-only]').forEach(function(el){el.hidden=WA!=='privat'});$('#w-newt').textContent=WA==='privat'?'+ Kalendertermin':'+ Termin';
   per.forEach(function(items){g+='<div class="ad">'+items.filter(function(x){return x.allday}).map(function(x){return '<button type="button" class="ab pill '+x.cls+'" '+blkAttr(x)+' title="'+esc(x.title)+'">'+(x.cont?'↳ ':'')+esc(x.title)+'</button>'}).join('')+'</div>'});
   g+='<div class="hrs">';for(var h=H0;h<H1;h++)g+='<div class="hl">'+pad(h)+':00</div>';g+='</div>';
   per.forEach(function(items,i){
@@ -3293,10 +3345,10 @@ document.addEventListener('click',function(ev){
   if(t.dataset.ptx){var tx=db.priv.tx.find(function(x){return x.id===t.dataset.ptx});if(tx)openPF('tx',tx);return}
   if(t.dataset.plan){var pp=db.plan.find(function(x){return x.id===t.dataset.plan});if(pp)openPlan(pp);return}
   if(t.dataset.padd){openPlan(null,{rep:'o',date:t.dataset.padd,wd:(parseISO(t.dataset.padd).getDay()+6)%7});return}
-  if(t.dataset.wcol){var r=t.getBoundingClientRect(),hh=r.height/(H1-H0),hr=Math.min(H1-1,H0+Math.floor((ev.clientY-r.top)/hh)),dd=t.dataset.wcol;openPlan(null,{rep:'o',date:dd,wd:(parseISO(dd).getDay()+6)%7,start:pad(hr)+':00',end:pad(hr+1)+':00'});return}
+  if(t.dataset.wcol){var r=t.getBoundingClientRect(),hh=r.height/(H1-H0),hr=Math.min(H1-1,H0+Math.floor((ev.clientY-r.top)/hh)),dd=t.dataset.wcol,wa=wkArea();if(wa&&wa!=='privat'){openEvent(null,dd,{area:wa,kind:KINDS[wa][0],start:pad(hr)+':00',end:pad(hr+1)+':00'});return}openPlan(null,{rep:'o',date:dd,wd:(parseISO(dd).getDay()+6)%7,start:pad(hr)+':00',end:pad(hr+1)+':00'});return}
   if(t.dataset.close!==undefined){t.closest('dialog').close();return}
   if(t.dataset.act==='secsettings'){openSec();return}if(t.dataset.act==='reqpaste'){var bx=$('#req-paste');bx.hidden=!bx.hidden;if(!bx.hidden)$('#req-text').focus();return}if(t.dataset.act==='reqread'){reqRead();return}if(t.dataset.act==='secnext'){st.wStart=addDays(st.wStart,7);renderWeek();return}if(t.dataset.act==='secreset'){st.secSkip={};renderWeek();return}
-  if(t.dataset.new){if(t.dataset.new==='todo'){openTodo(null,{goalId:t.dataset.gid||''});return}if(t.dataset.new==='goal'){openGoal();return}if(t.dataset.new==='mod'){openMod();return}if(t.dataset.new==='uexam'){openEvent(null,today(),{area:'uni',kind:'Prüfung',title:'',prog:curProg()?curProg().id:''});return}if(t.dataset.new==='prog'){openProg();return}if(t.dataset.new==='jemp'){openEmp();return}if(t.dataset.new==='jslip'){openSlip();return}if(t.dataset.new==='jwk'){openWK();return}if(t.dataset.new==='pfix'){openPF('fix',null,'out');return}if(t.dataset.new==='ptx-out'||t.dataset.new==='ptx-in'){openPF('tx',null,t.dataset.new==='ptx-in'?'in':'out');return}if(t.dataset.new==='plan'){openPlan(null,{date:today(),wd:(new Date().getDay()+6)%7});return}if(t.dataset.new==='termin')openEvent(null,location.hash==='#kalender'?st.cSel:location.hash==='#woche'&&st.wStart>today()?st.wStart:today());else openBooking(null,{type:t.dataset.new,area:st.oArea==='journal'||st.bArea==='journal'?'journal':'atelier'});return}
+  if(t.dataset.new){if(t.dataset.new==='todo'){openTodo(null,{goalId:t.dataset.gid||''});return}if(t.dataset.new==='goal'){openGoal();return}if(t.dataset.new==='mod'){openMod();return}if(t.dataset.new==='uexam'){openEvent(null,today(),{area:'uni',kind:'Prüfung',title:'',prog:curProg()?curProg().id:''});return}if(t.dataset.new==='prog'){openProg();return}if(t.dataset.new==='jemp'){openEmp();return}if(t.dataset.new==='jslip'){openSlip();return}if(t.dataset.new==='jwk'){openWK();return}if(t.dataset.new==='pfix'){openPF('fix',null,'out');return}if(t.dataset.new==='ptx-out'||t.dataset.new==='ptx-in'){openPF('tx',null,t.dataset.new==='ptx-in'?'in':'out');return}if(t.dataset.new==='plan'){openPlan(null,{date:today(),wd:(new Date().getDay()+6)%7});return}if(t.dataset.new==='termin')openEvent(null,location.hash==='#kalender'?st.cSel:location.hash.indexOf('#wk-')===0&&st.wStart>today()?st.wStart:today(),wkArea()?{area:wkArea(),kind:KINDS[wkArea()][0]}:undefined);else openBooking(null,{type:t.dataset.new,area:st.oArea==='journal'||st.bArea==='journal'?'journal':'atelier'});return}
   if(t.dataset.bk){openBooking(db.bookings.find(function(b){return b.id===t.dataset.bk}));return}
   if(t.dataset.ev){var e=db.events.find(function(x){return x.id===t.dataset.ev});if(e)openEvent(e);return}
   if(t.dataset.day){st.cSel=t.dataset.day;var d=parseISO(st.cSel);if(d.getMonth()!==st.cM){st.cM=d.getMonth();st.cY=d.getFullYear()}renderCalendar();return}
@@ -3333,10 +3385,13 @@ addEventListener('hashchange',route);
 /* ---------- Websites: Journal-Vorlagen und Links ---------- */
 (function(){
 var W=1080,H=1350,PAD=90;
-var BG={paper:{bg:'#ECECE8',fg:'#141414',a:'#7E3A26',m:'#4A4B47'},green:{bg:'#6E3424',fg:'#F4EEE4',a:'#E2CFA8',m:'#DCC6B8'},ink:{bg:'#141414',fg:'#ECECE8',a:'#E2CFA8',m:'#A3A49D'}};
-var BGN={paper:'Papier',green:'Rotbraun',ink:'Tusche'};
+var BGS={journal:{paper:{bg:'#ECECE8',fg:'#141414',a:'#7E3A26',m:'#4A4B47'},green:{bg:'#6E3424',fg:'#F4EEE4',a:'#E2CFA8',m:'#DCC6B8'},ink:{bg:'#141414',fg:'#ECECE8',a:'#E2CFA8',m:'#A3A49D'}},
+ atelier:{paper:{bg:'#ECECE8',fg:'#141414',a:'#8E2318',m:'#4A4B47'},green:{bg:'#8E2318',fg:'#F6EFEA',a:'#F6EFEA',m:'#EBC8C0'},ink:{bg:'#141414',fg:'#ECECE8',a:'#D9482F',m:'#A3A49D'}}};
+var BGNS={journal:{paper:'Papier',green:'Rotbraun',ink:'Tusche'},atelier:{paper:'Papier',green:'Zinnober',ink:'Tusche'}};
+var B='journal',CUR={journal:null,atelier:null};
+function br(p){return p&&p.brand==='atelier'?'atelier':'journal'}
 var FM='"IBM Plex Mono",ui-monospace,Menlo,monospace',FD='"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif',FB='"Manrope",system-ui,-apple-system,sans-serif';
-var STAMPS=['和','女','美','読','私','間','筆'];
+var STAMPSB={journal:['和','女','美','読','私','間','筆'],atelier:['静','描','札','息','人','問']};var STAMPS=STAMPSB.journal.concat(STAMPSB.atelier);
 /* Folienarten: Felder [key,Beschriftung,Typ,Platzhalter] */
 var KINDS={
  cover:{n:'Titel',bg:'paper',f:[['title','Titel oder Frage','area','Warum darf ich diesen Berg nicht betreten?'],['sub','Unterzeile','area','Eine Frage über Japan, Frauen und heilige Orte']]},
@@ -3360,13 +3415,23 @@ var FMTS={
  wiss:{n:'Wissenschaftlicher Text',label:'Die Frage',stamp:'女',slides:[['cover',{}],['scene',{}],['research',{}],['research',{}],['research',{}],['thesis',{}],['end',{title:'Was denkst du?',sub:'Den ganzen Essay mit Quellen findest du über den Link in meiner Bio.'}]]},
  frei:{n:'Frei',label:'Journal',stamp:'筆',slides:[['cover',{}],['text',{}],['end',{}]]}
 };
+var FMTA={
+ werk:{n:'Werk & Entwurf',label:'Entwurf',stamp:'描',slides:[['photo',{}],['photo',{}],['photo',{}],['text',{label:'Die Idee'}],['end',{title:'Welches Detail siehst du zuerst?',sub:'Mehr Entwürfe findest du im Highlight 描.'}]]},
+ wissen:{n:'Wissen',label:'Kurz erklärt',stamp:'札',slides:[['cover',{}],['text',{label:'Was es bedeutet'}],['text',{label:'Worauf du achten solltest'}],['list',{label:'Auf einen Blick'}],['end',{title:'Was möchtest du noch wissen?',sub:'Speichere den Beitrag, wenn du ihn später brauchst.'}]]},
+ ruhe:{n:'Ruhe',label:'Innehalten',stamp:'息',slides:[['photo',{}],['quote',{}],['end',{title:'Wann hast du heute innegehalten?',sub:''}]]},
+ faq:{n:'Frage & Antwort',label:'Gefragt',stamp:'問',slides:[['cover',{}],['text',{label:'Die kurze Antwort'}],['text',{label:'Etwas genauer'}],['end',{title:'Hast du auch eine Frage?',sub:'Schreib sie mir in die Kommentare.'}]]},
+ ich:{n:'Über mich',label:'Über mich',stamp:'人',slides:[['photo',{}],['text',{label:'Wer hier zeichnet'}],['end',{title:'Schön, dass du hier bist.',sub:''}]]},
+ frei:{n:'Frei',label:'Atelier',stamp:'静',slides:[['cover',{}],['text',{}],['end',{}]]}
+};
+function fmts(b){return (b||B)==='atelier'?FMTA:FMTS}
 var STATUS=['Entwurf','Bereit','Hochgeladen'];
 var LKINDS=[['website','Website','◎'],['instagram','Instagram','◇'],['newsletter','Newsletter','✉'],['tiktok','TikTok','♪'],['pinterest','Pinterest','✿'],['linkedin','LinkedIn','in'],['youtube','YouTube','▷'],['mail','E-Mail','@'],['other','Sonstiges','·']];
 var LSUG={journal:[['website','Journal-Website'],['instagram','@ianes.journal'],['newsletter','Briefe']],atelier:[['website','Atelier-Website'],['instagram','@ianes.atelier']]};
 
-function posts(){db.wposts=db.wposts||[];return db.wposts}
+function allPosts(){db.wposts=db.wposts||[];return db.wposts}
+function posts(){return allPosts().filter(function(p){return br(p)===B})}
 function links(){db.wlinks=db.wlinks||[];return db.wlinks}
-var cur=null,curS=0,imgs={},saveT=null,delArm=null;
+var curS=0,imgs={},saveT=null,delArm=null;
 function later(){clearTimeout(saveT);saveT=setTimeout(save,450)}
 
 /* ---------- Bilder (IndexedDB) ---------- */
@@ -3390,7 +3455,7 @@ function ph(v,hint,prev){return v&&String(v).trim()?{t:v,ph:false}:{t:prev?'['+h
 function phBox(x,b,X,Y,maxW,col){if(!b.isPh)return;x.save();x.fillStyle='#E8C547';x.globalAlpha=.32;x.fillRect(X-8,Y-2,Math.min(maxW,b.w||maxW)+16,b.h+4);x.restore()}
 
 function draw(c,p,s,n,N,prev){
-  var x=c.getContext('2d'),k=KINDS[s.kind]||KINDS.text,col=BG[s.bg]||BG[k.bg],f=s.f||{},cw=W-2*PAD;
+  var BG=BGS[br(p)],x=c.getContext('2d'),k=KINDS[s.kind]||KINDS.text,col=BG[s.bg]||BG[k.bg],f=s.f||{},cw=W-2*PAD;
   x.setTransform(c.width/W,0,0,c.height/H,0,0);x.clearRect(0,0,W,H);x.fillStyle=col.bg;x.fillRect(0,0,W,H);
   var photo=s.kind==='photo',im=photo?imgs[ikey(p,s)]:null;
   if(photo){
@@ -3399,11 +3464,11 @@ function draw(c,p,s,n,N,prev){
     var g=x.createLinearGradient(0,0,0,260);g.addColorStop(0,'rgba(0,0,0,.45)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,260);
     if(f.title||f.sub){g=x.createLinearGradient(0,H-620,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.66)');x.fillStyle=g;x.fillRect(0,H-620,W,620)}
     else{g=x.createLinearGradient(0,H-240,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.4)');x.fillStyle=g;x.fillRect(0,H-240,W,240)}
-    col={bg:'#141414',fg:'#FFFFFF',a:'#E2CFA8',m:'rgba(255,255,255,.82)'};
+    col={bg:'#141414',fg:'#FFFFFF',a:br(p)==='atelier'?'#F6EFEA':'#E2CFA8',m:'rgba(255,255,255,.82)'};
   }
   /* Kopf und Fuß */
-  x.font='500 24px '+FM;x.fillStyle=col.m;spaced(x,'IANES · JOURNAL',PAD,84+24,3.8);spaced(x,String(p.label||'').toUpperCase(),W-PAD,84+24,3.8,'right');
-  var sy=H-84-62;x.strokeStyle=col.a;x.lineWidth=5;rr(x,PAD+2.5,sy+2.5,57,57,6);x.stroke();x.fillStyle=col.a;x.font='700 34px '+FD;x.textAlign='center';x.fillText(p.stamp||'筆',PAD+31,sy+43);x.textAlign='left';
+  x.font='500 24px '+FM;x.fillStyle=col.m;spaced(x,br(p)==='atelier'?'IANES · ATELIER':'IANES · JOURNAL',PAD,84+24,3.8);spaced(x,String(p.label||'').toUpperCase(),W-PAD,84+24,3.8,'right');
+  var sy=H-84-62;x.strokeStyle=col.a;x.lineWidth=5;rr(x,PAD+2.5,sy+2.5,57,57,6);x.stroke();x.fillStyle=col.a;x.font='700 34px '+FD;x.textAlign='center';x.fillText(p.stamp||(br(p)==='atelier'?'静':'筆'),PAD+31,sy+43);x.textAlign='left';
   x.font='500 24px '+FM;x.fillStyle=col.m;spaced(x,n+' / '+N+(n<N?'  →':''),W-PAD,sy+40,3.8,'right');
   /* Inhalt */
   var top=84+60,bot=sy-30,parts=[],gap=34;
@@ -3443,34 +3508,34 @@ function fontsReady(p){var t='IANES JOURNAL 0123456789 ÄÖÜäöüß„“·→
 
 /* ---------- Beiträge ---------- */
 function slug(s){return String(s||'beitrag').toLowerCase().replace(/[äöüß]/g,function(c){return {'ä':'ae','ö':'oe','ü':'ue','ß':'ss'}[c]}).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'beitrag'}
-function ptitle(p){for(var i=0;i<p.slides.length;i++){var f=p.slides[i].f||{};if(f.title&&f.title.trim())return f.title.trim();if(f.kanji&&f.kanji.trim())return f.kanji.trim()+(f.title?' · '+f.title:'')}return FMTS[p.fmt]?FMTS[p.fmt].n:'Beitrag'}
+function ptitle(p){var F=fmts(br(p));for(var i=0;i<p.slides.length;i++){var f=p.slides[i].f||{};if(f.title&&f.title.trim())return f.title.trim();if(f.kanji&&f.kanji.trim())return f.kanji.trim()+(f.title?' · '+f.title:'')}return F[p.fmt]?F[p.fmt].n:'Beitrag'}
 var DEFL={research:'Was die Forschung sagt',thesis:'Meine These',verdict:'Für wen?'};
 function mk(kind,f){var o=Object.assign({},f||{});if(DEFL[kind]&&o.label==null)o.label=DEFL[kind];return {id:uid(),kind:kind,bg:KINDS[kind].bg,f:o}}
-function newPost(fmt){var F=FMTS[fmt],p={id:uid(),fmt:fmt,label:F.label,stamp:F.stamp,date:today(),status:'Entwurf',caption:'',tags:'',slides:F.slides.map(function(a){return mk(a[0],a[1])}),created:new Date().toISOString()};posts().unshift(p);save();cur=p.id;curS=0;renderJournal()}
-function getP(){return posts().filter(function(p){return p.id===cur})[0]||null}
+function newPost(fmt){var F=fmts()[fmt],p={id:uid(),brand:B,fmt:fmt,label:F.label,stamp:F.stamp,date:today(),status:'Entwurf',caption:'',tags:'',slides:F.slides.map(function(a){return mk(a[0],a[1])}),created:new Date().toISOString()};allPosts().unshift(p);save();CUR[B]=p.id;curS=0;renderJournal(B)}
+function getP(){var c=CUR[B];return posts().filter(function(p){return p.id===c})[0]||null}
 
 function thumb(p,s,i,N,cls){var c=document.createElement('canvas');c.width=216;c.height=270;c.className=cls||'';draw(c,p,s,i+1,N,true);return c}
-function renderJournal(){
-  var box=$('#wj'),list=posts();if(!box)return;
-  if(cur&&!getP())cur=null;
-  if(!cur){
-    box.innerHTML='<div class="wj-new"><span class="label">Neuer Beitrag</span><div class="wj-fmts">'+Object.keys(FMTS).map(function(k){return '<button class="btn ghost" type="button" data-wnew="'+k+'">+ '+FMTS[k].n+'</button>'}).join('')+'</div></div>'+
-      (list.length?'<div class="wj-list">'+list.map(function(p){return '<button type="button" class="wj-card" data-wopen="'+p.id+'"><span class="wj-th" data-th="'+p.id+'"></span><span class="wj-meta"><b>'+esc(ptitle(p))+'</b><small>'+esc(FMTS[p.fmt]?FMTS[p.fmt].n:'')+' · '+p.slides.length+' Folien'+(p.date?' · '+deDate(p.date):'')+'</small><span class="wj-st s'+STATUS.indexOf(p.status)+'">'+esc(p.status)+'</span></span></button>'}).join('')+'</div>'
-       :'<div class="empty"><b>Noch keine Beiträge</b><span>Wähl oben ein Format. Die Vorlage ist im Journal-Design, du ersetzt nur die Texte und Fotos.</span></div>');
+function renderJournal(b){if(b)B=b;var FM_=fmts();
+  var box=$(B==='atelier'?'#wa':'#wj'),list=posts();if(!box)return;
+  if(CUR[B]&&!getP())CUR[B]=null;
+  if(!CUR[B]){
+    box.innerHTML='<div class="wj-new"><span class="label">Neuer Beitrag</span><div class="wj-fmts">'+Object.keys(FM_).map(function(k){return '<button class="btn ghost" type="button" data-wnew="'+k+'">+ '+FM_[k].n+'</button>'}).join('')+'</div></div>'+
+      (list.length?'<div class="wj-list">'+list.map(function(p){return '<button type="button" class="wj-card" data-wopen="'+p.id+'"><span class="wj-th" data-th="'+p.id+'"></span><span class="wj-meta"><b>'+esc(ptitle(p))+'</b><small>'+esc(FM_[p.fmt]?FM_[p.fmt].n:'')+' · '+p.slides.length+' Folien'+(p.date?' · '+deDate(p.date):'')+'</small><span class="wj-st s'+STATUS.indexOf(p.status)+'">'+esc(p.status)+'</span></span></button>'}).join('')+'</div>'
+       :'<div class="empty"><b>Noch keine Beiträge</b><span>Wähl oben ein Format. Die Vorlage ist schon im richtigen Design, du ersetzt nur die Texte und Fotos.</span></div>');
     fontsReady().then(function(){list.forEach(function(p){var t=box.querySelector('[data-th="'+p.id+'"]');if(!t)return;var s=p.slides[0];(s&&s.kind==='photo'?loadImg(p,s):Promise.resolve()).then(function(){t.innerHTML='';t.appendChild(thumb(p,s,0,p.slides.length))})})});
     return}
   var p=getP();if(curS>=p.slides.length)curS=p.slides.length-1;var s=p.slides[curS],k=KINDS[s.kind];
   box.innerHTML='<div class="wj-top"><button class="btn ghost small" type="button" data-wback>← Alle Beiträge</button><div class="row"><button class="btn small" type="button" data-wsave="one">Folie speichern</button><button class="btn small" type="button" data-wsave="all">Alle '+p.slides.length+' Folien speichern</button></div></div>'+
-   '<div class="toolbar wj-head"><label class="field grow"><span>Format</span><input type="text" value="'+esc(FMTS[p.fmt].n)+'" disabled></label>'+
+   '<div class="toolbar wj-head"><label class="field grow"><span>Format</span><input type="text" value="'+esc(FM_[p.fmt]?FM_[p.fmt].n:'')+'" disabled></label>'+
    '<label class="field"><span>Kopfzeile rechts</span><input type="text" data-wp="label" value="'+esc(p.label)+'" maxlength="28"></label>'+
-   '<label class="field fit"><span>Stempel</span><select data-wp="stamp">'+STAMPS.map(function(t){return '<option'+(t===p.stamp?' selected':'')+'>'+t+'</option>'}).join('')+'</select></label>'+
+   '<label class="field fit"><span>Stempel</span><select data-wp="stamp">'+STAMPSB[B].map(function(t){return '<option'+(t===p.stamp?' selected':'')+'>'+t+'</option>'}).join('')+'</select></label>'+
    '<label class="field"><span>Geplant für</span><input type="date" data-wp="date" value="'+esc(p.date||'')+'"></label>'+
    '<label class="field"><span>Status</span><select data-wp="status">'+STATUS.map(function(t){return '<option'+(t===p.status?' selected':'')+'>'+t+'</option>'}).join('')+'</select></label></div>'+
    '<div class="wj-strip" role="tablist" aria-label="Folien">'+p.slides.map(function(x,i){return '<button type="button" role="tab" class="wj-sl'+(i===curS?' on':'')+'" data-wsl="'+i+'" aria-selected="'+(i===curS)+'" aria-label="Folie '+(i+1)+': '+KINDS[x.kind].n+'"><span data-sth="'+i+'"></span><small>'+(i+1)+' · '+KINDS[x.kind].n+'</small></button>'}).join('')+
      '<div class="wj-add"><select data-wadd aria-label="Folie hinzufügen"><option value="">+ Folie</option>'+Object.keys(KINDS).map(function(kk){return '<option value="'+kk+'">'+KINDS[kk].n+'</option>'}).join('')+'</select></div></div>'+
    '<div class="wj-ed"><div class="wj-prev"><canvas id="wj-c" width="1080" height="1350" aria-label="Vorschau Folie '+(curS+1)+'"></canvas><p class="hint">Gelb markiert: Platzhalter. Sie erscheinen nicht im gespeicherten Bild.</p></div>'+
    '<div class="wj-form"><div class="wj-sh"><b>Folie '+(curS+1)+' · '+k.n+'</b><span class="row"><button class="btn ghost small" type="button" data-wmv="-1"'+(curS?'':' disabled')+' aria-label="Nach links">←</button><button class="btn ghost small" type="button" data-wmv="1"'+(curS<p.slides.length-1?'':' disabled')+' aria-label="Nach rechts">→</button><button class="btn ghost small" type="button" data-wdup>Doppeln</button><button class="btn danger small" type="button" data-wdel="s">Löschen</button></span></div>'+
-     '<label class="field fit"><span>Hintergrund</span><div class="seg">'+Object.keys(BG).map(function(b){return '<label><input type="radio" name="wbg" value="'+b+'"'+((s.bg||k.bg)===b?' checked':'')+'><span>'+BGN[b]+'</span></label>'}).join('')+'</div></label>'+
+     '<label class="field fit"><span>Hintergrund</span><div class="seg">'+Object.keys(BGS[B]).map(function(b){return '<label><input type="radio" name="wbg" value="'+b+'"'+((s.bg||k.bg)===b?' checked':'')+'><span>'+BGNS[B][b]+'</span></label>'}).join('')+'</div></label>'+
      k.f.map(function(a){var v=(s.f||{})[a[0]];v=v==null?'':v;
        if(a[2]==='img')return '<div class="field wj-img"><span>Foto</span><label class="btn ghost"><input type="file" accept="image/*" data-wimg hidden>'+(imgs[ikey(p,s)]?'Anderes Foto wählen':'Foto wählen')+'</label>'+(imgs[ikey(p,s)]?'<label class="wj-rng"><small>Ausschnitt waagerecht</small><input type="range" min="0" max="100" data-wf="fx" value="'+((s.f||{}).fx==null?50:s.f.fx)+'"></label><label class="wj-rng"><small>Ausschnitt senkrecht</small><input type="range" min="0" max="100" data-wf="fy" value="'+((s.f||{}).fy==null?50:s.f.fy)+'"></label>':'')+'<small>Fotos bleiben auf diesem Gerät gespeichert, sie werden nicht synchronisiert.</small></div>';
        if(a[2]==='area')return '<label class="field"><span>'+esc(a[1])+'</span><textarea rows="'+(a[0]==='items'||a[0]==='body'?5:3)+'" data-wf="'+a[0]+'" placeholder="'+esc(a[3])+'">'+esc(v)+'</textarea></label>';
@@ -3487,7 +3552,7 @@ function repaintSoon(){cancelAnimationFrame(repaintSoon.r);repaintSoon.r=request
 
 /* ---------- Speichern als Bild ---------- */
 function blobOf(p,s,i){var c=document.createElement('canvas');c.width=W;c.height=H;draw(c,p,s,i+1,p.slides.length,false);return new Promise(function(r){c.toBlob(r,'image/png')})}
-function fname(p,i){return 'ianes-journal-'+slug(ptitle(p))+'-'+pad(i+1)+'.png'}
+function fname(p,i){return 'ianes-'+br(p)+'-'+slug(ptitle(p))+'-'+pad(i+1)+'.png'}
 function dl(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000)}
 var CRC=(function(){var t=[],c,n,k;for(n=0;n<256;n++){c=n;for(k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 function crc(u){var c=0xFFFFFFFF;for(var i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
@@ -3501,7 +3566,7 @@ function saveImgs(all){var p=getP();if(!p)return;var idx=all?p.slides.map(functi
     var files=bl.map(function(b,j){return new File([b],fname(p,idx[j]),{type:'image/png'})});
     if(navigator.canShare&&navigator.share&&/iPhone|iPad|Android/i.test(navigator.userAgent)&&navigator.canShare({files:files})){navigator.share({files:files}).catch(function(){});return}
     if(files.length===1){dl(files[0],files[0].name);toast('Gespeichert: '+files[0].name);return}
-    Promise.all(files.map(function(f){return f.arrayBuffer().then(function(a){return {name:f.name,data:new Uint8Array(a)}})})).then(function(fs){dl(zip(fs),'ianes-journal-'+slug(ptitle(p))+'.zip');toast(fs.length+' Folien als ZIP gespeichert')})
+    Promise.all(files.map(function(f){return f.arrayBuffer().then(function(a){return {name:f.name,data:new Uint8Array(a)}})})).then(function(fs){dl(zip(fs),'ianes-'+br(p)+'-'+slug(ptitle(p))+'.zip');toast(fs.length+' Folien als ZIP gespeichert')})
   }).catch(function(){toast('Speichern hat nicht geklappt.')})}
 function capText(p){return (p.caption||'').trim()+(p.tags?'\n\n'+p.tags.trim():'')}
 
@@ -3513,21 +3578,21 @@ function renderLinks(area){var box=$('#wl-'+area);if(!box)return;var L=links().f
   box.innerHTML=(L.length?'<div class="wl-list">'+L.map(function(l){var h=href(l),K=lk(l.kind);return '<div class="wl-item" data-lid="'+l.id+'"><span class="wl-ic" aria-hidden="true">'+K[2]+'</span><div class="wl-main"><span class="label">'+esc(K[1])+'</span><b>'+esc(l.label||K[1])+'</b>'+(l.url?'<span class="wl-url">'+esc(l.url)+'</span>':'<span class="wl-url empty-url">Noch kein Link</span>')+(l.note?'<small>'+esc(l.note)+'</small>':'')+'</div><div class="wl-act">'+(h?'<a class="btn small" href="'+esc(h)+'" target="_blank" rel="noopener">Öffnen</a><button class="btn ghost small" type="button" data-lcopy="'+l.id+'">Kopieren</button>':'')+'<button class="btn ghost small" type="button" data-ledit="'+l.id+'">Bearbeiten</button></div></div>'}).join('')+'</div>'
      :'<div class="empty"><b>Noch keine Links</b><span>Trag deine Website und deine Profile ein, dann hast du sie mit einem Klick zur Hand.</span></div>')+
    '<div class="wl-add"><span class="label">Hinzufügen</span><div class="row">'+sug.map(function(a){return '<button class="btn ghost small" type="button" data-lsug="'+area+'|'+a[0]+'|'+esc(a[1])+'">+ '+esc(a[1])+'</button>'}).join('')+'<button class="btn small" type="button" data-lnew="'+area+'">+ Eigener Link</button></div></div>'+
-   '<form class="wl-form" id="wl-form-'+area+'" hidden><input type="hidden" name="id"><div class="toolbar"><label class="field fit"><span>Art</span><select name="kind">'+LKINDS.map(function(a){return '<option value="'+a[0]+'">'+a[1]+'</option>'}).join('')+'</select></label><label class="field"><span>Name</span><input name="label" type="text" placeholder="z. B. Journal-Website"></label><label class="field grow"><span>Link oder Handle</span><input name="url" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://… oder @name"></label></div><label class="field grow"><span>Notiz (optional)</span><input name="note" type="text" placeholder="z. B. Bio-Link, noch nicht online"></label><div class="row"><button class="btn" type="submit">Speichern</button><button class="btn ghost" type="button" data-lcancel>Abbrechen</button><button class="btn danger" type="button" data-ldel hidden>Löschen</button></div></form>'}
-function openLinkForm(area,l){var f=$('#wl-form-'+area);if(!f)return;f.hidden=false;f.id.value=l&&l.id||'';f.kind.value=l&&l.kind||'website';f.label.value=l&&l.label||'';f.url.value=l&&l.url||'';f.note.value=l&&l.note||'';f.querySelector('[data-ldel]').hidden=!(l&&l.id);(l&&l.label?f.url:f.label).focus();f.scrollIntoView({block:'nearest'})}
+   '<form class="wl-form" id="wl-form-'+area+'" hidden><input type="hidden" name="lid"><div class="toolbar"><label class="field fit"><span>Art</span><select name="kind">'+LKINDS.map(function(a){return '<option value="'+a[0]+'">'+a[1]+'</option>'}).join('')+'</select></label><label class="field"><span>Name</span><input name="label" type="text" placeholder="z. B. Journal-Website"></label><label class="field grow"><span>Link oder Handle</span><input name="url" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://… oder @name"></label></div><label class="field grow"><span>Notiz (optional)</span><input name="note" type="text" placeholder="z. B. Bio-Link, noch nicht online"></label><div class="row"><button class="btn" type="submit">Speichern</button><button class="btn ghost" type="button" data-lcancel>Abbrechen</button><button class="btn danger" type="button" data-ldel hidden>Löschen</button></div></form>'}
+function openLinkForm(area,l){var f=$('#wl-form-'+area);if(!f)return;f.hidden=false;f.elements.lid.value=l&&l.id||'';f.kind.value=l&&l.kind||'website';f.label.value=l&&l.label||'';f.url.value=l&&l.url||'';f.note.value=l&&l.note||'';f.querySelector('[data-ldel]').hidden=!(l&&l.id);(l&&l.label?f.url:f.label).focus();f.scrollIntoView({block:'nearest'})}
 
 /* ---------- Ereignisse ---------- */
 function armDel(btn,fn){if(delArm===btn){delArm=null;fn();return}delArm=btn;var t=btn.textContent;btn.textContent='Wirklich löschen?';setTimeout(function(){if(delArm===btn){delArm=null;btn.textContent=t}},3500)}
-document.addEventListener('click',function(e){var t=e.target.closest('[data-wnew],[data-wopen],[data-wback],[data-wsl],[data-wmv],[data-wdup],[data-wdel],[data-wsave],[data-wcopy],[data-lsug],[data-lnew],[data-ledit],[data-lcopy],[data-lcancel],[data-ldel]');if(!t||!t.closest('#wj,[id^="wl-"]'))return;
+document.addEventListener('click',function(e){var t=e.target.closest('[data-wnew],[data-wopen],[data-wback],[data-wsl],[data-wmv],[data-wdup],[data-wdel],[data-wsave],[data-wcopy],[data-lsug],[data-lnew],[data-ledit],[data-lcopy],[data-lcancel],[data-ldel]');if(!t||!t.closest('#wj,#wa,[id^="wl-"]'))return;var ctn=t.closest('#wj,#wa');if(ctn)B=ctn.id==='wa'?'atelier':'journal';
   var p=getP(),d=t.dataset;
   if(d.wnew){newPost(d.wnew);return}
-  if(d.wopen){cur=d.wopen;curS=0;renderJournal();$('#wj').scrollIntoView({block:'start'});return}
-  if(d.wback!==undefined){cur=null;renderJournal();return}
+  if(d.wopen){CUR[B]=d.wopen;curS=0;renderJournal();ctn.scrollIntoView({block:'start'});return}
+  if(d.wback!==undefined){CUR[B]=null;renderJournal();return}
   if(d.wsl){curS=+d.wsl;renderJournal();return}
   if(d.wmv&&p){var j=curS+(+d.wmv),a=p.slides;if(j<0||j>=a.length)return;var tmp=a[curS];a[curS]=a[j];a[j]=tmp;curS=j;save();renderJournal();return}
   if(d.wdup!==undefined&&p){var src=p.slides[curS],cp={id:uid(),kind:src.kind,bg:src.bg,f:JSON.parse(JSON.stringify(src.f||{}))};p.slides.splice(curS+1,0,cp);var ok=imgs[ikey(p,src)];if(ok)idbGet(ikey(p,src)).then(function(b){if(b)idbPut(ikey(p,cp),b);imgs[ikey(p,cp)]=ok});curS++;save();renderJournal();return}
   if(d.wdel==='s'&&p){if(p.slides.length<2){toast('Ein Beitrag braucht mindestens eine Folie.');return}armDel(t,function(){var s=p.slides[curS];idbDel(ikey(p,s));delete imgs[ikey(p,s)];p.slides.splice(curS,1);curS=Math.max(0,curS-1);save();renderJournal()});return}
-  if(d.wdel==='p'&&p){armDel(t,function(){p.slides.forEach(function(s){idbDel(ikey(p,s))});db.wposts=posts().filter(function(x){return x.id!==p.id});cur=null;save();renderJournal();toast('Beitrag gelöscht')});return}
+  if(d.wdel==='p'&&p){armDel(t,function(){p.slides.forEach(function(s){idbDel(ikey(p,s))});db.wposts=allPosts().filter(function(x){return x.id!==p.id});CUR[B]=null;save();renderJournal();toast('Beitrag gelöscht')});return}
   if(d.wsave){saveImgs(d.wsave==='all');return}
   if(d.wcopy!==undefined&&p){var txt=capText(p);if(!txt){toast('Die Bildunterschrift ist noch leer.');return}(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){toast('Text kopiert')},function(){var ta=$('[data-wp="caption"]');ta.select();toast('Markiert, jetzt kopieren')});return}
   if(d.lsug){var q=d.lsug.split('|');openLinkForm(q[0],{kind:q[1],label:q[2]});return}
@@ -3535,19 +3600,99 @@ document.addEventListener('click',function(e){var t=e.target.closest('[data-wnew
   if(d.ledit){var l=links().filter(function(x){return x.id===d.ledit})[0];if(l)openLinkForm(l.area,l);return}
   if(d.lcopy){var l2=links().filter(function(x){return x.id===d.lcopy})[0];if(!l2)return;(navigator.clipboard?navigator.clipboard.writeText(l2.url):Promise.reject()).then(function(){toast('Link kopiert')},function(){toast(l2.url)});return}
   if(d.lcancel!==undefined){t.closest('form').hidden=true;return}
-  if(d.ldel!==undefined){var fm=t.closest('form'),id=fm.id.value;armDel(t,function(){db.wlinks=links().filter(function(x){return x.id!==id});save();renderLinks(fm.getAttribute('id').slice(8));toast('Link gelöscht')});return}
+  if(d.ldel!==undefined){var fm=t.closest('form'),id=fm.elements.lid.value;armDel(t,function(){db.wlinks=links().filter(function(x){return x.id!==id});save();renderLinks(fm.getAttribute('id').slice(8));toast('Link gelöscht')});return}
 });
-document.addEventListener('submit',function(e){var f=e.target;if(!f.classList||!f.classList.contains('wl-form'))return;e.preventDefault();var area=f.getAttribute('id').slice(8),url=f.url.value.trim(),label=f.label.value.trim();
-  if(!url&&!label){f.label.focus();return}var id=f.id.value,l=id?links().filter(function(x){return x.id===id})[0]:null;
+document.addEventListener('submit',function(e){var f=e.target;if(!f.id||f.id.indexOf('wl-form-')!==0)return;e.preventDefault();var area=f.getAttribute('id').slice(8),url=f.url.value.trim(),label=f.label.value.trim();
+  if(!url&&!label){f.label.focus();return}var id=f.elements.lid.value,l=id?links().filter(function(x){return x.id===id})[0]:null;
   if(!l){l={id:uid(),area:area};links().push(l)}l.kind=f.kind.value;l.label=label||lk(f.kind.value)[1];l.url=url;l.note=f.note.value.trim();save();renderLinks(area);toast('Link gespeichert')});
-document.addEventListener('input',function(e){var t=e.target;if(!t.closest||!t.closest('#wj'))return;var p=getP();if(!p)return;
+document.addEventListener('input',function(e){var t=e.target;if(!t.closest||!t.closest('#wj,#wa'))return;B=t.closest('#wa')?'atelier':'journal';var p=getP();if(!p)return;
   if(t.dataset.wf){var s=p.slides[curS];s.f=s.f||{};s.f[t.dataset.wf]=t.type==='range'?+t.value:t.value;later();repaintSoon();return}
   if(t.dataset.wp){p[t.dataset.wp]=t.value;later();if(t.dataset.wp==='label'||t.dataset.wp==='stamp')repaintSoon()}});
-document.addEventListener('change',function(e){var t=e.target;if(!t.closest||!t.closest('#wj'))return;var p=getP();if(!p)return;
+document.addEventListener('change',function(e){var t=e.target;if(!t.closest||!t.closest('#wj,#wa'))return;B=t.closest('#wa')?'atelier':'journal';var p=getP();if(!p)return;
   if(t.name==='wbg'){p.slides[curS].bg=t.value;save();paint();return}
   if(t.dataset.wp){p[t.dataset.wp]=t.value;save();if(t.dataset.wp==='stamp')paint();return}
   if(t.dataset.wadd!==undefined&&t.value){p.slides.splice(curS+1,0,mk(t.value));curS++;save();renderJournal();return}
   if(t.dataset.wimg!==undefined&&t.files&&t.files[0]){var s=p.slides[curS],k=ikey(p,s);shrink(t.files[0]).then(function(b){return idbPut(k,b).then(function(){delete imgs[k];s.f=s.f||{};s.f.fx=50;s.f.fy=50;s.f.v=(s.f.v||0)+1;save();renderJournal()})}).catch(function(){toast('Das Foto konnte nicht gelesen werden.')})}});
+
+/* ---------- Journal: Texteditor für die Website ---------- */
+var RUBR=['Wissenschaftlicher Text','Persönlicher Text','Rezension','Kanji erklärt','Randnotiz','Brief'];
+var TSTAT=['Idee','Entwurf','Überarbeiten','Fertig','Veröffentlicht'];
+var curT=null,tPrev=false;
+function texts(){db.wtexts=db.wtexts||[];return db.wtexts}
+function getT(){return texts().filter(function(x){return x.id===curT})[0]||null}
+function words(t){var m=String(t||'').replace(/[#>*_\[\]()\-]/g,' ').match(/\S+/g);return m?m.length:0}
+function inl(t){return esc(t).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>').replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2">$1</a>')}
+function md2html(src){var out=[],para=[],list=null,quote=[];
+  function flush(){if(para.length){out.push('<p>'+inl(para.join(' '))+'</p>');para=[]}if(list){out.push('<ul>'+list.map(function(l){return '<li>'+inl(l)+'</li>'}).join('')+'</ul>');list=null}if(quote.length){out.push('<blockquote><p>'+inl(quote.join(' '))+'</p></blockquote>');quote=[]}}
+  String(src||'').split('\n').forEach(function(l){var t=l.trim();
+    if(!t){flush();return}
+    var h=t.match(/^(#{2,3})\s+(.*)$/);if(h){flush();out.push('<h'+h[1].length+'>'+inl(h[2])+'</h'+h[1].length+'>');return}
+    if(/^[-–•]\s+/.test(t)){if(para.length||quote.length){var keep=list;list=null;flush();list=keep}(list=list||[]).push(t.replace(/^[-–•]\s+/,''));return}
+    if(/^>\s?/.test(t)){if(para.length||list)flush();quote.push(t.replace(/^>\s?/,''));return}
+    if(list||quote.length)flush();para.push(t)});
+  flush();return out.join('\n')}
+function articleHTML(x){var src=(x.sources||'').trim();return '<article class="ianes-text">\n<header>\n<p class="rubrik">'+esc(x.rubrik||'')+'</p>\n<h1>'+esc(x.title||'Ohne Titel')+'</h1>\n'+(x.sub?'<p class="teaser">'+esc(x.sub)+'</p>\n':'')+'</header>\n'+md2html(x.body)+(src?'\n<section class="quellen">\n<h2>Quellen</h2>\n<ol>'+src.split('\n').filter(function(l){return l.trim()}).map(function(l){return '<li>'+inl(l.replace(/^\d+[.)]\s*/,''))+'</li>'}).join('')+'</ol>\n</section>':'')+'\n</article>'}
+function articleMD(x){return '# '+(x.title||'Ohne Titel')+'\n\n'+(x.sub?'_'+x.sub+'_\n\n':'')+String(x.body||'').trim()+((x.sources||'').trim()?'\n\n## Quellen\n\n'+x.sources.trim().split('\n').filter(function(l){return l.trim()}).map(function(l,i){return (i+1)+'. '+l.replace(/^\d+[.)]\s*/,'')}).join('\n'):'')+'\n'}
+function tStats(x){var w=words(x.body);return w+' Wörter · '+Math.max(1,Math.round(w/200))+' Min. Lesezeit'}
+function renderText(){var box=$('#wt');if(!box)return;if(curT&&!getT())curT=null;var L=texts().slice().sort(function(a,b){return String(b.updated||b.created).localeCompare(String(a.updated||a.created))});
+  if(!curT){
+    box.innerHTML='<div class="wj-new"><span class="label">Neuer Text</span><div class="wj-fmts">'+RUBR.map(function(r,i){return '<button class="btn ghost" type="button" data-tnew="'+i+'">+ '+r+'</button>'}).join('')+'</div></div>'+
+      (L.length?'<div class="toolbar"><label class="field fit"><span>Status</span><select data-tfilter><option value="">Alle</option>'+TSTAT.map(function(s){return '<option'+(st.tFilter===s?' selected':'')+'>'+s+'</option>'}).join('')+'</select></label></div><ul class="wt-list">'+L.filter(function(x){return !st.tFilter||x.status===st.tFilter}).map(function(x){return '<li><button type="button" class="wt-item" data-topen="'+x.id+'"><span class="wt-r">'+esc(x.rubrik)+'</span><b>'+esc(x.title||'Ohne Titel')+'</b>'+(x.sub?'<small>'+esc(x.sub)+'</small>':'')+'<span class="wt-m"><span class="wj-st s'+(x.status==='Fertig'?1:x.status==='Veröffentlicht'?2:0)+'">'+esc(x.status)+'</span>'+tStats(x)+(x.date?' · geplant '+deDate(x.date):'')+'</span></button></li>'}).join('')+'</ul>'
+       :'<div class="empty"><b>Noch keine Texte</b><span>Wähl oben, was du schreiben möchtest. Ideen kannst du auch erst nur mit Titel anlegen.</span></div>');
+    return}
+  var x=getT();
+  box.innerHTML='<div class="wj-top"><button class="btn ghost small" type="button" data-tback>← Alle Texte</button><div class="row"><button class="btn ghost small" type="button" data-tprev aria-pressed="'+tPrev+'">'+(tPrev?'Bearbeiten':'Vorschau')+'</button><button class="btn small" type="button" data-texp="html">HTML kopieren</button><button class="btn ghost small" type="button" data-texp="md">Markdown kopieren</button><button class="btn ghost small" type="button" data-texp="file">Als Datei</button></div></div>'+
+    '<div class="toolbar wj-head"><label class="field"><span>Rubrik</span><select data-tf="rubrik">'+RUBR.map(function(r){return '<option'+(r===x.rubrik?' selected':'')+'>'+r+'</option>'}).join('')+'</select></label><label class="field"><span>Status</span><select data-tf="status">'+TSTAT.map(function(r){return '<option'+(r===x.status?' selected':'')+'>'+r+'</option>'}).join('')+'</select></label><label class="field"><span>Geplant für</span><input type="date" data-tf="date" value="'+esc(x.date||'')+'"></label><span class="wt-stats" id="wt-stats">'+tStats(x)+'</span></div>'+
+    (tPrev?'<div class="wt-prev">'+articleHTML(x)+'</div>':
+    '<div class="wt-ed"><input class="wt-title" type="text" data-tf="title" value="'+esc(x.title||'')+'" placeholder="Titel" aria-label="Titel"><textarea class="wt-sub" rows="2" data-tf="sub" placeholder="Unterzeile oder Teaser: ein, zwei Sätze, worum es geht" aria-label="Unterzeile">'+esc(x.sub||'')+'</textarea>'+
+    '<div class="wt-tools" role="toolbar" aria-label="Formatieren"><button type="button" class="btn ghost small" data-tmk="h2">Zwischentitel</button><button type="button" class="btn ghost small" data-tmk="b">Fett</button><button type="button" class="btn ghost small" data-tmk="i">Kursiv</button><button type="button" class="btn ghost small" data-tmk="q">Zitat</button><button type="button" class="btn ghost small" data-tmk="l">Liste</button><button type="button" class="btn ghost small" data-tmk="a">Link</button></div>'+
+    '<textarea class="wt-body" data-tf="body" id="wt-body" placeholder="Schreib einfach los. Leerzeile = neuer Absatz.&#10;## Zwischentitel · **fett** · *kursiv* · > Zitat · - Liste · [Text](https://…)" aria-label="Text">'+esc(x.body||'')+'</textarea>'+
+    '<label class="field"><span>Quellen (eine pro Zeile)</span><textarea rows="4" data-tf="sources" placeholder="Nachname, Vorname (Jahr): Titel. Verlag.">'+esc(x.sources||'')+'</textarea></label>'+
+    '<label class="field"><span>Notizen (nur für dich)</span><textarea rows="3" data-tf="notes" placeholder="Ideen, offene Fragen, was noch fehlt">'+esc(x.notes||'')+'</textarea></label></div>')+
+    '<div class="row" style="margin-top:18px"><button class="btn danger small" type="button" data-tdel>Text löschen</button></div>'}
+function tWrap(kind){var ta=$('#wt-body');if(!ta)return;var a=ta.selectionStart,b=ta.selectionEnd,v=ta.value,sel=v.slice(a,b),ls=v.lastIndexOf('\n',a-1)+1,rep,cur;
+  if(kind==='b'){rep='**'+(sel||'fett')+'**';cur=a+2}else if(kind==='i'){rep='*'+(sel||'kursiv')+'*';cur=a+1}else if(kind==='a'){rep='['+(sel||'Linktext')+'](https://)';cur=a+rep.length-1}
+  if(rep){ta.value=v.slice(0,a)+rep+v.slice(b);ta.setSelectionRange(sel?a+rep.length:cur,sel?a+rep.length:cur+(sel?0:(kind==='b'?4:kind==='i'?6:0)))}
+  else{var pre=kind==='h2'?'## ':kind==='q'?'> ':'- ';ta.value=v.slice(0,ls)+pre+v.slice(ls);ta.setSelectionRange(b+pre.length,b+pre.length)}
+  ta.focus();ta.dispatchEvent(new Event('input',{bubbles:true}))}
+function copyTxt(t,msg){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast(msg)},function(){toast('Kopieren ging nicht, nutze „Als Datei“.')})}
+
+/* ---------- Journal: Anfragen ---------- */
+function jreqs(){db.jreqs=db.jreqs||[];return db.jreqs}
+var jrEdit=null;
+function renderJReqs(){var box=$('#wq');if(!box)return;var L=jreqs().slice().sort(function(a,b){return String(b.created).localeCompare(String(a.created))}),op=L.filter(function(r){return r.status==='offen'}),dn=L.filter(function(r){return r.status!=='offen'});
+  function card(r){return '<div class="wq-card'+(r.status!=='offen'?' done':'')+'"><div class="wq-h"><b>'+esc(r.topic||'Anfrage')+'</b><span class="wj-st s'+(r.status==='zugesagt'?2:r.status==='abgesagt'?0:1)+'">'+esc(r.status)+'</span></div><p class="muted">'+esc(r.name||'')+(r.contact?' · '+esc(r.contact):'')+'</p>'+(r.msg?'<p>'+esc(r.msg)+'</p>':'')+(r.date?'<p class="wq-d">Wunschtermin: '+longDate(r.date)+(r.time?', '+esc(r.time)+' Uhr':'')+'</p>':'')+
+    '<div class="row">'+(r.status==='offen'?'<button class="btn small" type="button" data-jrok="'+r.id+'">Zusagen</button><button class="btn ghost small" type="button" data-jrno="'+r.id+'">Absagen</button>':'')+'<button class="btn ghost small" type="button" data-jredit="'+r.id+'">Bearbeiten</button><button class="btn danger small" type="button" data-jrdel="'+r.id+'">Löschen</button></div></div>'}
+  box.innerHTML='<form class="wl-form wq-form" id="wq-form"'+(jrEdit?'':' hidden')+'><div class="toolbar"><label class="field"><span>Von (Name, Redaktion)</span><input name="who" type="text"></label><label class="field"><span>Kontakt</span><input name="contact" type="text" placeholder="Mail oder Telefon"></label><label class="field grow"><span>Thema</span><input name="topic" type="text" placeholder="z. B. Interview, Gastbeitrag, Kooperation"></label></div><label class="field grow"><span>Nachricht</span><textarea name="msg" rows="3"></textarea></label><div class="toolbar"><label class="field"><span>Wunschtermin (optional)</span><input name="date" type="date"></label><label class="field"><span>Uhrzeit</span><input name="time" type="time"></label></div><div class="row"><button class="btn" type="submit">Speichern</button><button class="btn ghost" type="button" data-jrcancel>Abbrechen</button></div></form>'+
+    '<h3 class="wq-t">Offen</h3>'+(op.length?op.map(card).join(''):'<div class="empty"><b>Keine offenen Anfragen</b><span>Trag Anfragen über „+ Anfrage“ ein, dann behältst du den Überblick.</span></div>')+
+    (dn.length?'<h3 class="wq-t">Erledigt</h3>'+dn.map(card).join(''):'');
+  if(jrEdit){var f=$('#wq-form'),r=jrEdit==='new'?{}:jreqs().filter(function(x){return x.id===jrEdit})[0]||{};['who','contact','topic','msg','date','time'].forEach(function(k){f.elements[k].value=r[k==='who'?'name':k]||''})}}
+
+document.addEventListener('click',function(e){var t=e.target.closest('[data-tnew],[data-topen],[data-tback],[data-tprev],[data-texp],[data-tmk],[data-tdel],[data-jrnew],[data-jrok],[data-jrno],[data-jredit],[data-jrdel],[data-jrcancel]');if(!t)return;var d=t.dataset,x=getT();
+  if(d.tnew){var n={id:uid(),title:'',sub:'',rubrik:RUBR[+d.tnew],status:'Entwurf',date:'',body:'',sources:'',notes:'',created:new Date().toISOString(),updated:new Date().toISOString()};texts().unshift(n);save();curT=n.id;tPrev=false;renderText();var ti=$('.wt-title');if(ti)ti.focus();return}
+  if(d.topen){curT=d.topen;tPrev=false;renderText();$('#wt').scrollIntoView({block:'start'});return}
+  if(d.tback!==undefined){curT=null;renderText();return}
+  if(d.tprev!==undefined){tPrev=!tPrev;renderText();return}
+  if(d.tmk){tWrap(d.tmk);return}
+  if(d.texp&&x){if(d.texp==='html'){copyTxt(articleHTML(x),'HTML kopiert');return}if(d.texp==='md'){copyTxt(articleMD(x),'Markdown kopiert');return}
+    var nm=slug(x.title||'text');dl(new Blob([articleMD(x)],{type:'text/markdown'}),'ianes-journal-'+nm+'.md');toast('Gespeichert als '+nm+'.md');return}
+  if(d.tdel!==undefined&&x){armDel(t,function(){db.wtexts=texts().filter(function(y){return y.id!==x.id});curT=null;save();renderText();toast('Text gelöscht')});return}
+  if(d.jrnew!==undefined){jrEdit='new';renderJReqs();$('#wq-form').elements.who.focus();return}
+  if(d.jrcancel!==undefined){jrEdit=null;renderJReqs();return}
+  if(d.jredit){jrEdit=d.jredit;renderJReqs();$('#wq-form').scrollIntoView({block:'nearest'});return}
+  var r=jreqs().filter(function(y){return y.id===(d.jrok||d.jrno||d.jrdel)})[0];if(!r)return;
+  if(d.jrok){r.status='zugesagt';if(r.date){db.events.push({id:uid(),title:(r.topic||'Anfrage')+(r.name?': '+r.name:''),date:r.date,endDate:'',start:r.time||'',end:r.time?addMin2(r.time,60):'',area:'journal',kind:/interview/i.test(r.topic||'')?'Interview':'Besprechung',contact:r.contact||r.name||'',dep:0,depPaid:false,note:r.msg||'',bookingId:null});toast('Zugesagt und im Kalender eingetragen')}else toast('Zugesagt');save();renderJReqs();renderNav(location.hash.slice(1));return}
+  if(d.jrno){r.status='abgesagt';save();renderJReqs();renderNav(location.hash.slice(1));return}
+  if(d.jrdel){armDel(t,function(){db.jreqs=jreqs().filter(function(y){return y.id!==r.id});save();renderJReqs();renderNav(location.hash.slice(1))});return}
+});
+function addMin2(t,m){var p=t.split(':'),v=Math.min(1439,(+p[0])*60+(+p[1])+m);return pad(Math.floor(v/60))+':'+pad(v%60)}
+document.addEventListener('submit',function(e){if(e.target.id!=='wq-form')return;e.preventDefault();var f=e.target,r=jrEdit&&jrEdit!=='new'?jreqs().filter(function(x){return x.id===jrEdit})[0]:null;
+  var E=f.elements;if(!E.topic.value.trim()&&!E.who.value.trim()){E.who.focus();return}
+  if(!r){r={id:uid(),status:'offen',created:new Date().toISOString()};jreqs().push(r)}['who','contact','topic','msg','date','time'].forEach(function(k){r[k==='who'?'name':k]=E[k].value.trim()});jrEdit=null;save();renderJReqs();renderNav(location.hash.slice(1));toast('Anfrage gespeichert')});
+var tSave=null;
+document.addEventListener('input',function(e){var t=e.target;if(!t.closest||!t.closest('#wt'))return;var x=getT();if(!x||!t.dataset.tf)return;x[t.dataset.tf]=t.value;x.updated=new Date().toISOString();clearTimeout(tSave);tSave=setTimeout(save,500);var sx=$('#wt-stats');if(sx)sx.textContent=tStats(x)});
+document.addEventListener('change',function(e){var t=e.target;if(!t.closest||!t.closest('#wt'))return;if(t.dataset.tfilter!==undefined){st.tFilter=t.value;renderText();return}var x=getT();if(!x||!t.dataset.tf)return;x[t.dataset.tf]=t.value;x.updated=new Date().toISOString();save()});
+window.renderWebText=renderText;window.renderWebJReqs=renderJReqs;
 
 window.renderWebJournal=renderJournal;window.renderWebLinks=renderLinks;
 })();
