@@ -416,6 +416,14 @@ input:focus,select:focus{outline:2px solid var(--ink);outline-offset:-1px}
 .shm2 span{font-family:var(--f-display);font-size:1rem;color:var(--shu);width:16px;text-align:center}.shm2 i{font-style:normal;margin-left:auto;font-family:var(--f-mono);font-size:.56rem;color:var(--ink-soft)}
 .shm2:hover{background:var(--paper-2);border-color:var(--line)}.shm2.on{background:var(--ink);color:var(--paper)}.shm2.on span{color:#F2A08E}.shm2.on i{color:var(--paper)}
 .shm-acts{display:flex;gap:4px;margin-top:auto;padding-top:6px}.shm-acts button{all:unset;cursor:pointer;flex:1;text-align:center;padding:5px 0;border:1px solid var(--line);font-size:.9rem}.shm-acts button span{font-family:var(--f-display);color:var(--shu)}.shm-acts button:hover{border-color:var(--ink)}
+.bsubs{display:flex;flex-direction:column;gap:1px;margin:0 0 4px}.bsubs[hidden]{display:none}
+.nav button.hasub>span:not(.badge)::after{content:' ▸';font-size:.7em;color:var(--rail-soft)}.nav button.hasub[aria-expanded="true"]>span:not(.badge)::after{content:' ▾'}
+
+.nav .sub{grid-template-columns:22px minmax(0,1fr);gap:10px;padding:5px 10px 5px 30px;font-size:.84rem;color:var(--rail-soft)}
+.nav .sub .ext{width:22px;height:22px;font-size:.8rem;border-radius:6px}
+.nav .sub[aria-current="page"]{color:var(--rail-ink);background:var(--rail-on)}
+body.slim .nav .sub{padding-left:22px}
+html.ianes-web .bsubs{display:none}
 body.fullfocus .rail{display:none!important}body.fullfocus{grid-template-columns:1fr!important}body.fullfocus main{width:100vw}
 .ckint.todo li{display:flex;align-items:center}.ckint.todo li>button:first-child{flex:1}.tdx{all:unset;cursor:pointer;opacity:0;padding:0 8px;color:var(--ink-soft);font-size:1rem}.ckint.todo li:hover .tdx{opacity:1}.late{color:var(--shu);font-size:.74rem}
 
@@ -441,8 +449,6 @@ body.fullfocus .rail{display:none!important}body.fullfocus{grid-template-columns
   <div class="nav" style="margin-bottom:10px"><button type="button" id="b-quick" class="quickbtn"><span class="ext" lang="ja" aria-hidden="true">記</span><span>Schnell eintragen</span><kbd class="kb-quick"></kbd></button></div>
   <div class="rscroll">
   <nav class="nav" id="nav" aria-label="Bereiche"></nav>
-  <div class="sec">Websites</div>
-  <nav class="nav" id="sites" aria-label="Websites"></nav>
   </div>
   <div class="rstreak" id="rstreak" role="button" tabindex="0" title="Deine Serie"></div>
   <div class="foot nav">
@@ -475,10 +481,6 @@ body.fullfocus .rail{display:none!important}body.fullfocus{grid-template-columns
   <form method="dialog" id="f-set">
     <div class="dh"><h3 id="set-t"><span class="seal" lang="ja" aria-hidden="true">設</span>Einstellungen</h3><button class="x" type="button" data-close aria-label="Schließen">×</button></div>
     <div class="db">
-      <div class="box"><span class="label">Websites</span>
-        <label class="field"><span>IANES Atelier</span><input type="url" id="s-atelier" placeholder="https://…"></label>
-        <label class="field"><span>IANES Journal</span><input type="url" id="s-journal" placeholder="https://…"></label>
-      </div>
       <div class="box"><span class="label">Beim Start öffnen</span>
         <select id="s-start"><option value="home">Übersicht</option><option value="last">Zuletzt geöffnetes Programm</option></select>
       </div>
@@ -641,9 +643,16 @@ function tint(){var h=new Date().getHours();return h<6?'rgba(63,90,140,.14)':h<1
 /* ---------- Navigation ---------- */
 var cur=null,frames={};
 function appSrc(a){try{if(H&&H.appUrl)return H.appUrl(a.id)}catch(e){}return 'apps/'+a.id+'.html'}
-function buildNav(){$('#nav').innerHTML=APPS.map(function(a,i){return '<button type="button" data-go="'+a.id+'" aria-current="false" title="'+a.name+'"><img src="'+a.img+'" alt=""><span>'+a.name+'</span><span class="badge" hidden></span><kbd>'+KB+(i+1)+'</kbd></button>'}).join('')+'<button type="button" data-go="news" aria-current="false" title="Tagesschau"><span class="ext" lang="ja" aria-hidden="true">報</span><span>Tagesschau</span><span class="badge" hidden></span><kbd>'+KB+'8</kbd></button><button type="button" data-go="erfolge" aria-current="false" title="Erfolge"><span class="ext" lang="ja" aria-hidden="true">賞</span><span>Erfolge</span><span class="badge" hidden></span><kbd>'+KB+'7</kbd></button><button type="button" data-go="schrein" aria-current="false" title="Schrein"><span class="ext" lang="ja" aria-hidden="true">社</span><span>Schrein</span><span class="badge" hidden></span><kbd>'+KB+'9</kbd></button>';sites()}
+var BSUB=[['atelier','静','Atelier','abeitraege'],['journal','筆','Journal','jtext'],['termine','暦','Termine','kalender'],['fin','財','Finanzen','buchungen'],['ziele','道','Ziele','ziele']],bView={g:''};
+function buildNav(){$('#nav').innerHTML=APPS.map(function(a,i){return '<button type="button" data-go="'+a.id+'" aria-current="false" title="'+a.name+'"><img src="'+a.img+'" alt=""><span>'+a.name+'</span><span class="badge" hidden></span><kbd>'+KB+(i+1)+'</kbd></button>'+(a.id==='buero'?'<div class="bsubs" id="bsubs" role="group" aria-label="Büro" hidden>'+BSUB.map(function(b){return '<a href="#" class="sub" data-bsub="'+b[3]+'" data-bg="'+b[0]+'" title="Büro · '+b[2]+'"><span class="ext" lang="ja" aria-hidden="true">'+b[1]+'</span><span>'+b[2]+'</span></a>'}).join('')+'</div>':'')}).join('')+'<button type="button" data-go="news" aria-current="false" title="Tagesschau"><span class="ext" lang="ja" aria-hidden="true">報</span><span>Tagesschau</span><span class="badge" hidden></span><kbd>'+KB+'8</kbd></button><button type="button" data-go="erfolge" aria-current="false" title="Erfolge"><span class="ext" lang="ja" aria-hidden="true">賞</span><span>Erfolge</span><span class="badge" hidden></span><kbd>'+KB+'7</kbd></button><button type="button" data-go="schrein" aria-current="false" title="Schrein"><span class="ext" lang="ja" aria-hidden="true">社</span><span>Schrein</span><span class="badge" hidden></span><kbd>'+KB+'9</kbd></button>'}
 function badges(){var b={},S=get('ianes-bridge-studium-v1'),P=get('ianes-bridge-post-v1');if(S&&S.due)b.studium=S.due;if(P&&P.unread)b.post=P.unread;return b}
-function nav(){var due=badges();setTimeout(achBadge,0);Array.prototype.forEach.call(document.querySelectorAll('#nav [data-go]'),function(b){var id=b.dataset.go,bd=b.querySelector('.badge'),kb=b.querySelector('kbd');b.setAttribute('aria-current',String(cur===id));bd.hidden=!due[id];bd.textContent=due[id]||'';kb.hidden=!!due[id]})}
+var bOpen=false;
+function bsubs(){var box=document.getElementById('bsubs'),bb=document.querySelector('#nav [data-go="buero"]');var open=bOpen;if(box)box.hidden=!open;if(bb){bb.setAttribute('aria-expanded',String(open));bb.classList.add('hasub')}Array.prototype.forEach.call(document.querySelectorAll('#nav [data-bsub]'),function(b){var on=cur==='buero'&&bView.g===b.dataset.bg;if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
+function railOn(){var r=document.querySelector('.rail');return !document.documentElement.classList.contains('ianes-web')&&!!r&&getComputedStyle(r).display!=='none'&&r.offsetWidth>120}
+function tellBuero(){var f=frames.buero;if(f&&f.contentWindow)try{f.contentWindow.postMessage({ianes:'rail',on:railOn()},'*')}catch(e){}}
+window.addEventListener('message',function(e){var d=e.data;if(!d||d.ianes!=='view'||d.app!=='buero')return;bView.g=d.g||'';bsubs();if(d.ready)tellBuero()});
+window.addEventListener('resize',function(){clearTimeout(tellBuero.t);tellBuero.t=setTimeout(tellBuero,200)});
+function nav(){var due=badges();setTimeout(bsubs,0);setTimeout(achBadge,0);Array.prototype.forEach.call(document.querySelectorAll('#nav [data-go]'),function(b){var id=b.dataset.go,bd=b.querySelector('.badge'),kb=b.querySelector('kbd');b.setAttribute('aria-current',String(cur===id));bd.hidden=!due[id];bd.textContent=due[id]||'';kb.hidden=!!due[id]})}
 function sites(){$('#sites').innerHTML=SITES().map(function(s){return '<a href="#" data-site="'+s.id+'" title="'+s.name+(s.url?' · '+s.url:'')+'"><span class="ext" lang="ja" aria-hidden="true">'+s.k+'</span><span>'+s.name.replace('IANES ','')+'</span><kbd>↗</kbd></a>'}).join('')}
 var NEWS={mode:'tag',off:0};
 function showNews(mode,off){NEWS.mode=mode;NEWS.off=Math.max(0,off);window.ianesNews.render($('#news'),NEWS.mode,NEWS.off,showNews);$('#news').scrollTop=0}
@@ -756,9 +765,11 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&br.on)stop(
 
 /* ---------- Klicks ---------- */
 document.addEventListener('click',function(ev){var tx=ev.target.closest('[data-tax]');if(tx){if(tx.dataset.tax==='ja')go('buero','steuer');else{var Bu=get('ianes-buero-v1');if(Bu){Bu.tax=Bu.tax||{items:[],trips:[],checks:{},asked:{}};Bu.tax.asked=Bu.tax.asked||{};Bu.tax.asked[iso(new Date())]='nein';localStorage.setItem('ianes-buero-v1',JSON.stringify(Bu));if(frames.buero){try{frames.buero.contentWindow.location.reload()}catch(e){}}}home();toast('Alles klar. Bis morgen.')}return}
-  var t=ev.target.closest('[data-go],[data-site],[data-close]');if(!t)return;
+  var t=ev.target.closest('[data-go],[data-site],[data-close],[data-bsub]');if(!t)return;
   if(t.dataset.close!==undefined){t.closest('dialog').close();return}
-  if(t.dataset.go){go(t.dataset.go);return}
+  if(t.dataset.bsub){ev.preventDefault();bOpen=true;var h=t.dataset.bsub;if(frames.buero){go('buero');try{frames.buero.contentWindow.postMessage({ianes:'go',h:h},'*')}catch(e){}}else go('buero',h);return}
+  if(t.dataset.go==='buero'&&cur==='buero'){bOpen=!bOpen;bsubs();return}
+  if(t.dataset.go){if(t.dataset.go==='buero')bOpen=true;else bOpen=false;go(t.dataset.go);return}
   if(t.dataset.site){ev.preventDefault();var s=SITES().filter(function(x){return x.id===t.dataset.site})[0];if(s.url)openUrl(s.url);else{openSet();setTimeout(function(){$('#s-'+s.id).focus()},50);toast('Trag zuerst die Adresse von '+s.name+' ein.')}}});
 $('#rstreak').addEventListener('click',function(){go('home')});
 $('#b-quick').addEventListener('click',function(){window.ianesQuick()});
@@ -769,10 +780,10 @@ window.ianesToast=toast;
 window.ianesAfterQuick=function(app,msg){if(frames[app]){try{frames[app].contentWindow.location.reload()}catch(e){}}mark('app');toast(msg);if(cur==='home')home()};
 function slim(v){cfg.slim=v;saveCfg();document.body.classList.toggle('slim',v);$('#b-slim span:nth-child(2)').textContent=v?'Ausklappen':'Einklappen'}
 $('#b-slim').addEventListener('click',function(){slim(!cfg.slim)});
-function openSet(){$('#s-atelier').value=cfg.atelier||'';$('#s-journal').value=cfg.journal||'';$('#s-start').value=cfg.start;$('#imp-info').innerHTML='';$('#exp-info').textContent='';$('#exp-mailrow').hidden=!(H&&H.mail&&!H.web);updInfo();$('#dlg-set').showModal()}
+function openSet(){$('#s-start').value=cfg.start;$('#imp-info').innerHTML='';$('#exp-info').textContent='';$('#exp-mailrow').hidden=!(H&&H.mail&&!H.web);updInfo();$('#dlg-set').showModal()}
 $('#b-set').addEventListener('click',openSet);
 function fixUrl(u){u=u.trim();if(u&&!/^https?:\/\//i.test(u))u='https://'+u;return u}
-$('#f-set').addEventListener('submit',function(ev){ev.preventDefault();cfg.atelier=fixUrl($('#s-atelier').value);cfg.journal=fixUrl($('#s-journal').value);cfg.start=$('#s-start').value;saveCfg();$('#dlg-set').close();sites();nav();if(cur==='home')home();toast('Gespeichert')});
+$('#f-set').addEventListener('submit',function(ev){ev.preventDefault();cfg.start=$('#s-start').value;saveCfg();$('#dlg-set').close();nav();if(cur==='home')home();toast('Gespeichert')});
 
 /* ---------- Updates ---------- */
 function updInfo(){if(!H||!H.update){$('#upd-box').hidden=true;return}H.update.info().then(function(i){$('#upd-info').textContent=i.stand?'Programme auf dem Stand vom '+i.standText+' (Update-Paket). Neue Versionen lädst du als Datei „IANES-Update-….ianes“.':'Programme auf dem Stand der Auslieferung ('+i.bundledText+'). Neue Versionen bekommst du als Datei „IANES-Update-….ianes“. Hier laden, fertig. Deine Daten bleiben erhalten.';$('#b-updreset').hidden=!i.stand}).catch(function(){})}
