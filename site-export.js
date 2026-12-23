@@ -140,5 +140,52 @@ function build(A){var S=A.site(),all=A.texts().filter(function(x){return x.statu
 
 function missing(S){var I=S.imp||{},m=[];if(!I.name)m.push('Name im Impressum');if(!I.street||!I.city)m.push('Anschrift im Impressum');if(!(I.mail||S.mail))m.push('E-Mail');if(!(S.host&&S.host.name))m.push('Hoster im Datenschutz');if(!S.domain)m.push('Domain (für Sitemap und Links)');return m}
 
-window.IANES_SITE={THEMEN:THEMEN,themaOf:themaOf,missing:missing,build:build,zip:zip};
+/* ---------- Quartalsausgabe (Druck, A5) ---------- */
+var SEASON=[['冬','Winter','fuyu'],['春','Frühling','haru'],['夏','Sommer','natsu'],['秋','Herbst','aki']];
+function quarterOf(iso){if(!iso)return null;var m=+iso.slice(5,7);return {y:+iso.slice(0,4),q:Math.floor((m-1)/3)+1}}
+function inQuarter(x,y,q){var o=quarterOf(x.date);return !!o&&o.y===y&&o.q===q}
+function issueCandidates(A,y,q){return A.texts().filter(function(x){return (x.status==='Fertig'||x.status==='Veröffentlicht')&&x.rubrik!=='Brief'&&inQuarter(x,y,q)}).sort(function(a,b){return String(a.date).localeCompare(String(b.date))})}
+var ORDER=['Wissenschaftlicher Text','Persönlicher Text','Zuihitsu','Kanji erklärt','Rezension','Fotoreihe'];
+function issue(A,o){var S=A.site(),I=S.imp||{},se=SEASON[o.q-1],F=window.IANES_SITE_FONTS||{},L=o.texts.slice().sort(function(a,b){var d=ORDER.indexOf(a.rubrik)-ORDER.indexOf(b.rubrik);return d||String(a.date).localeCompare(String(b.date))}),dom=(S.domain||'').replace(/^https?:\/\//,'').replace(/\/$/,'');
+  function ff(n,fam,w){return F[n]?"@font-face{font-family:'"+fam+"';font-weight:"+w+";src:url(data:font/woff2;base64,"+F[n]+") format('woff2')}":''}
+  var css=[ff('shippori-400.woff2','Shippori Mincho',400),ff('shippori-500.woff2','Shippori Mincho',500),ff('manrope.woff2','Manrope','200 800'),ff('plexmono-400.woff2','IBM Plex Mono',400),ff('syne-800.woff2','Syne',800),
+   "@page{size:A5;margin:17mm 15mm 19mm;@bottom-center{content:counter(page);font:8pt 'IBM Plex Mono',monospace;color:#6b6b66}}@page cover{margin:0;@bottom-center{content:none}}",
+   ":root{--ink:#141414;--soft:#55564f;--line:#c9cac3;--shu:#8E2318;--paper:#F1F0EB;--fd:'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif;--fb:'Manrope','Helvetica Neue',sans-serif;--fm:'IBM Plex Mono',monospace}",
+   "*{box-sizing:border-box}html,body{margin:0}body{font:9.6pt/1.55 var(--fb);color:var(--ink);background:#d9d8d2;-webkit-print-color-adjust:exact;print-color-adjust:exact}",
+   ".sheet{width:148mm;min-height:210mm;margin:12mm auto;background:#fff;padding:17mm 15mm 19mm;box-shadow:0 1px 8px rgba(0,0,0,.15);position:relative}",
+   "@media print{body{background:none}.sheet{width:auto;min-height:0;margin:0;padding:0;box-shadow:none}}",
+   ".sheet+.sheet,.brk{break-before:page}",
+   "h1,h2,h3{font-family:var(--fd);font-weight:500;line-height:1.18;margin:0;text-wrap:balance}",
+   ".cover{page:cover;background:var(--paper);padding:16mm 14mm;height:210mm;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}",
+   "@media print{.cover{height:210mm;padding:16mm 14mm}}",
+   ".cover .mast{font-family:'Syne',sans-serif;font-weight:800;letter-spacing:.24em;font-size:26pt}.cover .nr{font-family:var(--fm);font-size:7.5pt;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin-top:3mm}",
+   ".cover .k{font-family:var(--fd);font-size:150pt;line-height:1;color:var(--shu);text-align:right;margin-right:-4mm}",
+   ".cover .se{font-family:var(--fd);font-size:20pt}.cover ul{list-style:none;padding:0;margin:4mm 0 0;font-size:9pt;border-top:.4pt solid var(--ink)}.cover li{padding:2mm 0;border-bottom:.4pt solid var(--line)}.cover li i{font-style:normal;font-family:var(--fm);font-size:6.5pt;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);display:block}",
+   ".lab{font-family:var(--fm);font-size:6.8pt;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}",
+   ".toc{list-style:none;padding:0;margin:6mm 0 0;border-top:.6pt solid var(--ink)}.toc li{display:grid;grid-template-columns:12mm 1fr;gap:3mm;padding:2.6mm 0;border-bottom:.4pt solid var(--line)}.toc .tk{font-family:var(--fd);font-size:14pt;color:var(--shu)}.toc b{font-family:var(--fd);font-weight:500;font-size:11pt;display:block}",
+   ".vorwort{margin-top:8mm;font-family:var(--fd);font-size:10.5pt;line-height:1.6}",
+   ".art header{border-top:.6pt solid var(--ink);padding-top:3mm;margin-bottom:6mm}.art h1{font-size:20pt;margin:2.5mm 0}.art .lead{font-size:10.5pt;color:var(--soft);margin:0}.art .meta{font-family:var(--fm);font-size:6.8pt;color:var(--soft);margin-top:2.5mm}",
+   ".prose p{margin:0 0 2.6mm;text-align:justify;hyphens:auto;orphans:3;widows:3}.prose h2{font-size:12.5pt;margin:5mm 0 2mm;break-after:avoid}.prose h3{font-size:11pt;margin:4mm 0 1.5mm;break-after:avoid}",
+   ".prose blockquote{margin:4mm 0;padding-left:4mm;border-left:1.2pt solid var(--shu);font-family:var(--fd);font-size:11.5pt;break-inside:avoid}.prose ul{padding-left:4.5mm;margin:0 0 2.6mm}",
+   ".kbig{font-family:var(--fd);font-size:96pt;line-height:1;color:var(--shu);text-align:center;margin:2mm 0 6mm}",
+   ".src{margin-top:6mm;border-top:.4pt solid var(--line);padding-top:2mm;font-size:7.4pt;color:var(--soft)}.src ol{padding-left:4mm;margin:1.5mm 0 0}",
+   ".imp{font-size:7.8pt;line-height:1.5}.imp h2{font-family:var(--fm);font-size:6.8pt;letter-spacing:.16em;text-transform:uppercase;font-weight:400;color:var(--soft);margin:5mm 0 1mm}",
+   ".notes{background-image:repeating-linear-gradient(transparent 0 7.6mm,var(--line) 7.6mm 7.9mm);min-height:150mm;margin-top:6mm}",
+   ".bar{position:sticky;top:0;background:#141414;color:#eee;font:12px/1.4 system-ui,sans-serif;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;z-index:5}.bar button{font:inherit;background:#eee;color:#141414;border:0;padding:6px 12px;cursor:pointer}","@media print{.bar{display:none!important}}"].join('\n');
+  var pages=[];
+  pages.push('<section class="sheet cover"><div><div class="mast">IANES</div><div class="nr">Journal · Ausgabe '+esc(o.nr||1)+' · '+se[1]+' '+o.y+'</div></div><div class="k" lang="ja" aria-hidden="true">'+se[0]+'</div><div><div class="se">'+se[1]+' <span class="lab" style="vertical-align:middle">'+se[2]+'</span></div><ul>'+L.slice(0,3).map(function(x){return '<li><i>'+esc(x.rubrik)+'</i>'+esc(x.title||'')+'</li>'}).join('')+'</ul></div></section>');
+  pages.push('<section class="sheet"><span class="lab">Inhalt</span><ol class="toc">'+L.map(function(x){var t=T(themaOf(x));return '<li><span class="tk" lang="ja">'+t[1]+'</span><span><b>'+esc(x.title||'Ohne Titel')+'</b><span class="lab">'+esc(x.rubrik)+' · '+esc(t[2])+'</span></span></li>'}).join('')+'</ol>'+(o.vorwort?'<div class="vorwort">'+A.md2html(o.vorwort)+'<p class="lab" style="margin-top:3mm">'+esc(S.name||'Ianes')+'</p></div>':'')+'</section>');
+  L.forEach(function(x){var t=T(themaOf(x)),src=(x.sources||'').trim(),k=x.rubrik==='Kanji erklärt'?((x.title||'').match(/[\u3400-\u9fff]/)||[''])[0]:'';
+    pages.push('<section class="sheet art"><header><span class="lab"><span lang="ja">'+t[1]+'</span> '+esc(t[2])+' · '+esc(x.rubrik)+'</span><h1>'+esc(x.title||'Ohne Titel')+'</h1>'+(x.sub?'<p class="lead">'+esc(x.sub)+'</p>':'')+'<div class="meta">'+esc(S.name||'Ianes')+' · '+deD(x.date)+'</div></header>'+(k?'<div class="kbig" lang="ja" aria-hidden="true">'+k+'</div>':'')+'<div class="prose">'+A.md2html(x.body)+'</div>'+(src?'<div class="src"><span class="lab">Quellen</span><ol>'+src.split('\n').filter(function(l){return l.trim()}).map(function(l){return '<li>'+A.inl(l.replace(/^\d+[.)]\s*/,''))+'</li>'}).join('')+'</ol></div>':'')+'</section>')});
+  for(var n=0;n<(+o.notes||0);n++)pages.push('<section class="sheet"><span class="lab">Notizen</span><div class="notes"></div></section>');
+  pages.push('<section class="sheet imp"><span class="lab">Impressum</span><h2>Herausgeberin und verantwortlich für den Inhalt</h2><p>'+esc(I.name||'[Vor- und Nachname]')+'<br>'+esc(I.street||'[Straße und Hausnummer]')+'<br>'+esc(I.city||'[PLZ und Ort]')+'<br>'+esc(I.mail||S.mail||'[E-Mail]')+'</p>'+
+    '<h2>Druck</h2><p>'+esc(o.druck||'[Name und Ort der Druckerei oder des Copyshops]')+'</p>'+
+    '<h2>Ausgabe</h2><p>IANES Journal · Ausgabe '+esc(o.nr||1)+' · '+se[1]+' '+o.y+(o.auflage?' · Auflage '+esc(o.auflage)+' Exemplare':'')+'</p>'+
+    '<h2>Online</h2><p>'+(dom?esc(dom):'[Domain]')+(S.insta?'<br>'+esc(S.insta.replace(/^https?:\/\/(www\.)?/,'')):'')+'</p>'+
+    '<h2>Satz</h2><p>Shippori Mincho, Manrope, IBM Plex Mono und Syne (SIL Open Font License). Alle Texte © '+o.y+' '+esc(I.name||S.name||'Ianes')+'.</p></section>');
+  var pagesNote='Die Ausgabe hat '+pages.length+' Abschnitte. Lange Texte laufen über mehrere Seiten. Für ein geheftetes Heft muss die Seitenzahl durch 4 teilbar sein: Prüf sie in der PDF und füg bei Bedarf Notizseiten hinzu.';
+  return '<!doctype html>\n<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IANES Journal · '+se[1]+' '+o.y+'</title><style>'+css+'</style></head><body>'+
+    '<div class="bar"><b>IANES Journal · '+se[1]+' '+o.y+'</b><span>'+esc(pagesNote)+'</span><button type="button" onclick="window.print()">Drucken oder als PDF sichern</button></div>'+pages.join('\n')+'</body></html>'}
+
+window.IANES_SITE={THEMEN:THEMEN,themaOf:themaOf,missing:missing,build:build,zip:zip,SEASON:SEASON,issueCandidates:issueCandidates,issue:issue,quarterOf:quarterOf};
 })();

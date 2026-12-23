@@ -1,5 +1,5 @@
 /* IANES offline: alle Programmdateien liegen im Gerät, Updates kommen beim nächsten Öffnen mit Internet. */
-const STAND = '73cb9a577c';
+const STAND = '4236818a77';
 const FILES = [
 "./",
 ".gitignore",
