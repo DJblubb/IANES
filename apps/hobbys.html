@@ -377,21 +377,6 @@ dialog::backdrop{background:rgba(10,10,10,.42)}
 .weher{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:3px 8px}
 .wrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.wmini{display:flex;flex-direction:column;align-items:center;gap:4px;width:84px;font-size:.72rem;text-align:center}.wmini .wpx{width:72px}
 .wouts{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.dwrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:start}
-.dstage{position:relative;background:radial-gradient(ellipse at 50% 40%,#FBF8F1,#EAE4D8);border:1px solid var(--line);padding:18px 18px 0;display:flex;flex-direction:column;align-items:center}
-.dstage canvas{width:240px;height:600px;image-rendering:pixelated;display:block}
-.dverd{align-self:stretch;margin:0 -18px;padding:12px 16px;border-top:1px solid var(--line);background:var(--card);display:grid;gap:2px}
-.dverd b{font-size:1.15rem;letter-spacing:.02em}.dverd span{font-size:.86rem;color:var(--ink-soft)}
-.dverd.ja b{color:#2E7D4F}.dverd.geht b{color:#A8781E}.dverd.nein b{color:#B8302A}
-.dpanel{display:grid;gap:8px;min-width:0}
-.dr{display:grid;grid-template-columns:7.5em 40px minmax(0,1fr) 40px;gap:8px;align-items:center;border:1px solid var(--line);background:var(--card);padding:8px}
-.dr-l{font-size:.8rem;color:var(--ink-soft)}
-.dr-b{height:40px;border:1px solid var(--line);background:transparent;font:inherit;font-size:1.4rem;line-height:1;cursor:pointer;color:inherit}
-.dr-b:hover:not(:disabled){background:var(--ink);color:var(--card)}.dr-b:disabled{opacity:.35;cursor:default}
-.dr-it{display:flex;gap:10px;align-items:center;min-width:0}.dr-it img{width:44px;height:52px;object-fit:contain;image-rendering:pixelated;flex:none}
-.dr-it b{font-weight:600;font-size:.92rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dr-it i{color:var(--ink-soft);font-size:.88rem}
-.dact{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-@media (max-width:720px){.dwrap{grid-template-columns:1fr}.dstage canvas{width:200px;height:500px}.dr{grid-template-columns:40px minmax(0,1fr) 40px}.dr-l{grid-column:1/-1}}
 .wout{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;border:1px solid var(--line);background:var(--card);padding:14px}
 .wcoll{display:grid;grid-template-columns:repeat(2,64px);gap:4px;align-content:start;background:var(--paper);padding:8px;border:1px solid var(--line)}.wcoll img{width:100%;image-rendering:pixelated}.wc-b{width:64px}.wc-s{grid-column:1/-1;display:flex;gap:4px}.wc-s span{width:40px}
 .wcoll .new{outline:2px solid var(--shu, #C2412D);outline-offset:1px}
@@ -614,7 +599,6 @@ dialog::backdrop{background:rgba(10,10,10,.42)}
       <a href="#wohnung" data-g="inv"><i lang="ja" aria-hidden="true">住</i>Wohnung</a>
       <a href="#van" data-g="inv"><i lang="ja" aria-hidden="true">車</i>Van</a>
       <a href="#schrank" data-g="inv"><i lang="ja" aria-hidden="true">衣</i>Kleiderschrank</a>
-      <a href="#anprobe" data-g="inv"><i lang="ja" aria-hidden="true">鏡</i>Anprobe</a>
       <a href="#outfits" data-g="inv"><i lang="ja" aria-hidden="true">組</i>Kombinieren</a>
       <a href="#kaufcheck" data-g="inv"><i lang="ja" aria-hidden="true">買</i>Kauf-Check</a>
       <a href="#wliste" data-g="inv"><i lang="ja" aria-hidden="true">願</i>Wunschliste</a>
@@ -1238,7 +1222,7 @@ function outfitCard(o,k,extraId,sk){var T=outfitTags(o.items);
   return '<div class="wout">'+wBoard(o.items,'',extraId)+
     '<div class="wo-info">'+(o.name?'<b class="wo-name">'+esc(o.name)+'</b>':'')+'<span class="wtags">'+(T.length?'<span class="weher">'+T.map(function(t){return (WSTYLE[t]?'<span lang="ja">'+WSTYLE[t][0]+'</span> '+WSTYLE[t][1]:t)}).join(' × ')+'</span>':'')+'</span><ul>'+o.items.map(function(i){return '<li'+(i.id===extraId?' class="new"':'')+'>'+esc(i.name)+'</li>'}).join('')+'</ul>'+
     (k!=null?'<div class="wo-act"><button class="btn small" type="button" data-wworn="'+k+'">Heute getragen</button><button class="btn small ghost" type="button" data-wsave="'+k+'">♡ Merken</button><button class="btn small ghost" type="button" data-wobfrom="'+k+'">Abwandeln</button></div>':'')+
-    (sk!=null?'<div class="wo-act"><button class="btn small" type="button" data-wsworn="'+sk+'">Heute getragen</button><button class="btn small ghost" type="button" data-dfrom="'+sk+'">Anprobieren</button><button class="btn small ghost" type="button" data-wobedit="'+sk+'">Bearbeiten</button><button class="btn small ghost" type="button" data-wunsave="'+sk+'">Entfernen</button></div>':'')+'</div></div>'}
+    (sk!=null?'<div class="wo-act"><button class="btn small" type="button" data-wsworn="'+sk+'">Heute getragen</button><button class="btn small ghost" type="button" data-wobedit="'+sk+'">Bearbeiten</button><button class="btn small ghost" type="button" data-wunsave="'+sk+'">Entfernen</button></div>':'')+'</div></div>'}
 var WOUT=[];
 function vOutfits(){var W=wdb(),I=wItems();var list=genOutfits({tag:WST.otag,fancy:WST.ofancy,season:WST.osea||wSeason(),allSeasons:WST.osea==='alle'});
   var shuffled=list.slice(0,80);if(WST.seed){shuffled=shuffled.map(function(o,i){return [o,o.score+((Math.sin(i*12.9898+WST.seed*78.233)*43758.5453)%1)*3]}).sort(function(a,b){return b[1]-a[1]}).map(function(x){return x[0]})}
@@ -1578,93 +1562,6 @@ function invLoose(){return invAct().filter(function(r){return r.cat==='kleidung'
   document.addEventListener('pointermove',function(ev){if(!drag||drag.blob)return;var img=$('#wpimg'),f=WST.form;if(!img||!f||!wSrc(f))return;var xy=cellAt(ev,img),n=drag.keys.length;brush(f,xy[0],xy[1]);if(drag.keys.length!==n)img.src=wDraw(f,live(f))});
   document.addEventListener('pointerup',function(){if(!drag)return;var f=WST.form,d=drag;drag=null;if(!f||!wSrc(f)||!d.keys.length)return;f.erHist=f.erHist||[];f.erHist.push(d.keys);wRefinish(f);wDlg()});
 })();
-
-/* ================= 鏡 Anprobe: große Anziehpuppe ================= */
-/* Figur auf einem Raster von 80 × 200 Pixeln, mit Faktor 3 vergrößert. Jedes Kleidungsbild (60 × 72) wird auf seinen
-   sichtbaren Bereich zugeschnitten und in die passende Körperzone gesetzt: [oben, unten, Breite, Mitte] */
-var DW=80,DH=200;
-var DFIT={tank:[42,88,30],korsage:[50,90,28],shirt:[40,98,48],bluse:[40,100,56],pulli:[40,102,58],
-  minirock:[78,112,36],shorts:[78,108,32],midirock:[78,148,44],maxirock:[78,184,50],schlag:[78,187,38],hose:[78,185,30],
-  midikleid:[40,150,52],maxikleid:[40,185,60],blazer:[39,106,58],cardigan:[39,114,58],mantel:[38,166,60],
-  stiefel:[146,194,28],plateau:[179,195,26],hut:[0,22,48],kette:[36,62,20],schal:[34,92,26],brille:[21,30,24],guertel:[76,83,34],
-  tasche:[94,124,22,66],handschuh:[100,117,62],ring:[106,110,4,61]};
-var DORDER=['schuhe','unten','kleid','oben','guertel','jacke','schal','kette','tasche','handschuh','ring','hut','brille'];
-var DBOX={},DIMG={};
-function dShape(i,bb){var s=i.shape||(i.bau&&i.bau.shape);if(s&&DFIT[s])return s;var r=bb?bb[3]/bb[2]:1;
-  return {oben:r<.95?'pulli':'shirt',unten:r>1.9?'hose':r>1.35?'maxirock':r>.95?'midirock':'minirock',kleid:r>1.4?'maxikleid':'midikleid',jacke:r>1.3?'mantel':'blazer',schuhe:r>.8?'stiefel':'plateau',acc:'kette'}[i.cat]||'shirt'}
-function dLoad(i,cb){if(DIMG[i.id]&&DIMG[i.id].src===i.px){cb(DIMG[i.id]);return}var im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=im.width;c.height=im.height;var g=c.getContext('2d');g.drawImage(im,0,0);var d=g.getImageData(0,0,c.width,c.height).data,x0=1e9,y0=1e9,x1=-1,y1=-1;
-  for(var y=0;y<c.height;y++)for(var x=0;x<c.width;x++)if(d[(y*c.width+x)*4+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
-  DBOX[i.id]=x1<0?[0,0,im.width,im.height]:[x0,y0,x1-x0+1,y1-y0+1];DIMG[i.id]=im;cb(im)};im.src=i.px}
-/* die Puppe selbst: Haare wie die kleine Pixelfigur, schlichter cremefarbener Body */
-function dollBase(g,cov){var C=PXC,a0=cov?62:47;function R(x0,y0,x1,y1,c){g.fillStyle=c;g.fillRect(x0,y0,x1-x0+1,y1-y0+1)}
-  function row(y,x0,x1,c){if(x1>=x0)R(Math.round(x0),y,Math.round(x1),y,c)}
-  function lerp(a,b,t){return a+(b-a)*t}
-  function band(y0,y1,a0,a1,b0,b1,c){for(var y=y0;y<=y1;y++){var t=(y-y0)/Math.max(1,y1-y0);row(y,lerp(a0,b0,t),lerp(a1,b1,t),c)}}
-  function ell(cx,cy,rx,ry,c){for(var y=-ry;y<=ry;y++){var w=Math.round(rx*Math.sqrt(1-(y*y)/(ry*ry)));row(cy+y,cx-w,cx+w,c)}}
-  /* Haare hinten */
-  ell(40,23,14,15,C.B);band(24,60,26,54,28,52,C.B);for(var y=30;y<60;y+=3){R(28,y,28,y+1,C.bn);R(51,y+1,51,y+2,C.bn)}
-  /* Beine */
-  band(100,140,28,39,31,38,C.sk);band(141,182,31,38,33,38,C.sk);band(100,140,41,52,42,49,C.sk);band(141,182,42,49,42,47,C.sk);
-  R(38,104,38,180,C.ss);R(48,110,48,178,C.ss);
-  R(31,183,39,189,C.sh);R(41,183,49,189,C.sh);R(31,189,39,190,C.sd);R(41,189,49,190,C.sd);
-  /* Arme */
-  if(!cov)band(47,72,19,24,17,22,C.sk);band(cov?a0:73,104,17,22,16,21,C.sk);R(15,104,21,112,C.sk);R(15,111,21,112,C.ss);
-  if(!cov)band(47,72,56,61,58,63,C.sk);band(cov?a0:73,104,58,63,59,64,C.sk);R(59,104,65,112,C.sk);R(59,111,65,112,C.ss);R(61,cov?a0:50,61,100,C.ss);
-  /* Hals, Rumpf */
-  R(36,33,44,41,C.sk);R(36,38,44,41,C.ss);
-  band(40,47,34,46,cov?30:24,cov?50:56,C.sk);band(48,56,24,56,27,53,C.sk);band(57,78,27,53,30,50,C.sk);band(79,92,30,50,27,53,C.sk);band(93,102,27,53,28,52,C.sk);
-  /* Body */
-  band(48,56,29,51,28,52,C.cr);band(57,78,28,52,30,50,C.cr);band(79,92,30,50,27,53,C.cr);band(93,103,27,53,30,50,C.cr);
-  R(33,44,34,48,C.cr);R(46,44,47,48,C.cr);R(39,58,41,58,'#D9CDBB');R(49,60,49,100,'#D9CDBB');
-  /* Kopf */
-  ell(40,22,10,12,C.sk);R(46,14,49,32,C.ss);ell(40,22,9,11,C.sk);
-  R(34,24,36,26,C.e);R(44,24,46,26,C.e);R(35,24,35,24,C.w);R(45,24,45,24,C.w);R(33,21,36,21,C.bn);R(44,21,47,21,C.bn);
-  R(32,28,34,28,C.bl);R(46,28,48,28,C.bl);R(39,30,41,30,C.li);R(40,27,40,27,C.fr);
-  /* Pony */
-  ell(40,14,12,6,C.B);band(14,20,28,52,29,51,C.B);for(var x=30;x<=50;x+=4){R(x,19,x+1,21,C.B)}R(28,18,29,34,C.B);R(51,18,52,34,C.B);
-  [[33,12],[38,11],[44,12],[48,14],[31,15]].forEach(function(q){R(q[0],q[1],q[0]+1,q[1],C.b)})}
-function dOutline(g){var id=g.getImageData(0,0,DW,DH),d=id.data,o=new Uint8ClampedArray(d);function A(x,y){return x<0||y<0||x>=DW||y>=DH?0:d[(y*DW+x)*4+3]}
-  for(var y=0;y<DH;y++)for(var x=0;x<DW;x++){var k=(y*DW+x)*4;if(d[k+3]>60)continue;if(A(x+1,y)>60||A(x-1,y)>60||A(x,y+1)>60||A(x,y-1)>60){o[k]=42;o[k+1]=34;o[k+2]=38;o[k+3]=255}}
-  id.data.set(o);g.putImageData(id,0,0)}
-function dPieces(L){var by={};L.forEach(function(i){var k=i.cat==='acc'?dShape(i,DBOX[i.id]):i.cat;if(['guertel','schal','kette','tasche','handschuh','ring','hut','brille'].indexOf(k)<0&&i.cat==='acc')k='kette';(by[k]=by[k]||[]).push(i)});
-  var out=[];DORDER.forEach(function(k){(by[k]||[]).forEach(function(i){out.push(i)})});return out}
-function dDraw(cv,L,cb){var g=cv.getContext('2d'),n=L.length;function go(){var t=document.createElement('canvas');t.width=DW;t.height=DH;var q=t.getContext('2d');q.imageSmoothingEnabled=false;dollBase(q,L.some(function(i){return {bluse:1,pulli:1,shirt:1,blazer:1,cardigan:1,mantel:1,maxikleid:1,midikleid:1}[dShape(i,DBOX[i.id])]}));
-    dPieces(L).forEach(function(i){var im=DIMG[i.id],bb=DBOX[i.id];if(!im||!bb)return;var s=dShape(i,bb),F=DFIT[s],w=F[2],cx=F[3]||40;q.drawImage(im,bb[0],bb[1],bb[2],bb[3],Math.round(cx-w/2),F[0],w,F[1]-F[0])});
-    dOutline(q);g.imageSmoothingEnabled=false;g.clearRect(0,0,cv.width,cv.height);g.drawImage(t,0,0,cv.width,cv.height);if(cb)cb()}
-  if(!n){go();return}L.forEach(function(i){dLoad(i,function(){if(--n===0)go()})})}
-/* Auswahl je Kategorie, wie im Computer-Kleiderschrank aus Clueless: blättern, bis es passt */
-var DCATS=[['oben','Oberteil'],['unten','Hose & Rock'],['kleid','Kleid'],['jacke','Jacke'],['schuhe','Schuhe'],['acc','Accessoire']];
-function dState(){if(!WST.try){WST.try={oben:0,unten:0,kleid:-1,jacke:-1,schuhe:0,acc:-1}}return WST.try}
-function dList(c){return wItems().filter(function(i){return i.cat===c})}
-function dSel(){var S=dState(),L=[];DCATS.forEach(function(c){var I=dList(c[0]),k=S[c[0]];if(k>=0&&I[k])L.push(I[k])});return L}
-function dVerdict(L){var has=function(c){return L.some(function(i){return i.cat===c})};
-  if(!L.length)return ['leer','Noch nichts an','Blätter durch die Kategorien und zieh ihr etwas an.'];
-  if(!has('kleid')&&!(has('oben')&&has('unten')))return ['fehlt','Fehlt noch was',has('oben')?'Ein Unterteil fehlt: Hose oder Rock.':has('unten')?'Ein Oberteil fehlt.':'Wähl ein Oberteil mit Hose oder Rock, oder ein Kleid.'];
-  var s=scoreOutfit(L),cols={};L.forEach(function(i){[i.color,i.color2].forEach(function(c){if(c&&!wNeutral(c))cols[c]=1})});var nc=Object.keys(cols).length,fz=L.map(function(i){return i.fancy||2}),sp=Math.max.apply(null,fz)-Math.min.apply(null,fz),T=outfitTags(L),why=[];
-  why.push(nc===0?'Nur neutrale Farben, das wirkt ruhig.':nc===1?'Eine Akzentfarbe, der Rest neutral.':nc===2?'Zwei Farben, das geht gut.':'Viele Farben auf einmal.');
-  if(sp>1)why.push('Alltag und Abend gemischt: die Teile sind unterschiedlich schick.');
-  if(T.length&&WSTYLE[T[0]])why.push('Stil: '+WSTYLE[T[0]][1]+(T[1]&&WSTYLE[T[1]]?' × '+WSTYLE[T[1]][1]:'')+'.');
-  return s>=5?['ja','Passt!',why.join(' ')]:s>=3?['geht','Geht',why.join(' ')]:['nein','Passt nicht',why.join(' ')]}
-function vAnprobe(){var S=dState(),L=dSel(),V=dVerdict(L),I=wItems();
-  var rows=DCATS.map(function(c){var list=dList(c[0]),k=S[c[0]],it=k>=0?list[k]:null;
-    return '<div class="dr"><span class="dr-l">'+c[1]+'</span><button type="button" class="dr-b" data-dtry="'+c[0]+'" data-dd="-1" aria-label="'+c[1]+' zurück"'+(list.length?'':' disabled')+'>‹</button>'+
-      '<span class="dr-it">'+(it?'<img src="'+it.px+'" alt=""><b>'+esc(it.name)+'</b>':'<i>'+(list.length?'nichts':'keine im Schrank')+'</i>')+'</span>'+
-      '<button type="button" class="dr-b" data-dtry="'+c[0]+'" data-dd="1" aria-label="'+c[1]+' weiter"'+(list.length?'':' disabled')+'>›</button></div>'}).join('');
-  return head('鏡','Kleiderschrank','Anprobe','<div class="dact" style="margin:0"><button class="btn ghost" type="button" data-dact="zufall">Zufall</button><button class="btn" type="button" data-dact="merken"'+(L.length?'':' disabled')+'>♡ Outfit merken</button></div>')+
-   '<p class="note" style="margin:-6px 0 16px;max-width:640px">Zieh deiner Figur an, was im Schrank hängt. Mit den Pfeilen blätterst du durch jede Kategorie, unten steht, ob es zusammenpasst.</p>'+
-   (I.length?'<div class="dwrap"><div class="dstage"><canvas id="dcv" width="'+DW*3+'" height="'+DH*3+'" aria-label="Deine Figur im Outfit: '+esc(L.map(function(i){return i.name}).join(', ')||'ohne Kleidung')+'"></canvas><div class="dverd '+V[0]+'" role="status"><b>'+V[1]+'</b><span>'+V[2]+'</span></div></div>'+
-     '<div class="dpanel">'+rows+(L.length?'<div class="dact"><button class="btn small" type="button" data-dact="getragen">Heute getragen</button><button class="btn small ghost" type="button" data-dact="aus">Alles ausziehen</button></div>':'')+'</div></div>'
-    :'<div class="empty"><b>Dein Schrank ist noch leer</b><span>Leg zuerst ein paar Teile im Kleiderschrank an.</span><a class="btn" href="#schrank">Zum Kleiderschrank</a></div>')}
-function dAfter(){var cv=$('#dcv');if(cv)dDraw(cv,dSel())}
-document.addEventListener('click',function(ev){var t=ev.target.closest('[data-dtry],[data-dact],[data-dfrom]');if(!t)return;var d=t.dataset,S=dState();
-  if(d.dtry){var c=d.dtry,n=dList(c).length;if(!n)return;var k=S[c]+(+d.dd);if(k>=n)k=-1;if(k<-1)k=n-1;S[c]=k;
-    if(k>=0&&c==='kleid'){S.oben=-1;S.unten=-1}if(k>=0&&(c==='oben'||c==='unten'))S.kleid=-1;render();var b=$('[data-dtry="'+c+'"][data-dd="'+d.dd+'"]');if(b)b.focus();return}
-  if(d.dfrom!=null){var W=wdb(),s=W.saved[+d.dfrom];if(!s)return;var ids=s.ids;DCATS.forEach(function(c){var list=dList(c[0]),ix=-1;list.forEach(function(i,j){if(ix<0&&ids.indexOf(i.id)>-1)ix=j});S[c[0]]=ix});location.hash='anprobe';render();return}
-  var a=d.dact;
-  if(a==='zufall'){var o=genOutfits({season:wSeason()});o=o.length?o[Math.floor(Math.random()*Math.min(o.length,12))]:null;if(!o){toast('Noch zu wenig im Schrank für ein Zufalls-Outfit');return}DCATS.forEach(function(c){var list=dList(c[0]),it=o.items.filter(function(i){return i.cat===c[0]})[0];S[c[0]]=it?list.indexOf(it):-1});render();return}
-  if(a==='aus'){DCATS.forEach(function(c){S[c[0]]=-1});render();return}
-  if(a==='merken'){var L=dSel();if(!L.length)return;var W2=wdb();W2.saved.unshift({ids:L.map(function(i){return i.id}),date:today()});W2.saved=W2.saved.slice(0,24);save();toast('Outfit gemerkt, es liegt unter Kombinieren');return}
-  if(a==='getragen'){dSel().forEach(function(i){i.worn=(i.worn||0)+1;i.last=today()});save();toast('Eingetragen: heute getragen');return}});
 
 /* ---------- Eigenes Outfit zusammenstellen ---------- */
 function wObOpen(ids,name,edit){WST.ob={ids:(ids||[]).slice(),name:name||'',cat:'alle',edit:edit==null?null:edit};wObDlg()}
@@ -2588,13 +2485,13 @@ document.addEventListener('focusin',function(e){if(e.target&&e.target.dataset&&e
 /*MUSIK-END*/
 /* ---------- Ansichten ---------- */
 var st={hobby:null,filter:'alle'};
-var VIEWS=['schrank','anprobe','outfits','kaufcheck','wliste','hof','hobbys','tagebuch','orte','wunsch','buecher','musik','inventar','wohnung','van','zyklus','einstellungen','training','ernaehrung'];
+var VIEWS=['schrank','outfits','kaufcheck','wliste','hof','hobbys','tagebuch','orte','wunsch','buecher','musik','inventar','wohnung','van','zyklus','einstellungen','training','ernaehrung'];
 function view(){var h=location.hash.slice(1);if(h.indexOf('h-')===0){st.hobby=h.slice(2);return 'hobby'}return VIEWS.indexOf(h)>-1?h:'hof'}
-function render(){var v=view();var G={schrank:1,anprobe:1,outfits:1,kaufcheck:1,wliste:1,inventar:1,wohnung:1,van:1}[v]?'inv':{training:1,ernaehrung:1,zyklus:1}[v]?'koe':v==='einstellungen'?(document.body.dataset.g||'akt'):'akt';document.body.dataset.g=G;if(G==='inv'){try{invSync();save()}catch(e){}}$$('.groups a').forEach(function(a){a.setAttribute('aria-current',String(a.dataset.g===G))});$$('.tabs a').forEach(function(a){a.setAttribute('aria-current',a.getAttribute('href')==='#'+(v==='hobby'?'hobbys':v)?'page':'false')});
+function render(){var v=view();var G={schrank:1,outfits:1,kaufcheck:1,wliste:1,inventar:1,wohnung:1,van:1}[v]?'inv':{training:1,ernaehrung:1,zyklus:1}[v]?'koe':v==='einstellungen'?(document.body.dataset.g||'akt'):'akt';document.body.dataset.g=G;if(G==='inv'){try{invSync();save()}catch(e){}}$$('.groups a').forEach(function(a){a.setAttribute('aria-current',String(a.dataset.g===G))});$$('.tabs a').forEach(function(a){a.setAttribute('aria-current',a.getAttribute('href')==='#'+(v==='hobby'?'hobbys':v)?'page':'false')});
   var s=season();$('#season').innerHTML='<i lang="ja" aria-hidden="true">'+s.k+'</i>'+s.n+' · Tag '+s.day;
   $('#banners').innerHTML=db.demo?'<div class="banner"><div class="wrap"><span><b>Beispieldaten.</b> So sieht IANES Hobbys gefüllt aus. Lösch sie, wenn du mit deinen eigenen Einträgen starten willst. Deine Hobbys bleiben dabei, nur Einträge und Fortschritt werden geleert.</span><button class="btn small" type="button" data-act="cleardemo">Beispieldaten löschen</button></div></div>':'';
-  if(v==='schrank'||v==='anprobe'||v==='outfits'||v==='kaufcheck'||v==='wliste')wDemo();var M=$('#main');M.innerHTML=({wliste:vListe,anprobe:vAnprobe,schrank:vSchrank,outfits:vOutfits,kaufcheck:vKauf,hof:vHof,hobbys:vSkills,hobby:vHobby,tagebuch:vLog,orte:vPlaces,wunsch:vWish,erfolge:vAch,buecher:vBooks,einstellungen:vSet,training:vTraining,ernaehrung:vFood,inventar:vInv,wohnung:vWohn,van:vVan,musik:vMusik,zyklus:function(){var N=cycNow();return vCycle()+'<div style="height:20px"></div>'+guideHTML(N?({mens:'mens',follikel:'follikel',fenster:'ov',ov:'ov',luteal:'luteal',luteal2:'luteal'}[N.ph]):'')}}[v])();
-  if(v==='hof')startStage();else stopStage();if(v==='erfolge')drawMedals();if(v==='van')drawVan();if(v==='musik')mzMount();else if(mzPlay)mzStop();if(v==='wohnung')drawWohn();if(v==='anprobe')dAfter()}
+  if(v==='schrank'||v==='outfits'||v==='kaufcheck'||v==='wliste')wDemo();var M=$('#main');M.innerHTML=({wliste:vListe,schrank:vSchrank,outfits:vOutfits,kaufcheck:vKauf,hof:vHof,hobbys:vSkills,hobby:vHobby,tagebuch:vLog,orte:vPlaces,wunsch:vWish,erfolge:vAch,buecher:vBooks,einstellungen:vSet,training:vTraining,ernaehrung:vFood,inventar:vInv,wohnung:vWohn,van:vVan,musik:vMusik,zyklus:function(){var N=cycNow();return vCycle()+'<div style="height:20px"></div>'+guideHTML(N?({mens:'mens',follikel:'follikel',fenster:'ov',ov:'ov',luteal:'luteal',luteal2:'luteal'}[N.ph]):'')}}[v])();
+  if(v==='hof')startStage();else stopStage();if(v==='erfolge')drawMedals();if(v==='van')drawVan();if(v==='musik')mzMount();else if(mzPlay)mzStop();if(v==='wohnung')drawWohn()}
 function head(k,lab,t,right){return '<div class="vhead"><div class="ttl"><span class="kanji" lang="ja" aria-hidden="true">'+k+'</span><div><span class="label">'+lab+'</span><h2>'+t+'</h2></div></div>'+(right||'')+'</div>'}
 function segs(xp){var L=level(xp),lo=lvlNeed(L),hi=lvlNeed(Math.min(10,L+1)),p=L>=10?1:(xp-lo)/(hi-lo),h='';for(var i=0;i<10;i++)h+=i<L?'<i class="on"></i>':i===L&&L<10?'<i class="part" style="--p:'+Math.round(p*100)+'%"></i>':'<i></i>';return '<div class="seg" aria-label="Stufe '+L+' von 10">'+h+'</div>'}
 function entryLI(e){var h=hobby(e.hobby)||{name:'?',icon:'stern'};return '<li><div class="entry">'+img(h.icon)+'<span><b>'+esc(e.what||h.name)+'</b></span><span class="when">'+deDate(e.date)+'</span>'+
