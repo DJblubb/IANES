@@ -3808,6 +3808,12 @@ function renderTabs(){
   function grp(t){return '<span class="tgrp" aria-hidden="true">'+t+'</span>'}
   var P=db.programs,stu=P.filter(function(p){return !p.free}),sem=P.filter(function(p){return p.free&&!p.lang&&!p.proj}),pro=P.filter(function(p){return p.proj}),lan=P.filter(function(p){return p.lang});
   var dn=due(langCards()).length;
+  var tail='<a href="#suche" data-tab="suche"><i lang="ja" aria-hidden="true">探</i>Suche</a><a href="#einstellungen" data-tab="einstellungen"><i lang="ja" aria-hidden="true">設</i>Einstellungen</a>',G=wGroup(h);
+  if(document.body.classList.contains('railed')){
+    var hh=G==='studium'?grp('Studiengänge')+stu.map(ptab).join('')+'<button type="button" data-act="newprog" title="Studiengang hinzufügen">+ Studiengang</button><span class="sep" aria-hidden="true"></span>'+grp('Seminare')+(sem.length?sem.map(ptab).join(''):'<button type="button" data-act="newfree" title="Bereich für Seminare anlegen">+ Seminare</button>')+'<span class="sep" aria-hidden="true"></span>'+grp('Projekte')+(pro.length?pro.map(ptab).join(''):'<button type="button" data-act="newproj" title="Bereich für Projekte anlegen">+ Projekte</button>')+'<span class="sep" aria-hidden="true"></span><a href="#bibliothek" data-tab="bibliothek"><i lang="ja" aria-hidden="true">書</i>Bibliothek</a>'
+      :G==='sprachen'?(lan.length?lan.map(ptab).join('')+'<a href="#lernen" data-tab="lernen"><i lang="ja" aria-hidden="true">札</i>Vokabeln'+(dn?' <span class="chip solid" style="padding:1px 6px">'+dn+'</span>':'')+'</a>':'<button type="button" data-act="newlang" title="Bereich für Sprachen anlegen">+ Sprachen</button>')
+      :'<a href="#start" data-tab="start"><i lang="ja" aria-hidden="true">総</i>Übersicht</a>';
+    var tb=$('#tabs');tb.innerHTML=hh+'<span class="sep" aria-hidden="true"></span>'+tail;$$('a',tb).forEach(function(a){if(a.dataset.tab===h)a.setAttribute('aria-current','page')});return}
   var html='<a href="#start" data-tab="start"><i lang="ja" aria-hidden="true">総</i>Start</a><span class="sep" aria-hidden="true"></span>'+
     grp('Studium')+stu.map(ptab).join('')+'<button type="button" data-act="newprog" title="Studiengang hinzufügen">+ Studiengang</button><a href="#bibliothek" data-tab="bibliothek"><i lang="ja" aria-hidden="true">書</i>Bibliothek</a><span class="sep" aria-hidden="true"></span>'+
     grp('Seminare')+(sem.length?sem.map(ptab).join(''):'<button type="button" data-act="newfree" title="Bereich für Seminare anlegen">+ Seminare</button>')+'<span class="sep" aria-hidden="true"></span>'+
@@ -3830,6 +3836,11 @@ function renderTabsOld(){
   var tabs=$('#tabs');tabs.innerHTML=html;
   $$('a',tabs).forEach(function(a){if(a.dataset.tab===h){a.setAttribute('aria-current','page');if(a.offsetLeft+a.offsetWidth>tabs.scrollLeft+tabs.clientWidth||a.offsetLeft<tabs.scrollLeft)tabs.scrollLeft=a.offsetLeft-12}});
 }
+/* ---------- Gruppen für die Seitenleiste im IANES-Hub: Studium und Sprachen ---------- */
+function wGroup(h){h=(h||'').replace(/^w-/,'p-');if(h==='bibliothek')return 'studium';if(h==='lernen')return 'sprachen';if(h.indexOf('p-')===0){var p=prog(h.slice(2));if(p)return p.lang?'sprachen':'studium'}return ''}
+function wGroupStart(g){var P=db.programs;if(g==='sprachen'){var l=P.filter(function(p){return p.lang})[0];return l?'p-'+l.id:'start'}var s=P.filter(function(p){return !p.lang})[0];return s?'p-'+s.id:'bibliothek'}
+function wTell(h){try{if(parent!==window)parent.postMessage({ianes:'view',app:'studium',h:h,g:wGroup(h),ready:!wTell.told},'*');wTell.told=true}catch(e){}}
+addEventListener('message',function(e){var d=e.data;if(!d||!d.ianes)return;if(d.ianes==='rail'){document.body.classList.toggle('railed',!!d.on);renderTabs()}if(d.ianes==='go'&&d.h){if(d.h==='g-studium'||d.h==='g-sprachen'){var t=wGroupStart(d.h.slice(2));if(t==='start'&&d.h==='g-sprachen'){location.hash='start';setTimeout(function(){toast('Leg zuerst einen Bereich für Sprachen an')},50)}else location.hash=t}else location.hash=d.h}});
 /* ---------- Neue Gliederung: Studium, Seminare, Projekte, Sprachen ---------- */
 var PJKINDS=['Projekt','Eigenes Projekt','Gruppenprojekt','Kunstprojekt','Recherche','Ausstellung','Sonstiges'];
 function isProj(pid){var p=typeof pid==='object'?pid:prog(pid);return !!(p&&p.proj)}
@@ -4004,11 +4015,11 @@ function renderBanners(){
   $('#banners').innerHTML=h;$('#f-store').textContent=storageOK?'Gespeichert in diesem Browser':'Speichern nicht möglich';
 }
 function route(){
-  var h=location.hash.slice(1)||'start',v=h;
+  var h=location.hash.slice(1)||'start',v=h;if(h==='g-studium'||h==='g-sprachen'){location.replace('#'+wGroupStart(h.slice(2)));return}
   if(ww.play)wwClose();st.wwOn=false;if(h.indexOf('w-')===0){var pw=prog(h.slice(2));if(pw){h='p-'+pw.id;st.wwOn=false}}
   if(h.indexOf('p-')===0){var p=prog(h.slice(2));if(p){v='prog';if(st.prog!==p.id){st.prog=p.id;st.note=null;ww.sel=null}}else{v='start';h='start'}}
   if(['start','prog','lernen','bibliothek','suche','einstellungen'].indexOf(v)<0)v='start';if(v==='lernen'&&!db.programs.some(function(p){return p.lang}))v='start';
-  st.view=v;$$('[data-view]').forEach(function(s){s.hidden=s.dataset.view!==v});render();
+  st.view=v;$$('[data-view]').forEach(function(s){s.hidden=s.dataset.view!==v});render();wTell(h);
 }
 function render(){migSplit();renderBanners();renderTabs();var v=st.view;if(v==='prog')renderProg();else if(v==='lernen')renderLearn();else if(v==='suche')renderSearch();else if(v==='bibliothek')renderBib();else if(v==='fokus')renderFocus();else if(v==='einstellungen')renderSettings();else renderStart()}
 
