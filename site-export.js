@@ -148,41 +148,76 @@ function issueCandidates(A,y,q){return A.texts().filter(function(x){return (x.st
 var ORDER=['Wissenschaftlicher Text','Persönlicher Text','Zuihitsu','Kanji erklärt','Rezension','Fotoreihe'];
 function issue(A,o){var S=A.site(),I=S.imp||{},se=SEASON[o.q-1],F=window.IANES_SITE_FONTS||{},L=o.texts.slice().sort(function(a,b){var d=ORDER.indexOf(a.rubrik)-ORDER.indexOf(b.rubrik);return d||String(a.date).localeCompare(String(b.date))}),dom=(S.domain||'').replace(/^https?:\/\//,'').replace(/\/$/,'');
   function ff(n,fam,w){return F[n]?"@font-face{font-family:'"+fam+"';font-weight:"+w+";src:url(data:font/woff2;base64,"+F[n]+") format('woff2')}":''}
+  var RC={japan:'#E8384F',feminismus:'#FF48B0',aesthetik:'#FFB511',geist:'#00A95C',zuihitsu:'#FF6C2F',kanji:'#0078BF',gelesen:'#765BA7',bilder:'#00838A'};
+  var SC=[['#0078BF','#FF48B0'],['#FF48B0','#00A95C'],['#FFB511','#0078BF'],['#FF6C2F','#765BA7']][o.q-1];
+  var GRAIN="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E\")";
   var css=[ff('shippori-400.woff2','Shippori Mincho',400),ff('shippori-500.woff2','Shippori Mincho',500),ff('manrope.woff2','Manrope','200 800'),ff('plexmono-400.woff2','IBM Plex Mono',400),ff('syne-800.woff2','Syne',800),
-   "@page{size:A5;margin:17mm 15mm 19mm;@bottom-center{content:counter(page);font:8pt 'IBM Plex Mono',monospace;color:#6b6b66}}@page cover{margin:0;@bottom-center{content:none}}",
-   ":root{--ink:#141414;--soft:#55564f;--line:#c9cac3;--shu:#8E2318;--paper:#F1F0EB;--fd:'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif;--fb:'Manrope','Helvetica Neue',sans-serif;--fm:'IBM Plex Mono',monospace}",
-   "*{box-sizing:border-box}html,body{margin:0}body{font:9.6pt/1.55 var(--fb);color:var(--ink);background:#d9d8d2;-webkit-print-color-adjust:exact;print-color-adjust:exact}",
-   ".sheet{width:148mm;min-height:210mm;margin:12mm auto;background:#fff;padding:17mm 15mm 19mm;box-shadow:0 1px 8px rgba(0,0,0,.15);position:relative}",
-   "@media print{body{background:none}.sheet{width:auto;min-height:0;margin:0;padding:0;box-shadow:none}}",
-   ".sheet+.sheet,.brk{break-before:page}",
-   "h1,h2,h3{font-family:var(--fd);font-weight:500;line-height:1.18;margin:0;text-wrap:balance}",
-   ".cover{page:cover;background:var(--paper);padding:16mm 14mm;height:210mm;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}",
-   "@media print{.cover{height:210mm;padding:16mm 14mm}}",
-   ".cover .mast{font-family:'Syne',sans-serif;font-weight:800;letter-spacing:.24em;font-size:26pt}.cover .nr{font-family:var(--fm);font-size:7.5pt;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin-top:3mm}",
-   ".cover .k{font-family:var(--fd);font-size:150pt;line-height:1;color:var(--shu);text-align:right;margin-right:-4mm}",
-   ".cover .se{font-family:var(--fd);font-size:20pt}.cover ul{list-style:none;padding:0;margin:4mm 0 0;font-size:9pt;border-top:.4pt solid var(--ink)}.cover li{padding:2mm 0;border-bottom:.4pt solid var(--line)}.cover li i{font-style:normal;font-family:var(--fm);font-size:6.5pt;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);display:block}",
-   ".lab{font-family:var(--fm);font-size:6.8pt;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}",
-   ".toc{list-style:none;padding:0;margin:6mm 0 0;border-top:.6pt solid var(--ink)}.toc li{display:grid;grid-template-columns:12mm 1fr;gap:3mm;padding:2.6mm 0;border-bottom:.4pt solid var(--line)}.toc .tk{font-family:var(--fd);font-size:14pt;color:var(--shu)}.toc b{font-family:var(--fd);font-weight:500;font-size:11pt;display:block}",
-   ".vorwort{margin-top:8mm;font-family:var(--fd);font-size:10.5pt;line-height:1.6}",
-   ".art header{border-top:.6pt solid var(--ink);padding-top:3mm;margin-bottom:6mm}.art h1{font-size:20pt;margin:2.5mm 0}.art .lead{font-size:10.5pt;color:var(--soft);margin:0}.art .meta{font-family:var(--fm);font-size:6.8pt;color:var(--soft);margin-top:2.5mm}",
-   ".prose p{margin:0 0 2.6mm;text-align:justify;hyphens:auto;orphans:3;widows:3}.prose h2{font-size:12.5pt;margin:5mm 0 2mm;break-after:avoid}.prose h3{font-size:11pt;margin:4mm 0 1.5mm;break-after:avoid}",
-   ".prose blockquote{margin:4mm 0;padding-left:4mm;border-left:1.2pt solid var(--shu);font-family:var(--fd);font-size:11.5pt;break-inside:avoid}.prose ul{padding-left:4.5mm;margin:0 0 2.6mm}",
-   ".kbig{font-family:var(--fd);font-size:96pt;line-height:1;color:var(--shu);text-align:center;margin:2mm 0 6mm}",
-   ".src{margin-top:6mm;border-top:.4pt solid var(--line);padding-top:2mm;font-size:7.4pt;color:var(--soft)}.src ol{padding-left:4mm;margin:1.5mm 0 0}",
-   ".imp{font-size:7.8pt;line-height:1.5}.imp h2{font-family:var(--fm);font-size:6.8pt;letter-spacing:.16em;text-transform:uppercase;font-weight:400;color:var(--soft);margin:5mm 0 1mm}",
-   ".notes{background-image:repeating-linear-gradient(transparent 0 7.6mm,var(--line) 7.6mm 7.9mm);min-height:150mm;margin-top:6mm}",
-   ".bar{position:sticky;top:0;background:#141414;color:#eee;font:12px/1.4 system-ui,sans-serif;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;z-index:5}.bar button{font:inherit;background:#eee;color:#141414;border:0;padding:6px 12px;cursor:pointer}","@media print{.bar{display:none!important}}"].join('\n');
+   "@page{size:A5;margin:16mm 14mm 18mm;@bottom-center{content:counter(page);font:700 8pt 'Manrope',sans-serif;color:#141414}}@page cover{margin:0;@bottom-center{content:none}}",
+   ":root{--ink:#16161A;--soft:#55565C;--paper:#FBF8F1;--a:"+SC[0]+";--b:"+SC[1]+";--fd:'Syne','Arial Black',sans-serif;--fs:'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif;--fb:'Manrope','Helvetica Neue',sans-serif;--fm:'IBM Plex Mono',monospace}",
+   "*{box-sizing:border-box}html,body{margin:0}body{font:9.4pt/1.55 var(--fb);color:var(--ink);background:#cfcdc6;-webkit-print-color-adjust:exact;print-color-adjust:exact}",
+   ".sheet{width:148mm;min-height:210mm;margin:12mm auto;background:var(--paper);padding:16mm 14mm 18mm;box-shadow:0 1px 8px rgba(0,0,0,.15);position:relative}",
+   "@media print{body{background:none}.sheet{width:auto;min-height:0;margin:0;padding:0;box-shadow:none;background:none}}",
+   ".sheet+.sheet{break-before:page}",
+   "h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance}",
+   ".lab{font-family:var(--fm);font-size:6.8pt;letter-spacing:.14em;text-transform:uppercase}",
+   /* Cover im Riso-Look: zwei versetzte Farbschichten, Korn, plakative Schrift */
+   ".cover{page:cover;height:210mm;padding:13mm 12mm;overflow:hidden;background:var(--paper);display:flex;flex-direction:column;justify-content:space-between;isolation:isolate}",
+   "@media print{.cover{height:210mm;padding:13mm 12mm;background:var(--paper)}}",
+   ".cover::after{content:'';position:absolute;inset:0;background-image:"+GRAIN+";mix-blend-mode:multiply;opacity:.16;pointer-events:none}",
+   ".cover .mast{font-family:var(--fd);font-size:46pt;letter-spacing:.02em;line-height:.9;color:var(--a);position:relative}",
+   ".cover .mast span{position:absolute;left:1.2mm;top:1.2mm;color:var(--b);mix-blend-mode:multiply}",
+   ".cover .nr{display:flex;justify-content:space-between;font-family:var(--fm);font-size:7pt;letter-spacing:.14em;text-transform:uppercase;margin-top:4mm;border-top:1.4pt solid var(--ink);padding-top:2mm}",
+   ".cover .art2{position:relative;height:95mm;margin:2mm -2mm}",
+   ".cover .blob{position:absolute;border-radius:50%;mix-blend-mode:multiply}",
+   ".cover .b1{width:78mm;height:78mm;background:var(--a);left:4mm;top:10mm}.cover .b2{width:62mm;height:62mm;background:var(--b);right:2mm;top:0}",
+   ".cover .k{position:absolute;right:6mm;bottom:-6mm;font-family:var(--fs);font-weight:500;font-size:150pt;line-height:1;color:var(--ink);mix-blend-mode:multiply}",
+   ".cover .k i{position:absolute;left:2mm;top:2mm;font-style:normal;color:var(--b);opacity:.9}",
+   ".cover .se{font-family:var(--fd);font-size:26pt;line-height:1;text-transform:uppercase}",
+   ".cover ul{list-style:none;padding:0;margin:3mm 0 0;display:flex;flex-wrap:wrap;gap:1.6mm}",
+   ".cover li{font-weight:700;font-size:7.8pt;padding:1.2mm 2.6mm;border-radius:20mm;color:#fff;background:var(--c)}",
+   ".sticker{position:absolute;right:12mm;top:40mm;width:26mm;height:26mm;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;text-align:center;font:700 6.8pt/1.15 var(--fb);transform:rotate(12deg);z-index:2}",
+   /* Inhalt */
+   ".toc{list-style:none;padding:0;margin:5mm 0 0}.toc li{display:grid;grid-template-columns:11mm 1fr;gap:3mm;align-items:center;padding:2.2mm 0;border-bottom:.8pt solid var(--ink)}",
+   ".toc .tk{width:10mm;height:10mm;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-family:var(--fs);font-size:12pt}",
+   ".toc b{font-family:var(--fd);font-size:11pt;display:block;line-height:1.1}",
+   ".h-inhalt{font-family:var(--fd);font-size:30pt;text-transform:uppercase;color:var(--a)}",
+   ".vorwort{margin-top:7mm;padding:4mm;background:color-mix(in srgb,var(--b) 18%,var(--paper));font-family:var(--fs);font-size:10.2pt;line-height:1.6}",
+   /* Texte */
+   ".art header{margin:-16mm -14mm 6mm;padding:12mm 14mm 6mm;background:var(--c);color:#fff;position:relative;overflow:hidden}",
+   "@media print{.art header{margin:0 0 6mm;padding:7mm 6mm 5mm}}",
+   ".art header .hk{position:absolute;right:-2mm;top:-8mm;font-family:var(--fs);font-size:86pt;line-height:1;color:#fff;opacity:.28}",
+   ".art h1{font-family:var(--fd);font-size:21pt;margin:2.5mm 0 2mm;max-width:105mm;position:relative}",
+   ".art .lead{font-size:10pt;margin:0;max-width:100mm;position:relative;font-weight:500}.art .meta{font-family:var(--fm);font-size:6.8pt;margin-top:2.5mm;opacity:.85}",
+   ".prose p{margin:0 0 2.5mm;text-align:justify;hyphens:auto;orphans:3;widows:3}",
+   ".prose>p:first-child::first-letter{font-family:var(--fd);font-size:28pt;float:left;line-height:.85;margin:1mm 1.6mm 0 0;color:var(--c)}",
+   ".prose h2{font-family:var(--fd);font-size:12pt;margin:5mm 0 2mm;break-after:avoid;color:var(--c)}.prose h3{font-family:var(--fd);font-size:10.5pt;margin:4mm 0 1.5mm;break-after:avoid}",
+   ".prose blockquote{margin:4.5mm 0;padding:3mm 4mm;background:color-mix(in srgb,var(--c) 16%,var(--paper));border-left:2.4mm solid var(--c);font-family:var(--fs);font-size:11.5pt;line-height:1.4;break-inside:avoid}.prose blockquote p{margin:0;text-align:left}",
+   ".prose ul{padding-left:0;list-style:none;margin:0 0 2.5mm}.prose li{padding-left:4.5mm;position:relative;margin-bottom:1mm}.prose li::before{content:'';position:absolute;left:0;top:1.6mm;width:2mm;height:2mm;border-radius:50%;background:var(--c)}",
+   ".kbig{font-family:var(--fs);font-size:100pt;line-height:1;color:var(--c);text-align:center;margin:0 0 5mm;position:relative}",
+   ".kbig::before{content:'';position:absolute;left:50%;top:50%;width:44mm;height:44mm;border-radius:50%;background:color-mix(in srgb,var(--c) 20%,transparent);transform:translate(-40%,-55%);z-index:-1}",
+   ".src{margin-top:6mm;border-top:1.2pt solid var(--ink);padding-top:2mm;font-size:7.3pt;color:var(--soft)}.src ol{padding-left:4mm;margin:1.5mm 0 0}",
+   ".notes{background-image:radial-gradient(circle,color-mix(in srgb,var(--a) 55%,transparent) .45mm,transparent .5mm);background-size:5mm 5mm;min-height:160mm;margin-top:5mm}",
+   ".h-notes{font-family:var(--fd);font-size:20pt;text-transform:uppercase;color:var(--b)}",
+   ".imp{font-size:7.8pt;line-height:1.5}.imp h2{font-family:var(--fm);font-size:6.8pt;letter-spacing:.14em;text-transform:uppercase;font-weight:400;margin:4.5mm 0 1mm}",
+   ".imp .end{margin-top:10mm;padding:5mm;background:var(--a);color:#fff;font-family:var(--fd);font-size:15pt;line-height:1.1}",
+   ".bar{position:sticky;top:0;background:#16161A;color:#eee;font:12px/1.4 system-ui,sans-serif;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;z-index:5}.bar button{font:inherit;background:#FFE800;color:#16161A;border:0;padding:6px 12px;cursor:pointer;font-weight:700}",
+   "@media print{.bar{display:none!important}}"].join('\n');
+  function C(x){return RC[themaOf(x)]||'#E8384F'}
   var pages=[];
-  pages.push('<section class="sheet cover"><div><div class="mast">IANES</div><div class="nr">Journal · Ausgabe '+esc(o.nr||1)+' · '+se[1]+' '+o.y+'</div></div><div class="k" lang="ja" aria-hidden="true">'+se[0]+'</div><div><div class="se">'+se[1]+' <span class="lab" style="vertical-align:middle">'+se[2]+'</span></div><ul>'+L.slice(0,3).map(function(x){return '<li><i>'+esc(x.rubrik)+'</i>'+esc(x.title||'')+'</li>'}).join('')+'</ul></div></section>');
-  pages.push('<section class="sheet"><span class="lab">Inhalt</span><ol class="toc">'+L.map(function(x){var t=T(themaOf(x));return '<li><span class="tk" lang="ja">'+t[1]+'</span><span><b>'+esc(x.title||'Ohne Titel')+'</b><span class="lab">'+esc(x.rubrik)+' · '+esc(t[2])+'</span></span></li>'}).join('')+'</ol>'+(o.vorwort?'<div class="vorwort">'+A.md2html(o.vorwort)+'<p class="lab" style="margin-top:3mm">'+esc(S.name||'Ianes')+'</p></div>':'')+'</section>');
+  pages.push('<section class="sheet cover"><div><div class="mast">IANES<span aria-hidden="true">IANES</span></div><div class="nr"><span>Journal · Nr. '+esc(o.nr||1)+'</span><span>'+se[1]+' '+o.y+'</span></div></div>'+
+    '<div class="art2" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="k" lang="ja">'+se[0]+'<i>'+se[0]+'</i></span></div>'+
+    '<div><div class="se">'+se[1]+' '+o.y+'</div><ul>'+L.slice(0,4).map(function(x){return '<li style="--c:'+C(x)+'">'+esc(x.title||'')+'</li>'}).join('')+'</ul></div>'+
+    (o.preis?'<div class="sticker">'+esc(o.preis)+'</div>':'')+'</section>');
+  pages.push('<section class="sheet"><h2 class="h-inhalt">Inhalt</h2><ol class="toc">'+L.map(function(x){var t=T(themaOf(x));return '<li style="--c:'+C(x)+'"><span class="tk" lang="ja">'+t[1]+'</span><span><b>'+esc(x.title||'Ohne Titel')+'</b><span class="lab">'+esc(x.rubrik)+' · '+esc(t[2])+'</span></span></li>'}).join('')+'</ol>'+(o.vorwort?'<div class="vorwort">'+A.md2html(o.vorwort)+'<p class="lab" style="margin:2mm 0 0">'+esc(S.name||'Ianes')+'</p></div>':'')+'</section>');
   L.forEach(function(x){var t=T(themaOf(x)),src=(x.sources||'').trim(),k=x.rubrik==='Kanji erklärt'?((x.title||'').match(/[\u3400-\u9fff]/)||[''])[0]:'';
-    pages.push('<section class="sheet art"><header><span class="lab"><span lang="ja">'+t[1]+'</span> '+esc(t[2])+' · '+esc(x.rubrik)+'</span><h1>'+esc(x.title||'Ohne Titel')+'</h1>'+(x.sub?'<p class="lead">'+esc(x.sub)+'</p>':'')+'<div class="meta">'+esc(S.name||'Ianes')+' · '+deD(x.date)+'</div></header>'+(k?'<div class="kbig" lang="ja" aria-hidden="true">'+k+'</div>':'')+'<div class="prose">'+A.md2html(x.body)+'</div>'+(src?'<div class="src"><span class="lab">Quellen</span><ol>'+src.split('\n').filter(function(l){return l.trim()}).map(function(l){return '<li>'+A.inl(l.replace(/^\d+[.)]\s*/,''))+'</li>'}).join('')+'</ol></div>':'')+'</section>')});
-  for(var n=0;n<(+o.notes||0);n++)pages.push('<section class="sheet"><span class="lab">Notizen</span><div class="notes"></div></section>');
+    pages.push('<section class="sheet art" style="--c:'+C(x)+'"><header><span class="hk" lang="ja" aria-hidden="true">'+t[1]+'</span><span class="lab">'+esc(t[2])+' · '+esc(x.rubrik)+'</span><h1>'+esc(x.title||'Ohne Titel')+'</h1>'+(x.sub?'<p class="lead">'+esc(x.sub)+'</p>':'')+'<div class="meta">'+esc(S.name||'Ianes')+' · '+deD(x.date)+'</div></header>'+(k?'<div class="kbig" lang="ja" aria-hidden="true">'+k+'</div>':'')+'<div class="prose">'+A.md2html(x.body)+'</div>'+(src?'<div class="src"><span class="lab">Quellen</span><ol>'+src.split('\n').filter(function(l){return l.trim()}).map(function(l){return '<li>'+A.inl(l.replace(/^\d+[.)]\s*/,''))+'</li>'}).join('')+'</ol></div>':'')+'</section>')});
+  for(var n=0;n<(+o.notes||0);n++)pages.push('<section class="sheet"><h2 class="h-notes">Notizen</h2><div class="notes"></div></section>');
   pages.push('<section class="sheet imp"><span class="lab">Impressum</span><h2>Herausgeberin und verantwortlich für den Inhalt</h2><p>'+esc(I.name||'[Vor- und Nachname]')+'<br>'+esc(I.street||'[Straße und Hausnummer]')+'<br>'+esc(I.city||'[PLZ und Ort]')+'<br>'+esc(I.mail||S.mail||'[E-Mail]')+'</p>'+
     '<h2>Druck</h2><p>'+esc(o.druck||'[Name und Ort der Druckerei oder des Copyshops]')+'</p>'+
-    '<h2>Ausgabe</h2><p>IANES Journal · Ausgabe '+esc(o.nr||1)+' · '+se[1]+' '+o.y+(o.auflage?' · Auflage '+esc(o.auflage)+' Exemplare':'')+'</p>'+
+    '<h2>Ausgabe</h2><p>IANES Journal · Nr. '+esc(o.nr||1)+' · '+se[1]+' '+o.y+(o.auflage?' · Auflage '+esc(o.auflage)+' Exemplare':'')+'</p>'+
     '<h2>Online</h2><p>'+(dom?esc(dom):'[Domain]')+(S.insta?'<br>'+esc(S.insta.replace(/^https?:\/\/(www\.)?/,'')):'')+'</p>'+
-    '<h2>Satz</h2><p>Shippori Mincho, Manrope, IBM Plex Mono und Syne (SIL Open Font License). Alle Texte © '+o.y+' '+esc(I.name||S.name||'Ianes')+'.</p></section>');
+    '<h2>Satz</h2><p>Syne, Manrope, Shippori Mincho und IBM Plex Mono (SIL Open Font License). Alle Texte © '+o.y+' '+esc(I.name||S.name||'Ianes')+'.</p>'+
+    '<div class="end">Lesen, weitergeben, widersprechen.</div></section>');
   var pagesNote='Die Ausgabe hat '+pages.length+' Abschnitte. Lange Texte laufen über mehrere Seiten. Für ein geheftetes Heft muss die Seitenzahl durch 4 teilbar sein: Prüf sie in der PDF und füg bei Bedarf Notizseiten hinzu.';
   return '<!doctype html>\n<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IANES Journal · '+se[1]+' '+o.y+'</title><style>'+css+'</style></head><body>'+
     '<div class="bar"><b>IANES Journal · '+se[1]+' '+o.y+'</b><span>'+esc(pagesNote)+'</span><button type="button" onclick="window.print()">Drucken oder als PDF sichern</button></div>'+pages.join('\n')+'</body></html>'}
