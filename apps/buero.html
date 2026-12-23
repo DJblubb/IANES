@@ -682,6 +682,13 @@ body.railed .sn-home{display:flex!important;margin-right:auto}
 .wj-st{align-self:flex-start;font-family:var(--f-mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border:1px solid var(--line)}.wj-st.s1{border-color:var(--ochre);color:var(--ochre)}.wj-st.s2{background:var(--moss);border-color:var(--moss);color:var(--paper)}
 .wj-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
 .wj-head{margin-bottom:14px}
+.wt-feat{display:flex;align-items:center;gap:8px;font-size:.9rem;align-self:end;padding-bottom:12px}
+.ws-box{border:1px solid var(--line);padding:18px;margin-bottom:22px}
+.ws-h{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.ws-h b{display:block;font-family:var(--f-display);font-weight:500;font-size:1.2rem;margin-top:4px}
+.ws-h small{color:var(--ink-soft)}
+.ws-set summary{cursor:pointer;margin-top:10px;font-weight:600}
+.ws-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:10px}
 .wj-strip{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:14px;align-items:flex-start}
 .wj-sl{all:unset;box-sizing:border-box;flex:none;width:96px;display:flex;flex-direction:column;gap:5px;cursor:pointer}.wj-sl span{display:block;aspect-ratio:4/5;outline:1px solid var(--line)}.wj-sl.st span{aspect-ratio:9/16}.wj-sl canvas{width:100%;height:100%;display:block}.wj-sl small{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.06em;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wj-sl.on span{outline:3px solid var(--shu);outline-offset:1px}.wj-sl.on small{color:var(--ink)}.wj-sl:focus-visible span{outline:3px solid var(--ink)}
@@ -704,6 +711,7 @@ body.railed .sn-home{display:flex!important;margin-right:auto}
 .wl-form{border:1px solid var(--ink);padding:16px;display:flex;flex-direction:column;gap:12px;max-width:820px}.wl-form .field.grow{max-width:none}
 </style>
 <link rel="stylesheet" href="../web-app.css">
+<script src="../site-fonts.js" defer></script><script src="../site-export.js"></script>
 </head>
 <body>
 <header class="top">
@@ -3671,10 +3679,12 @@ document.addEventListener('change',function(e){var t=e.target;if(!t.closest||!t.
   if(t.dataset.wimg!==undefined&&t.files&&t.files[0]){var s=p.slides[curS],k=ikey(p,s);shrink(t.files[0]).then(function(b){return idbPut(k,b).then(function(){delete imgs[k];s.f=s.f||{};s.f.fx=50;s.f.fy=50;s.f.v=(s.f.v||0)+1;save();renderJournal()})}).catch(function(){toast('Das Foto konnte nicht gelesen werden.')})}});
 
 /* ---------- Journal: Texteditor für die Website ---------- */
-var RUBR=['Wissenschaftlicher Text','Persönlicher Text','Rezension','Kanji erklärt','Randnotiz','Brief'];
+var RUBR=['Wissenschaftlicher Text','Persönlicher Text','Rezension','Kanji erklärt','Fotoreihe','Zuihitsu','Brief'];
 var TSTAT=['Idee','Entwurf','Überarbeiten','Fertig','Veröffentlicht'];
 var curT=null,tPrev=false;
-function texts(){db.wtexts=db.wtexts||[];return db.wtexts}
+function texts(){db.wtexts=db.wtexts||[];db.wtexts.forEach(function(x){if(x.rubrik==='Randnotiz')x.rubrik='Zuihitsu'});return db.wtexts}
+function site(){db.site=db.site||{tagline:'Japan, Feminismus, Ästhetik',mail:'ianes.journal@gmx.de',imp:{},host:{name:'',logs:'aus'}};db.site.imp=db.site.imp||{};db.site.host=db.site.host||{logs:'aus'};return db.site}
+function THM(){return window.IANES_SITE?IANES_SITE.THEMEN:[]}
 function getT(){return texts().filter(function(x){return x.id===curT})[0]||null}
 function words(t){var m=String(t||'').replace(/[#>*_\[\]()\-]/g,' ').match(/\S+/g);return m?m.length:0}
 function inl(t){return esc(t).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>').replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2">$1</a>')}
@@ -3690,15 +3700,26 @@ function md2html(src){var out=[],para=[],list=null,quote=[];
 function articleHTML(x){var src=(x.sources||'').trim();return '<article class="ianes-text">\n<header>\n<p class="rubrik">'+esc(x.rubrik||'')+'</p>\n<h1>'+esc(x.title||'Ohne Titel')+'</h1>\n'+(x.sub?'<p class="teaser">'+esc(x.sub)+'</p>\n':'')+'</header>\n'+md2html(x.body)+(src?'\n<section class="quellen">\n<h2>Quellen</h2>\n<ol>'+src.split('\n').filter(function(l){return l.trim()}).map(function(l){return '<li>'+inl(l.replace(/^\d+[.)]\s*/,''))+'</li>'}).join('')+'</ol>\n</section>':'')+'\n</article>'}
 function articleMD(x){return '# '+(x.title||'Ohne Titel')+'\n\n'+(x.sub?'_'+x.sub+'_\n\n':'')+String(x.body||'').trim()+((x.sources||'').trim()?'\n\n## Quellen\n\n'+x.sources.trim().split('\n').filter(function(l){return l.trim()}).map(function(l,i){return (i+1)+'. '+l.replace(/^\d+[.)]\s*/,'')}).join('\n'):'')+'\n'}
 function tStats(x){var w=words(x.body);return w+' Wörter · '+Math.max(1,Math.round(w/200))+' Min. Lesezeit'}
+function siteBox(){var S=site(),I=S.imp,H=S.host,pub=texts().filter(function(x){return x.status==='Veröffentlicht'&&x.rubrik!=='Brief'}).length,m=window.IANES_SITE?IANES_SITE.missing(S):[];
+  function inp(k,lab,ph,v){return '<label class="field"><span>'+lab+'</span><input type="text" data-site="'+k+'" value="'+esc(v||'')+'" placeholder="'+esc(ph||'')+'"></label>'}
+  return '<div class="ws-box"><div class="ws-h"><div><span class="label">Website</span><b>'+pub+(pub===1?' Text':' Texte')+' mit Status „Veröffentlicht“</b><small>Daraus entsteht deine Website: eine Seite pro Text, Rubriken, Impressum, Datenschutz, lokale Schriften, keine Cookies.</small></div><button class="btn" type="button" data-sitebuild>Website erzeugen (ZIP)</button></div>'+
+   (m.length?'<p class="hint warn">Vor dem Hochladen fehlt noch: '+esc(m.join(', '))+'.</p>':'<p class="hint">Alles Nötige ist ausgefüllt.</p>')+
+   '<details class="ws-set"'+(st.siteOpen?' open':'')+'><summary>Einstellungen für die Website</summary>'+
+   '<div class="ws-grid">'+inp('domain','Domain','ianes-journal.de',S.domain)+inp('tagline','Untertitel','Japan, Feminismus, Ästhetik',S.tagline)+inp('name','Dein Name als Autorin','Ianes',S.name)+inp('mail','Kontakt-Mail','ianes.journal@gmx.de',S.mail)+inp('insta','Instagram-Link (optional)','https://instagram.com/…',S.insta)+inp('atelier','Atelier-Link (optional)','https://…',S.atelier)+'</div>'+
+   '<label class="field"><span>Begrüßung oben</span><textarea rows="2" data-site="hello" placeholder="Ich bin Ianes. Ich schreibe über …">'+esc(S.hello||'')+'</textarea></label>'+
+   '<label class="field"><span>Über mich</span><textarea rows="4" data-site="about" placeholder="Studium, Japan-Bezug, warum du schreibst">'+esc(S.about||'')+'</textarea></label>'+
+   '<span class="label" style="display:block;margin-top:14px">Impressum (Pflicht) · nur für den Export, wird nirgends hochgeladen</span><div class="ws-grid">'+inp('imp.name','Vor- und Nachname','',I.name)+inp('imp.street','Straße, Nr.','',I.street)+inp('imp.city','PLZ, Ort','',I.city)+inp('imp.mail','E-Mail im Impressum','',I.mail)+'</div>'+
+   '<span class="label" style="display:block;margin-top:14px">Hoster (für den Datenschutz)</span><div class="ws-grid">'+inp('host.name','Name und Anschrift des Hosters','z. B. aus dem Impressum von Uberspace',H.name)+'<label class="field"><span>Zugriffsprotokolle</span><select data-site="host.logs"><option value="aus"'+(H.logs==='aus'?' selected':'')+'>abgeschaltet</option><option value="an"'+(H.logs==='an'?' selected':'')+'>eingeschaltet</option></select></label></div>'+
+   '<p class="note">Das Impressum und der Datenschutz sind Vorlagen. Lass sie vor dem Start einmal prüfen, zum Beispiel mit einem Generator der IT-Recht-Kanzlei oder von e-recht24.</p></details></div>'}
 function renderText(){var box=$('#wt');if(!box)return;if(curT&&!getT())curT=null;var L=texts().slice().sort(function(a,b){return String(b.updated||b.created).localeCompare(String(a.updated||a.created))});
   if(!curT){
-    box.innerHTML='<div class="wj-new"><span class="label">Neuer Text</span><div class="wj-fmts">'+RUBR.map(function(r,i){return '<button class="btn ghost" type="button" data-tnew="'+i+'">+ '+r+'</button>'}).join('')+'</div></div>'+
+    box.innerHTML=siteBox()+'<div class="wj-new"><span class="label">Neuer Text</span><div class="wj-fmts">'+RUBR.map(function(r,i){return '<button class="btn ghost" type="button" data-tnew="'+i+'">+ '+r+'</button>'}).join('')+'</div></div>'+
       (L.length?'<div class="toolbar"><label class="field fit"><span>Status</span><select data-tfilter><option value="">Alle</option>'+TSTAT.map(function(s){return '<option'+(st.tFilter===s?' selected':'')+'>'+s+'</option>'}).join('')+'</select></label></div><ul class="wt-list">'+L.filter(function(x){return !st.tFilter||x.status===st.tFilter}).map(function(x){return '<li><button type="button" class="wt-item" data-topen="'+x.id+'"><span class="wt-r">'+esc(x.rubrik)+'</span><b>'+esc(x.title||'Ohne Titel')+'</b>'+(x.sub?'<small>'+esc(x.sub)+'</small>':'')+'<span class="wt-m"><span class="wj-st s'+(x.status==='Fertig'?1:x.status==='Veröffentlicht'?2:0)+'">'+esc(x.status)+'</span>'+tStats(x)+(x.date?' · geplant '+deDate(x.date):'')+'</span></button></li>'}).join('')+'</ul>'
        :'<div class="empty"><b>Noch keine Texte</b><span>Wähl oben, was du schreiben möchtest. Ideen kannst du auch erst nur mit Titel anlegen.</span></div>');
     return}
   var x=getT();
   box.innerHTML='<div class="wj-top"><button class="btn ghost small" type="button" data-tback>← Alle Texte</button><div class="row"><button class="btn ghost small" type="button" data-tprev aria-pressed="'+tPrev+'">'+(tPrev?'Bearbeiten':'Vorschau')+'</button><button class="btn small" type="button" data-texp="html">HTML kopieren</button><button class="btn ghost small" type="button" data-texp="md">Markdown kopieren</button><button class="btn ghost small" type="button" data-texp="file">Als Datei</button></div></div>'+
-    '<div class="toolbar wj-head"><label class="field"><span>Rubrik</span><select data-tf="rubrik">'+RUBR.map(function(r){return '<option'+(r===x.rubrik?' selected':'')+'>'+r+'</option>'}).join('')+'</select></label><label class="field"><span>Status</span><select data-tf="status">'+TSTAT.map(function(r){return '<option'+(r===x.status?' selected':'')+'>'+r+'</option>'}).join('')+'</select></label><label class="field"><span>Geplant für</span><input type="date" data-tf="date" value="'+esc(x.date||'')+'"></label><span class="wt-stats" id="wt-stats">'+tStats(x)+'</span></div>'+
+    '<div class="toolbar wj-head"><label class="field"><span>Rubrik</span><select data-tf="rubrik">'+RUBR.map(function(r){return '<option'+(r===x.rubrik?' selected':'')+'>'+r+'</option>'}).join('')+'</select></label><label class="field"><span>Status</span><select data-tf="status">'+TSTAT.map(function(r){return '<option'+(r===x.status?' selected':'')+'>'+r+'</option>'}).join('')+'</select></label><label class="field"><span>Rubrik auf der Website</span><select data-tf="thema">'+THM().map(function(t){var cur=window.IANES_SITE?IANES_SITE.themaOf(x):'';return '<option value="'+t[0]+'"'+(t[0]===cur?' selected':'')+'>'+t[1]+' '+esc(t[2])+'</option>'}).join('')+'</select></label><label class="field"><span>Datum</span><input type="date" data-tf="date" value="'+esc(x.date||'')+'"></label><label class="wt-feat"><input type="checkbox" data-tfeat'+(x.featured?' checked':'')+'> Oben auf der Startseite zeigen</label><span class="wt-stats" id="wt-stats">'+tStats(x)+'</span></div>'+
     (tPrev?'<div class="wt-prev">'+articleHTML(x)+'</div>':
     '<div class="wt-ed"><input class="wt-title" type="text" data-tf="title" value="'+esc(x.title||'')+'" placeholder="Titel" aria-label="Titel"><textarea class="wt-sub" rows="2" data-tf="sub" placeholder="Unterzeile oder Teaser: ein, zwei Sätze, worum es geht" aria-label="Unterzeile">'+esc(x.sub||'')+'</textarea>'+
     '<div class="wt-tools" role="toolbar" aria-label="Formatieren"><button type="button" class="btn ghost small" data-tmk="h2">Zwischentitel</button><button type="button" class="btn ghost small" data-tmk="b">Fett</button><button type="button" class="btn ghost small" data-tmk="i">Kursiv</button><button type="button" class="btn ghost small" data-tmk="q">Zitat</button><button type="button" class="btn ghost small" data-tmk="l">Liste</button><button type="button" class="btn ghost small" data-tmk="a">Link</button></div>'+
@@ -3724,7 +3745,8 @@ function renderJReqs(){var box=$('#wq');if(!box)return;var L=jreqs().slice().sor
     (dn.length?'<h3 class="wq-t">Erledigt</h3>'+dn.map(card).join(''):'');
   if(jrEdit){var f=$('#wq-form'),r=jrEdit==='new'?{}:jreqs().filter(function(x){return x.id===jrEdit})[0]||{};['who','contact','topic','msg','date','time'].forEach(function(k){f.elements[k].value=r[k==='who'?'name':k]||''})}}
 
-document.addEventListener('click',function(e){var t=e.target.closest('[data-tnew],[data-topen],[data-tback],[data-tprev],[data-texp],[data-tmk],[data-tdel],[data-jrnew],[data-jrok],[data-jrno],[data-jredit],[data-jrdel],[data-jrcancel]');if(!t)return;var d=t.dataset,x=getT();
+document.addEventListener('toggle',function(e){if(e.target.classList&&e.target.classList.contains('ws-set'))st.siteOpen=e.target.open},true);
+document.addEventListener('click',function(e){if(e.target.closest('[data-sitebuild]')){if(!window.IANES_SITE||!window.IANES_SITE_FONTS){toast('Export lädt noch, bitte gleich nochmal');return}var r=IANES_SITE.build({site:site,texts:texts,md2html:md2html,inl:inl,slug:slug,words:words});save();dl(IANES_SITE.zip(r.files),'ianes-journal-website.zip');toast(r.count+(r.count===1?' Text':' Texte')+' exportiert'+(r.missing.length?'. Es fehlt noch: '+r.missing.join(', '):''));return}var t=e.target.closest('[data-tnew],[data-topen],[data-tback],[data-tprev],[data-texp],[data-tmk],[data-tdel],[data-jrnew],[data-jrok],[data-jrno],[data-jredit],[data-jrdel],[data-jrcancel]');if(!t)return;var d=t.dataset,x=getT();
   if(d.tnew){var n={id:uid(),title:'',sub:'',rubrik:RUBR[+d.tnew],status:'Entwurf',date:'',body:'',sources:'',notes:'',created:new Date().toISOString(),updated:new Date().toISOString()};texts().unshift(n);save();curT=n.id;tPrev=false;renderText();var ti=$('.wt-title');if(ti)ti.focus();return}
   if(d.topen){curT=d.topen;tPrev=false;renderText();$('#wt').scrollIntoView({block:'start'});return}
   if(d.tback!==undefined){curT=null;renderText();return}
@@ -3746,8 +3768,9 @@ document.addEventListener('submit',function(e){if(e.target.id!=='wq-form')return
   var E=f.elements;if(!E.topic.value.trim()&&!E.who.value.trim()){E.who.focus();return}
   if(!r){r={id:uid(),status:'offen',created:new Date().toISOString()};jreqs().push(r)}['who','contact','topic','msg','date','time'].forEach(function(k){r[k==='who'?'name':k]=E[k].value.trim()});jrEdit=null;save();renderJReqs();renderNav(location.hash.slice(1));toast('Anfrage gespeichert')});
 var tSave=null;
-document.addEventListener('input',function(e){var t=e.target;if(!t.closest||!t.closest('#wt'))return;var x=getT();if(!x||!t.dataset.tf)return;x[t.dataset.tf]=t.value;x.updated=new Date().toISOString();clearTimeout(tSave);tSave=setTimeout(save,500);var sx=$('#wt-stats');if(sx)sx.textContent=tStats(x)});
-document.addEventListener('change',function(e){var t=e.target;if(!t.closest||!t.closest('#wt'))return;if(t.dataset.tfilter!==undefined){st.tFilter=t.value;renderText();return}var x=getT();if(!x||!t.dataset.tf)return;x[t.dataset.tf]=t.value;x.updated=new Date().toISOString();save()});
+function siteSet(t){var S=site(),k=t.dataset.site.split('.');if(k.length>1)S[k[0]][k[1]]=t.value.trim();else S[k[0]]=t.value.trim();save()}
+document.addEventListener('input',function(e){var t=e.target;if(!t.closest||!t.closest('#wt'))return;if(t.dataset.site){siteSet(t);return}var x=getT();if(!x||!t.dataset.tf)return;x[t.dataset.tf]=t.value;x.updated=new Date().toISOString();clearTimeout(tSave);tSave=setTimeout(save,500);var sx=$('#wt-stats');if(sx)sx.textContent=tStats(x)});
+document.addEventListener('change',function(e){var t=e.target;if(!t.closest||!t.closest('#wt'))return;if(t.dataset.tfilter!==undefined){st.tFilter=t.value;renderText();return}if(t.dataset.site){siteSet(t);return}if(t.dataset.tfeat!==undefined){var fx=getT();if(fx){texts().forEach(function(y){y.featured=false});fx.featured=t.checked;save();toast(t.checked?'Dieser Text steht oben auf der Startseite':'Oben steht wieder der neueste Text')}return}var x=getT();if(!x||!t.dataset.tf)return;x[t.dataset.tf]=t.value;x.updated=new Date().toISOString();save()});
 window.renderWebText=renderText;window.renderWebJReqs=renderJReqs;
 
 window.renderWebJournal=renderJournal;window.renderWebLinks=renderLinks;

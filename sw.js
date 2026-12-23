@@ -1,5 +1,5 @@
 /* IANES offline: alle Programmdateien liegen im Gerät, Updates kommen beim nächsten Öffnen mit Internet. */
-const STAND = '2768e6da7a';
+const STAND = '73cb9a577c';
 const FILES = [
 "./",
 ".gitignore",
@@ -418,6 +418,8 @@ const FILES = [
 "quick.js",
 "scan.js",
 "season.js",
+"site-export.js",
+"site-fonts.js",
 "web-app.css",
 "web-app.js",
 "web-host.js",
