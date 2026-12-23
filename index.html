@@ -489,7 +489,7 @@ body.fullfocus .rail{display:none!important}body.fullfocus{grid-template-columns
         <div class="row"><button class="btn ghost" type="button" id="b-upd">Update laden</button><button class="btn ghost small" type="button" id="b-updreset" hidden>Auf Auslieferung zurücksetzen</button></div>
       </div>
       <div class="box"><span class="label">Sichern und zwischen Mac und iPhone übertragen</span>
-        <p class="note" style="margin:0">Packt alle IANES-Daten in eine Datei, mit den Dateien aus Büro und Studium. Am Mac schickst du sie per AirDrop ans iPhone, am iPhone über „Teilen“ an den Mac. Auf dem anderen Gerät lädst du sie hier, dann ist dort alles auf diesem Stand. Mail-Passwörter werden nie mitgeschickt.</p>
+        <p class="note" style="margin:0">Packt alle IANES-Daten in eine Datei, mit den Dateien aus Büro und Wissen. Am Mac schickst du sie per AirDrop ans iPhone, am iPhone über „Teilen“ an den Mac. Auf dem anderen Gerät lädst du sie hier, dann ist dort alles auf diesem Stand. Mail-Passwörter werden nie mitgeschickt.</p>
         <label class="check" id="exp-mailrow" style="display:flex;gap:8px;align-items:center;font-size:.9rem"><input type="checkbox" id="exp-mail" checked> Die neuesten Mails mitschicken (zum Lesen auf dem iPhone)</label>
         <div class="row"><button class="btn ghost" type="button" id="b-exp">Daten einpacken</button><label class="btn ghost" style="cursor:pointer">Daten laden<input type="file" id="i-imp" accept=".json,application/json" hidden></label></div>
         <div class="note" id="exp-info" style="margin:0"></div>
@@ -512,7 +512,7 @@ var APPS=[
   {id:'home',name:'Übersicht',k:'静',img:'img/hub.png'},
   {id:'post',name:'Post',k:'便',img:'img/post.png',d:'Deine Postfächer an einem Ort.'},
   {id:'buero',name:'Büro',k:'帳',img:'img/buero.png',d:'Aufträge, Rechnungen, Termine, Ziele und Uni-Verwaltung.'},
-  {id:'studium',name:'Studium',k:'学',img:'img/studium.png',d:'Notizen, Literatur, Karteikarten und Dateien zu deinen Kursen.'},
+  {id:'studium',name:'Wissen',k:'知',img:'img/studium.png',d:'Studium, Bibliothek, Notizen, Karteikarten und Dateien.'},
   {id:'hobbys',name:'Hobbys',k:'遊',img:'img/hobbys.png',d:'Skill-Bäume, Tagebuch, Bücher, Inventar und Zyklus.'},
   {id:'freunde',name:'Freunde',k:'友',img:'img/freunde.png',d:'Menschen, Pläne, Geburtstage und Geschenkideen.'}];
 var HKEY='ianes-hub-v1',cfg={atelier:'https://ianes-atelier.de',journal:'',start:'home',last:'home',slim:false,days:{},best:0,breaths:0,q:0};
@@ -739,7 +739,7 @@ function home(){var d=new Date(),h=d.getHours();$('#sky').style.setProperty('--t
   renderCk();try{renderZiele()}catch(e){}try{renderGeld()}catch(e){}if(window.ianesSeason&&!$('#seasonbox').firstChild)window.ianesSeason.figure($('#seasonbox'));renderQuote();renderKanji();renderStreak();
   var T=[],t=iso(d),S=get('ianes-bridge-studium-v1'),F=get('ianes-bridge-v1'),Hb=get('ianes-hobbys-v1'),P=get('ianes-bridge-post-v1');
   function top(id,lab){var a=APPS.filter(function(x){return x.id===id})[0];return '<span class="top"><img src="'+a.img+'" alt=""><span class="label">'+lab+'</span></span>'}
-  if(S)T.push('<button class="tcard" type="button" data-go="studium">'+top('studium','Studium')+'<span class="v">'+(S.due?S.due+(S.due===1?' Karte fällig':' Karten fällig'):'Nichts fällig')+'</span><span class="note">'+(S.streak?S.streak+(S.streak===1?' Tag':' Tage')+' Lernserie':'Heute schon gelernt?')+'</span></button>');
+  if(S)T.push('<button class="tcard" type="button" data-go="studium">'+top('studium','Wissen')+'<span class="v">'+(S.due?S.due+(S.due===1?' Karte fällig':' Karten fällig'):'Nichts fällig')+'</span><span class="note">'+(S.streak?S.streak+(S.streak===1?' Tag':' Tage')+' Lernserie':'Heute schon gelernt?')+'</span></button>');
   if(P&&P.connected)T.push('<button class="tcard" type="button" data-go="post">'+top('post','Post')+'<span class="v">'+(P.unread?P.unread+' ungelesen':'Alles gelesen')+'</span><span class="note">'+(P.latest?'Zuletzt: '+esc(P.latest):'Posteingang ist leer.')+'</span></button>');
   if(F&&F.items){var U=F.items.filter(function(x){return x.date>=t&&x.date<=addD(t,14)}).sort(function(a,b){return a.date.localeCompare(b.date)}).slice(0,4);
     T.push('<button class="tcard" type="button" data-go="freunde">'+top('freunde','Freunde · 14 Tage')+(U.length?'<ul>'+U.map(function(x){return '<li><span>'+esc(x.title)+'</span><span>'+rel(x.date)+'</span></li>'}).join('')+'</ul>':'<span class="note">Keine Pläne oder Geburtstage.</span>')+(F.due&&F.due.length?'<span class="note">Melde dich mal bei '+esc(F.due.slice(0,3).map(function(x){return x.name}).join(', '))+'.</span>':'')+'</button>')}
